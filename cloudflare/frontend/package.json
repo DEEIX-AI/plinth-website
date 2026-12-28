@@ -1,0 +1,17 @@
+{
+  "name": "plinth-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cf build"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "latest",
+    "@cloudflare/workers-types": "latest",
+    "@sparticuz/chromium": "158.0.1",
+    "cf": "^1.1.0",
+    "typescript": "latest",
+    "vite": "latest"
+  }
+}
