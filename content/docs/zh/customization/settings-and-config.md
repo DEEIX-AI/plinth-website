@@ -13,7 +13,7 @@
 - **布局**：标题栏样式、状态栏显隐、侧栏毛玻璃效果（macOS，默认关闭）与动效开关（动效细分项收至二级页）。
 - **编辑与写作**：自动配对、中文排版四件套、智能标点、英文拼写检查、光标与滚动体验。
 - **Markdown**：实时排版 / 源码默认模式、保留单回车换行、代码块、数学公式、Mermaid 图表与浮动工具栏。
-- **文件与保存**：自动保存策略、热退出、关闭确认、冲突处理与启动恢复。
+- **文件与保存**：自动保存、切换文件时保存、热退出、关闭确认、冲突处理与启动恢复。
 - **工作区**：`files.exclude` 排除规则、文件树交互偏好与已注册目录管理。
 - **图像与附件**：默认图片存放目录、命名模板与远程网络图片加载策略。
 - **导出**：PDF 纸张尺寸、HTML 内联资源、Markdown Frontmatter 保留策略。
@@ -73,7 +73,8 @@
 | --- | --- | --- | --- |
 | `editor.font` / `editor.latinFont` / `editor.cjkFont` / `editor.size` | 字符串 / 数值 `8–32` | 系统默认 | 源码编辑区等宽字体（支持西文/CJK 分别覆盖）与字号 |
 | `editor.tabWidth` | 整数 `1–16` | `4` | 制表符显示空格宽度 |
-| `editor.autoSave` | `"off"` \| `"onFocusChange"` \| `"afterDelay"` | `"afterDelay"` | 自动保存时机 |
+| `editor.autoSave` | `"afterDelay"` 或 `"off"` | `"afterDelay"` | 自动保存。停止输入 15 秒后写回原文件。`"off"` 关闭计时保存。 |
+| `editor.saveOnSwitch` | 布尔值 | `false` | 切换文件时保存。设为 `true` 后，切换到其他文件前保存当前修改，独立于计时保存。 |
 | `editor.hotExit` | 布尔值 | `true` | 退出保留未保存内容并在下次启动恢复 |
 | `editor.confirmClose` | 布尔值 | `false` | 关闭窗口或退出前是否确认 |
 | `editor.startupBehavior` | 启动策略枚举 | 恢复文件夹和文件 | 启动显示起始页、恢复文件夹或恢复文件夹与文件 |
@@ -84,6 +85,8 @@
 | `editor.renderWhitespace` | `"none"` \| `"selection"` \| `"trailing"` \| `"all"` | `"selection"` | 空白字符显示策略 |
 | `editor.diffInline` | 布尔值 | `false` | 差异对比使用单栏内联视图 |
 | `editor.restoreWindow` | 布尔值 | `true` | 启动时恢复窗口位置与大小 |
+
+旧配置中的 `editor.autoSave` 若为 `"onFocusChange"` 或 `true`，计时保存关闭。此时若未设置 `editor.saveOnSwitch`，切换文件或编辑区、窗口失去焦点时仍会保存。显式设置 `editor.saveOnSwitch` 后，切换保存按该值执行，失焦保存停用。旧值 `false` 等同于 `"off"`。
 
 ### `ui.*`、`statusBar.*` 与 `tree.*`（界面、状态栏与文件树）
 
