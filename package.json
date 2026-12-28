@@ -16,7 +16,7 @@
     "typecheck": "astro check && tsc --noEmit",
     "test:languages": "node --experimental-strip-types --test scripts/test-languages.mjs",
     "test:export": "node --experimental-strip-types --test scripts/test-export.mjs",
-    "test:site": "node --experimental-strip-types --test scripts/test-font-catalog.mjs scripts/test-changelog.mjs scripts/test-docs.mjs scripts/test-wasm.mjs",
+    "test:site": "node --experimental-strip-types --test scripts/test-font-catalog.mjs scripts/test-changelog.mjs scripts/test-browser-attribution.mjs scripts/test-docs.mjs scripts/test-wasm.mjs",
     "check:all": "pnpm run test:site && pnpm run typecheck && pnpm run test:languages",
     "verify": "env -u PLINTH_RELEASE_SOURCE pnpm run check:all && PLINTH_RELEASE_SOURCE=local pnpm run build && PLINTH_RELEASE_SOURCE=local pnpm run test:export"
   },
