@@ -41,5 +41,9 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run verify
+      - name: Verify and package static assets without deploying
+        env:
+          WORKERS_CI_BRANCH: main
+          WORKERS_CI_COMMIT_SHA: ${{ inputs.revision || github.sha }}
+        run: bash cloudflare/frontend/build.sh
+      - run: pnpm --dir cloudflare/frontend exec cf deploy --prebuilt --dry-run
