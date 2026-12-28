@@ -271,7 +271,7 @@
     ],
     [
       "Autosave & recovery",
-      "Save when you pause, switch tabs or leave the window. Turn on hot exit to reopen unsaved drafts."
+      "Auto Save writes changes 15 seconds after you stop typing. You can enable Save on Switch separately. Turn on hot exit to reopen unsaved drafts."
     ],
     [
       "Reference documents",

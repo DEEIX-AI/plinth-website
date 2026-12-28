@@ -13,7 +13,7 @@ Click the **`⚙ Settings`** button at the bottom of the left sidebar, or press 
 - **Layout**: Title bar style, status bar visibility, sidebar vibrancy (macOS, off by default), and animation toggles (detailed motion controls live in a subpage).
 - **Editing & Writing**: Auto-pairing, CJK typography helpers, smart punctuation, English spellcheck, cursor behavior, and scrolling preferences.
 - **Markdown**: Default Live Preview / Source Mode, preserving single line breaks, code blocks, math, Mermaid diagrams, and the floating selection toolbar.
-- **Files & Saving**: Auto-save policy, hot exit, close confirmation, conflict handling, and startup recovery.
+- **Files & Saving**: Auto Save, Save on Switch, hot exit, close confirmation, conflict handling, and startup recovery.
 - **Workspace**: `files.exclude` patterns, file tree interaction preferences, and registered folder management.
 - **Images & Attachments**: Default attachment folder, naming templates, and remote image loading policy.
 - **Export**: PDF page size, inlined HTML assets, and Markdown Front Matter retention.
@@ -73,7 +73,8 @@ The keys, enum values, and defaults below are verified against `crates/plinth-co
 | --- | --- | --- | --- |
 | `editor.font` / `editor.latinFont` / `editor.cjkFont` / `editor.size` | string / number `8–32` | system default | Monospace font family (with optional Latin/CJK overrides) and size for Source Mode |
 | `editor.tabWidth` | integer `1–16` | `4` | Display width of a tab in spaces |
-| `editor.autoSave` | `"off"` \| `"onFocusChange"` \| `"afterDelay"` | `"afterDelay"` | When to auto-save changes |
+| `editor.autoSave` | `"afterDelay"` or `"off"` | `"afterDelay"` | Auto Save writes changes to the original file 15 seconds after you stop typing. `"off"` disables the timer. |
+| `editor.saveOnSwitch` | Boolean | `false` | Set Save on Switch to `true` to save the current file before switching files, independently of the timer. |
 | `editor.hotExit` | boolean | `true` | Preserve unsaved buffers on quit and restore them on next launch |
 | `editor.confirmClose` | boolean | `false` | Ask for confirmation before closing a window or quitting |
 | `editor.startupBehavior` | startup policy enum | restore folders and files | Show start page, restore folders only, or restore folders and files on launch |
@@ -84,6 +85,8 @@ The keys, enum values, and defaults below are verified against `crates/plinth-co
 | `editor.renderWhitespace` | `"none"` \| `"selection"` \| `"trailing"` \| `"all"` | `"selection"` | Whitespace rendering policy |
 | `editor.diffInline` | boolean | `false` | Render diffs in a single-column inline view |
 | `editor.restoreWindow` | boolean | `true` | Restore window size and position on launch |
+
+In older configurations, `editor.autoSave` set to `"onFocusChange"` or `true` disables the timer. If `editor.saveOnSwitch` is also absent, Plinth saves when you switch files or the editor or window loses focus. Setting `editor.saveOnSwitch` explicitly controls saving on switch and disables the legacy focus trigger. The old value `false` means `"off"`.
 
 ### `ui.*`, `statusBar.*` & `tree.*` (Interface, Status Bar & File Tree)
 

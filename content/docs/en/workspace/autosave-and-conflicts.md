@@ -14,15 +14,14 @@ If the missing text is still visible in a window, copy it to a separate file bef
 
 If you still can’t find the text, keep a copy of the [state directory](./data-and-backups.md). Drafts and local history can only recover content recorded on this computer.
 
-## Auto Save Modes
+## When does Plinth save to the original file?
 
-Open **Settings → Editor** (or set `editor.autoSave` in `config.json`) to pick the saving strategy that fits your workflow:
+In **Settings → Files & Saving**, you can turn these two switches on or off independently. For an untitled document, press `⌘S` / `Ctrl+S` first to choose a file location.
 
-| Mode | Value | When It Saves | Best For |
-| --- | --- | --- | --- |
-| **Off** | `off` | Only when you press `⌘S` / `Ctrl+S` manually | Strict control over writes, e.g. manual Git reviews |
-| **After Delay** | `afterDelay` | Automatically about 1 second after you stop typing, and before switching notes | Everyday continuous writing without worrying about hitting Save |
-| **On Focus Change** | `onFocusChange` | Automatically when switching to another tab | Jumping frequently between multiple notes |
+- **Auto Save** is on by default. Plinth writes changes to the original file 15 seconds after you stop typing. Each edit restarts the timer.
+- **Save on Switch** is off by default. Turn it on separately to save the current file before switching files, even if fewer than 15 seconds have passed.
+
+With both switches on, Plinth saves as soon as either condition is met. To save only when switching files, turn off **Auto Save** and turn on **Save on Switch**. With both off, press `⌘S` / `Ctrl+S` to save manually.
 
 Every save uses **atomic writes**: Plinth writes to a temporary file first and replaces the original only after it succeeds, preventing corrupted documents during power loss or sudden out-of-space conditions.
 

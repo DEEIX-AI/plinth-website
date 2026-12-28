@@ -14,7 +14,7 @@ To protect your drafts against power loss, crashes, or concurrent edits from ext
 
 | Mechanism | When It Triggers | What It Does |
 | --- | --- | --- |
-| **Auto Save** | Based on your policy (typing pause, tab switch, or window blur) | Automatically writes changes to disk; can be turned off for manual `⌘S` saving |
+| **Auto Save** | By default, Plinth saves 15 seconds after you stop typing | Enable **Save on Switch** separately to save before switching files. Save manually if both are off. |
 | **Atomic Writes** | On every file save | Writes and verifies a temporary file in the same directory before atomically replacing the target, preventing truncated or empty files on crash |
 | **Hot Exit** | When closing a window or quitting unexpectedly | Preserves unsaved drafts in a private local state directory and restores them automatically on next launch |
 | **Crash Draft Recovery** | On restart after an unexpected exit | Detects and restores unflushed edits; warns about conflicts before saving if the file changed on disk in the meantime |
