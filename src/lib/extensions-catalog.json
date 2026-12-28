@@ -1,0 +1,230 @@
+[
+  {
+    "id": "plinth.locale-de-de",
+    "name": "Deutsch",
+    "version": "0.3.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-de-de-v0.3.2",
+    "asset": "plinth.locale-de-de-v0.3.2.zip",
+    "sha256": "a6f9b76cdea029eafac6f7b7484ab778b045e4398f396cbbe200078850711f0e",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "German interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 德语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-es-es",
+    "name": "Español",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-es-es-v0.1.2",
+    "asset": "plinth.locale-es-es-v0.1.2.zip",
+    "sha256": "f6ca6b2af301e02b47d9d6522f237fb6b99b6a65cfa85dbf2c7891fa747ec8dc",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Spanish interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 西班牙语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-fr-fr",
+    "name": "Français",
+    "version": "0.3.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-fr-fr-v0.3.2",
+    "asset": "plinth.locale-fr-fr-v0.3.2.zip",
+    "sha256": "4d0161d2d2ffef67189ed0e75acef3c6d948ad17eed4dc14513c768cf9d9717c",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "French interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 法语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-hi-in",
+    "name": "हिन्दी",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-hi-in-v0.1.2",
+    "asset": "plinth.locale-hi-in-v0.1.2.zip",
+    "sha256": "46aafb7f4cc502743f3a3511110bd3207bb72943fe594acb126e3d04d80f6f73",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Hindi interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 印地语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-it-it",
+    "name": "Italiano",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-it-it-v0.1.2",
+    "asset": "plinth.locale-it-it-v0.1.2.zip",
+    "sha256": "5006357208a2f37f0769d1fa3381ece4fa0edcd3ad3aecc1bf836cfb25692da0",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Italian interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 意大利语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-ja-jp",
+    "name": "日本語",
+    "version": "0.3.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-ja-jp-v0.3.2",
+    "asset": "plinth.locale-ja-jp-v0.3.2.zip",
+    "sha256": "46b1980d6de4caee3f5183d420a0e60c8662bbf2e7aa759412a6460f6a1cf05b",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Japanese interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 日语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-ko-kr",
+    "name": "한국어",
+    "version": "0.3.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-ko-kr-v0.3.2",
+    "asset": "plinth.locale-ko-kr-v0.3.2.zip",
+    "sha256": "d74281eb51470be1417d19d0053574c3c3e1c0346e8f62466673654bb1a0284b",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Korean interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 韩语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-nl-nl",
+    "name": "Nederlands",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-nl-nl-v0.1.2",
+    "asset": "plinth.locale-nl-nl-v0.1.2.zip",
+    "sha256": "b8a456dc74829de791b2704f65950a8bb6f26533b9bf27112c954d0d800f406e",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Dutch interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 荷兰语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-pl-pl",
+    "name": "Polski",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-pl-pl-v0.1.2",
+    "asset": "plinth.locale-pl-pl-v0.1.2.zip",
+    "sha256": "74847d6fd20810272a32b20feca04bc49e17a848449f8a71e73614a37d16dc07",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Polish interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 波兰语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-pt-br",
+    "name": "Português (Brasil)",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-pt-br-v0.1.2",
+    "asset": "plinth.locale-pt-br-v0.1.2.zip",
+    "sha256": "5b8ff53e26c838b83cfa60a647272c2d9dc6c4b8e7e7ce3d4d6e7a7cb78f0625",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Brazilian Portuguese interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 巴西葡萄牙语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-sv-se",
+    "name": "Svenska",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-sv-se-v0.1.2",
+    "asset": "plinth.locale-sv-se-v0.1.2.zip",
+    "sha256": "cf0cf8a05a589da73b2da3e17ed1c49219f5711b2beeaaa7de655121e495a317",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Swedish interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 瑞典语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  },
+  {
+    "id": "plinth.locale-zh-tw",
+    "name": "繁體中文",
+    "version": "0.1.2",
+    "official": true,
+    "repository": "DEEIX-AI/plinth-extensions",
+    "tag": "plinth.locale-zh-tw-v0.1.2",
+    "asset": "plinth.locale-zh-tw-v0.1.2.zip",
+    "sha256": "a0c95b46a3b9ae0cfcd0bd7adcf917fccb401e0fb699bdd0f6a0d8ab19ea1206",
+    "minPlinth": "0.1.0-beta.5",
+    "summary": {
+      "en": "Traditional Chinese interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+      "zh": "Plinth 繁体中文界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+    },
+    "categories": [
+      "languages"
+    ],
+    "permissions": []
+  }
+]

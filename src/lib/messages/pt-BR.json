@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "O Plinth é gratuito? Preciso criar uma conta?",
+      "answer": "O Plinth é um aplicativo para computador totalmente gratuito e de código aberto sob GPL-3.0 — sem assinaturas, bloqueios pagos ou conta obrigatória. Você pode escrever e pesquisar notas locais offline."
+    },
+    "platforms": {
+      "question": "Quais sistemas são compatíveis? Existe aplicativo para celular?",
+      "answer": "O Plinth funciona no macOS, Windows e Linux. Ainda não há aplicativo para iOS ou Android. No celular, use um editor Markdown que abra a mesma pasta sincronizada."
+    },
+    "archive": {
+      "question": "O Plinth é de código aberto?",
+      "answer": "Sim, totalmente de código aberto. Todo o código-fonte em Rust do Plinth está publicado sob GPL-3.0 no GitHub: você pode auditá-lo, compilá-lo por conta própria ou contribuir com issues e pull requests. Temas, pacotes de idioma e extensões são mantidos em plinth-extensions."
+    },
+    "extensions": {
+      "question": "O Plinth oferece suporte a temas, pacotes de idioma e extensões?",
+      "answer": "Sim. Abra Configurações → Extensões para instalar temas, ícones de arquivo e pacotes de idioma oficiais e da comunidade. Você também pode criar suas próprias extensões sem escrever Rust e enviá-las ao plinth-extensions."
+    },
+    "portable": {
+      "question": "Se eu trocar de editor, preciso exportar as notas?",
+      "answer": "Não. O Plinth edita os arquivos .md originais. Ao trocar de computador, copie os anexos junto com as notas para preservar os caminhos relativos das imagens."
+    },
+    "privacy": {
+      "question": "O Plinth envia minhas notas a um servidor?",
+      "answer": "O Plinth não envia automaticamente suas notas locais. Os arquivos ficam em texto sem criptografia na pasta escolhida. Carregar uma imagem externa envia uma solicitação ao site que a hospeda."
+    },
+    "sync": {
+      "question": "Como sincronizo notas entre dois computadores?",
+      "answer": "O Plinth não tem serviço próprio de sincronização na nuvem. Coloque as notas e os anexos no iCloud Drive ou OneDrive e abra a mesma pasta sincronizada nos dois computadores."
+    },
+    "conflict": {
+      "question": "E se eu editar a mesma nota em dois computadores?",
+      "answer": "Se a versão sincronizada entrar em conflito com alterações não salvas, o Plinth pausa o salvamento automático. Compare as versões ou mantenha as duas para juntar as mudanças depois."
+    },
+    "history": {
+      "question": "Apaguei um parágrafo e salvei. Posso recuperá-lo?",
+      "answer": "Procure uma cópia anterior no histórico local de versões do menu Arquivo. O Plinth mantém até 30 cópias por caminho de arquivo, de até 2 MiB cada. O modo de arquivos grandes não cria cópias."
+    },
+    "long": {
+      "question": "Cada tecla faz o editor recalcular o texto inteiro?",
+      "answer": "Em geral, só o parágrafo alterado precisa de nova diagramação. O aplicativo usa um mecanismo nativo em Rust, sem WebView. Uma alteração no título também pode afetar o sumário."
+    },
+    "search": {
+      "question": "Quanto tempo leva uma busca no conteúdo de 10 mil notas?",
+      "answer": "Os primeiros resultados apareceram em {ms} ms em 10 mil notas de teste. É a mediana de cinco buscas após aquecimento em {device}."
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "Textos longos",
+      "title": "Onde estava aquela citação?",
+      "context": "O artigo citado vem depois das entrevistas.",
+      "steps": [
+        "Comece pelo diagrama",
+        "Passe pelo código e pelas tabelas",
+        "Volte ao artigo"
+      ],
+      "outcome": "Na próxima vez, clique no título no sumário."
+    },
+    "library": {
+      "category": "Base de conhecimento",
+      "title": "Encontre 0142 entre 800 notas",
+      "context": "O teste 0142 voltou a falhar. Onde está o registro?",
+      "steps": [
+        "Pressione ⌘ P",
+        "Digite 0142",
+        "Pressione Enter"
+      ],
+      "outcome": "Adicione o resultado à nota do teste de busca bilíngue."
+    },
+    "engineering": {
+      "category": "Código · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript",
+      "title": "Exportação travada em 99%. Quais tarefas executar de novo?",
+      "context": "O registro mostra 480 ocorrências de tempo limite excedido. Cada nova tentativa gera uma linha. Confira como a consulta SQL conta cada tarefa uma só vez.",
+      "steps": [
+        "Siga o fluxo",
+        "Conte tarefas e contas com SQL",
+        "Confira o código com ⌘ /"
+      ],
+      "outcome": "Repita 120 tarefas e avise 87 contas."
+    },
+    "config": {
+      "category": "JSON",
+      "title": "Três novas tentativas e quatro registros?",
+      "context": "O valor de maxRetries é 3.",
+      "steps": [
+        "Abra a configuração",
+        "Expanda retry",
+        "Compare com o JSON"
+      ],
+      "outcome": "A primeira tentativa mais três novas explicam os quatro registros."
+    },
+    "report": {
+      "category": "Relatórios · CSV · CSV · CSV",
+      "title": "62 atrasos a mais em uma loja e só 48 no total?",
+      "context": "Os atrasos no turno da noite da loja North passaram de 80 para 142.",
+      "steps": [
+        "Arraste o CSV 09",
+        "Solte à direita",
+        "Confira a linha North PM"
+      ],
+      "outcome": "Os outros turnos tiveram 14 atrasos a menos. A taxa passou de 4% para 5%."
+    },
+    "meeting": {
+      "category": "Reuniões",
+      "title": "Quem cobre o turno das 14h?",
+      "context": "A loja North testa uma nova escala.",
+      "steps": [
+        "Marque o envio da lista",
+        "Vá ao resumo",
+        "Adicione o horário e a data de retorno"
+      ],
+      "outcome": "Lista enviada às 11:45. Retorno na quarta e avaliação na sexta."
+    },
+    "clip": {
+      "category": "Artigos",
+      "title": "É uma citação ou um comentário meu?",
+      "context": "Um artigo e uma entrevista citam o mesmo arquivo perdido.",
+      "steps": [
+        "Confira autor e URL",
+        "Leia o YAML com ⌘ /",
+        "Acrescente P02 ao final"
+      ],
+      "outcome": "Guarde o link junto ao texto e separe seus comentários."
+    },
+    "research": {
+      "category": "Entrevistas",
+      "title": "Três pessoas clicaram duas vezes. Quem salvou uma cópia?",
+      "context": "Confira o que P02 fez após o segundo clique.",
+      "steps": [
+        "Busque P02 com ⌘ F",
+        "Leia e pressione Esc",
+        "Abra a nota 06 com ⌘ P"
+      ],
+      "outcome": "Só P01 criou uma cópia por engano. P02 cancelou e P03 queria duas versões."
+    },
+    "studio": {
+      "category": "Equações",
+      "title": "Onde foi parar o som do bumbo?",
+      "context": "Após um corte de 6 dB, o bumbo quase sumiu nos fones. Mova o microfone 35 cm para a frente.",
+      "steps": [
+        "Compare as curvas",
+        "Confira 49 e 66 Hz",
+        "Verifique a fórmula em LaTeX"
+      ],
+      "outcome": "O pico em 49 Hz caiu 6,2 dB. Em 66 Hz a melhora foi de só 0,3 dB."
+    }
+  },
+  "index": [
+    "Textos longos",
+    "Base de conhecimento",
+    "Código",
+    "JSON",
+    "Relatórios",
+    "Reuniões",
+    "Artigos",
+    "Entrevistas",
+    "Equações"
+  ],
+  "groups": {
+    "writing": "Escrita e tipografia",
+    "library": "Busca e organização",
+    "engineering": "Redação técnica",
+    "reference": "Painéis e prévias",
+    "export": "Salvar e compartilhar"
+  },
+  "tools": {
+    "format": [
+      "Markdown em tempo real",
+      "Edite títulos, links e citações. Use ⌘ / para ver o Markdown.",
+      "Ver código",
+      "Ver formatação"
+    ],
+    "focus": [
+      "Foco e máquina de escrever",
+      "F8 suaviza os outros parágrafos. F9 centraliza a linha atual.",
+      "Ativar foco",
+      "Desativar"
+    ],
+    "tasks": [
+      "Listas de tarefas",
+      "Marque uma tarefa para riscá-la e salvá-la com [x].",
+      "Marcar",
+      "Desmarcar"
+    ],
+    "open": [
+      "Abertura rápida",
+      "Use ⌘ P e digite parte do nome do arquivo.",
+      "Buscar 0142",
+      "Arquivos"
+    ],
+    "quote": [
+      "Busca no texto",
+      "Use ⌘ F na nota ou pesquise em toda a pasta.",
+      "Buscar P02",
+      "Citação"
+    ],
+    "props": [
+      "Propriedades YAML",
+      "Edite autor, fonte e etiquetas no painel ou em YAML.",
+      "YAML",
+      "Propriedades"
+    ],
+    "flow": [
+      "Fluxogramas Mermaid",
+      "Defina nós e setas em um bloco de código.",
+      "Código",
+      "Fluxograma"
+    ],
+    "math": [
+      "Equações LaTeX",
+      "Insira variáveis no texto e confira índices no LaTeX.",
+      "LaTeX",
+      "Equação"
+    ],
+    "code": [
+      "Realce de sintaxe",
+      "Cada bloco SQL ou TypeScript usa as cores da linguagem.",
+      "TypeScript",
+      "SQL"
+    ],
+    "split": [
+      "Tela dividida",
+      "Arraste uma aba até a borda para comparar dados e gráfico.",
+      "Dados",
+      "Gráfico"
+    ],
+    "sheet": [
+      "CSV, TSV e Excel",
+      "Role a tabela somente leitura para comparar turnos.",
+      "Diferença",
+      "Primeira coluna"
+    ],
+    "nodes": [
+      "Árvore JSON",
+      "Compare os campos da árvore com o JSON original.",
+      "JSON",
+      "Árvore"
+    ],
+    "folder": [
+      "Arquivos locais e imagens",
+      "Links relativos continuam funcionando ao mover a pasta inteira.",
+      "Imagens",
+      "Pasta"
+    ],
+    "styles": [
+      "Temas e tipografia",
+      "Ajuste a fonte e o espaçamento sem mudar o texto.",
+      "Escuro",
+      "Claro"
+    ],
+    "export": [
+      "Exportar e compartilhar",
+      "Compartilhe PDF, HTML, PNG ou Markdown com imagens.",
+      "Ver formatos",
+      "Recolher"
+    ]
+  },
+  "extras": [
+    [
+      "Links wiki",
+      "Use [[nome]] para criar links entre notas."
+    ],
+    [
+      "Blocos",
+      "Digite / para inserir uma tabela. Arraste os parágrafos para movê-los."
+    ],
+    [
+      "Sumário",
+      "Clique em um título para ir à seção."
+    ],
+    [
+      "Salvamento automático",
+      "O texto é salvo ao pausar ou mudar de aba."
+    ],
+    [
+      "Referências",
+      "Consulte PDF, Word e EPUB no modo de leitura."
+    ],
+    [
+      "Atalhos",
+      "Personalize comandos e formatação por projeto."
+    ]
+  ],
+  "scenes": [
+    "Diário",
+    "Divisão",
+    "Código",
+    "Busca",
+    "Áudio"
+  ],
+  "privacy": {
+    "eyebrow": "Privacidade",
+    "title": "Suas notas ficam nas suas pastas.",
+    "lead": "O Plinth salva as alterações nos arquivos Markdown originais. As configurações e cópias ficam no computador. As estatísticas de uso ficam desativadas por padrão e exigem seu consentimento. Os registros de falhas não são enviados automaticamente.",
+    "networkSection": {
+      "title": "Quando o Plinth acessa a internet?",
+      "bullets": [
+        {
+          "label": "Atualizações",
+          "detail": "Desative a busca periódica nas configurações.  config.json → \"update\": {\"autoCheck\": false}"
+        },
+        {
+          "label": "Imagens externas",
+          "detail": "Imagens externas são bloqueadas por padrão. O Plinth mantém sua preferência. Se você ativar o carregamento, a prévia de Markdown solicitará cada imagem ao servidor que a hospeda."
+        },
+        {
+          "label": "Serviços externos",
+          "detail": "Links, importações de páginas e pastas remotas Git ou SSH acessam o serviço correspondente."
+        }
+      ],
+      "paragraphs": [
+        "Editor online do Plinth · As alterações são apagadas ao trocar de exemplo, recarregar ou sair da página."
+      ]
+    },
+    "storageTitle": "Armazenamento local",
+    "storageIntro": "Selecione o sistema e preserve as outras opções de config.json.",
+    "storageHeaders": [
+      "Configurações",
+      "Cópias e histórico",
+      "Cache de imagens",
+      "Registros de falhas"
+    ],
+    "storageNotes": [
+      "Linux · ~/.config, ~/.local/state, ~/.cache. Fontes e etiquetas → $XDG_DATA_HOME/plinth/fonts (~/.local/share/plinth/fonts).",
+      "A versão portátil do Windows usa a pasta data ao lado do executável.",
+      "Cópias, rascunhos e histórico podem conter o texto das notas."
+    ],
+    "feedbackTitle": "Relatar um problema",
+    "feedbackParagraphs": [
+      "Informe versão, sistema, instalador e um exemplo reproduzível.",
+      "Remova dados privados, caminhos e credenciais antes de compartilhar imagens ou registros."
+    ],
+    "issuesLabel": "GitHub Issues",
+    "securityLabel": "Relatar vulnerabilidade em particular"
+  },
+  "ui": {
+    "heading": "Markdown com formatação instantânea.",
+    "lead": "Escreva textos longos e pesquise nos arquivos .md do seu computador com o Plinth, sem conta e sem internet.",
+    "languagePrivacy": "Este site salva no navegador o idioma escolhido e se você fechou a sugestão de idioma.",
+    "tour": "Demonstração",
+    "features": "Recursos",
+    "cases": "Exemplos",
+    "changelog": "Novidades",
+    "faq": "Dúvidas",
+    "download": "Baixar",
+    "menu": "Menu",
+    "main": "Navegação",
+    "product": "Produto",
+    "resources": "Materiais",
+    "technical": "Redação técnica",
+    "library": "Base de conhecimento",
+    "privacy": "Privacidade",
+    "contact": "Contato",
+    "editor": "Editor local de Markdown",
+    "copy": "Copiar e-mail",
+    "archive": "Repositório no GitHub",
+    "based": "Baseado em ",
+    "design": "Design inspirado em ",
+    "write": "Escreva, pesquise e confira os números.",
+    "allFeatures": "Todos os recursos",
+    "meetings": "De atas de reunião a relatórios de pesquisa.",
+    "allCases": "Ver os 9 exemplos",
+    "lake": "Xi à beira do lago",
+    "suitcase": "A mala de Xi",
+    "faqLong": "Perguntas frequentes",
+    "resume": "Continue de onde parou.",
+    "get": "Baixar Plinth",
+    "nine": "Nove maneiras de usar o Plinth.",
+    "casesIntro": "Confira um relatório, verifique uma citação ou investigue uma falha na exportação. Selecione uma etapa ou edite os arquivos no navegador.",
+    "fiction": "Dados fictícios e atalhos do macOS.",
+    "allTools": "Todos os recursos",
+    "featuresLabel": "Recursos",
+    "titleFeatures": "Da primeira linha ao PDF.",
+    "featuresIntro": "Clique na prévia para ver o Markdown, testar o modo foco ou ler o código de um diagrama.",
+    "keys": "Atalhos do macOS.",
+    "more": "Mais ferramentas",
+    "editSample": "Edite um exemplo no navegador.",
+    "seeCases": "Ver exemplos",
+    "pause": "Pausar",
+    "play": "Reproduzir",
+    "live": "Testar online",
+    "tourTitle": "Plinth · Demonstração",
+    "shrink": "Reduzir",
+    "zoom": "Ampliar e mover",
+    "exitFull": "Sair da tela cheia",
+    "full": "Tela cheia",
+    "activities": "Exemplos",
+    "step": "Ir para a etapa",
+    "liveCase": "Testar online",
+    "getSample": "Baixar projeto",
+    "enlarge": "Ampliar prévia",
+    "close": "Fechar",
+    "groups": "Recursos",
+    "liveTitle": "Editor online do Plinth",
+    "temporary": "As alterações são apagadas ao trocar de exemplo, recarregar ou sair da página.",
+    "closeEditor": "Fechar",
+    "loading": "Carregando o editor…",
+    "apple": "Apple Silicon",
+    "intel": "Intel",
+    "installer": "Instalador",
+    "msi": "MSI",
+    "portable": "Portátil",
+    "universal": "Universal",
+    "channel": "Canal de liberação.",
+    "stable": "Estável",
+    "betaInfo": "Teste as novidades e continue recebendo atualizações beta.",
+    "downloadInfo": "Escolha o sistema e o processador. Instale o Plinth e abra a pasta de notas.",
+    "new": "Novidades",
+    "installers": "Instaladores",
+    "device": "Este dispositivo",
+    "arch": " · CPU",
+    "checksums": "SHA-256",
+    "requested": "Download iniciado · ",
+    "retry": "Tentar de novo",
+    "release": "Ver versão",
+    "feedback": "Enviar comentário",
+    "discord": "Discord",
+    "subscribe": "Avisos de versões importantes por e-mail",
+    "copied": "E-mail copiado",
+    "success": "Inscrição confirmada.",
+    "already": "E-mail já cadastrado.",
+    "invalid": "Confira seu e-mail.",
+    "error": "Não foi possível concluir a inscrição.",
+    "exampleEmail": "you@example.com",
+    "email": "E-mail para avisos",
+    "sending": "Enviando…",
+    "subscribed": "Inscrito",
+    "notify": "Assinar",
+    "only": "Somente para versões importantes.",
+    "editorInput": "Editor online do Plinth",
+    "retryEditor": "Falha ao carregar. Tentar de novo",
+    "greet": "Diga oi ao Xi",
+    "privacyNav": "Privacidade",
+    "docs": "Documentação",
+    "extensions": "Extensões",
+    "software": "Software",
+    "ecosystem": "Ecossistema",
+    "community": "Comunidade",
+    "footerLead": "Editor Markdown de código aberto e local-first feito em Rust. Edite arquivos .md offline.",
+    "openSource": "Código aberto",
+    "quickstart": "Guia rápido de extensões",
+    "catalogSpec": "Especificação do catálogo",
+    "sourceCode": "Código no GitHub",
+    "releases": "Versões",
+    "issues": "Problemas",
+    "toggleTheme": "Alternar modo escuro",
+    "communityNav": "Comunidade",
+    "macGuide": {
+      "toggle": "Bloqueado pelo macOS na primeira abertura? Veja o guia em 3 passos",
+      "title": "Abrir o Plinth no macOS",
+      "reason": "O Plinth é de código aberto e ainda não é notarizado pela Apple, então o macOS bloqueia apps não notarizados por padrão. Os instaladores são gerados publicamente via GitHub Actions e podem ser conferidos com o SHA-256 abaixo.",
+      "hide": "Ocultar",
+      "step1Title": "Arraste primeiro para Aplicativos",
+      "step1Body": "Abra o .dmg e arraste o Plinth para Aplicativos. Não abra diretamente de dentro da imagem de disco.",
+      "step2Title": "Feche o primeiro aviso",
+      "step2Body": "Abra o Plinth pela pasta Aplicativos. Quando o macOS exibir o alerta de segurança, clique em OK ou Concluído.",
+      "step3Title": "Clique em Abrir Mesmo Assim nos Ajustes",
+      "step3Body": "Abra Ajustes do Sistema → Privacidade e Segurança, role até Segurança, clique em Abrir Mesmo Assim ao lado de Plinth e confirme (apenas na primeira vez).",
+      "damagedTitle": "Vendo “app danificado” ou sem o botão Abrir Mesmo Assim?",
+      "damagedBody": "Pressione ⌘ + Espaço para abrir o Terminal, cole este comando e tecle Return (remove a marca de quarentena sem senha de administrador):",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "fullDoc": "Ler guia completo de instalação e solução de problemas no macOS",
+      "figureAlt": "Ajustes do Sistema do macOS: Privacidade e Segurança com o botão Abrir Mesmo Assim destacado para o Plinth"
+    },
+    "fonts": "Fontes",
+    "latestVersion": "Versão atual",
+    "releasedOn": "Lançado em",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "Comunidade",
+      "fontsDesc": "138 fontes SIL OFL 1.1 sob demanda",
+      "casesDesc": "Nove exemplos interativos",
+      "changelogDesc": "Notas sincronizadas do GitHub",
+      "communityDesc": "GitHub, Discord, X e código aberto",
+      "privacyDesc": "Armazenamento local e rede",
+      "faqDesc": "Perguntas frequentes"
+    },
+    "themeBuilder": "Criador de temas"
+  },
+  "performance": {
+    "label": "Desempenho",
+    "title": "{lines} linhas de Markdown",
+    "lead": "Quanto tempo leva para rolar, digitar ou abrir um arquivo de 5 MiB?",
+    "firstFrame": "Primeira tela com 10 mil caracteres",
+    "firstEdit": "Da abertura ao primeiro caractere digitado",
+    "search1k": "Primeiros resultados em mil notas",
+    "search10k": "Primeiros resultados em 10 mil notas",
+    "typing": "Digitação por quadro · P95",
+    "scrolling": "Rolagem por quadro · P95",
+    "sample": "Documento",
+    "article": "10 mil caracteres chineses",
+    "answer": "50 mil caracteres chineses",
+    "math": "2 mil fórmulas",
+    "method": "Ver método e resultados",
+    "data": "Baixar dados · JSON",
+    "demo": "Texto longo · Transição de projeto",
+    "tryLong": "Testar um texto longo",
+    "frames": "Medimos 300 quadros por ação. O P95 indica o tempo em que o aplicativo processou e desenhou 95% dos quadros. O documento de matemática tem mil fórmulas em linha e mil em bloco.",
+    "runs": "Medianas após aquecimento. 20 inicializações até a primeira tela ou edição visível, 5 colagens até exibir o texto e 5 buscas até os primeiros resultados. Os tempos variam conforme o dispositivo.",
+    "memory": "Memória em repouso · 10 mil caracteres",
+    "memoryNote": "Medimos a memória física no macOS em uma janela separada 13 segundos após a abertura.",
+    "text": "Processamento de texto",
+    "scrollTab": "Rolar",
+    "inputTab": "Digitar",
+    "openTab": "Abrir",
+    "toFrame": "Do início ao primeiro quadro",
+    "replay": "Repetir comparação",
+    "compare": "Voltar à comparação",
+    "app": "Desempenho do app",
+    "launch": "Inicialização",
+    "blank": "Do início à janela em branco",
+    "footprint": "Memória em repouso",
+    "textFile": "Com um arquivo de texto de 100 MiB aberto",
+    "large": "Primeira tela de um arquivo grande",
+    "rust": "4 milhões de linhas de Rust, 132 MiB",
+    "package": "Instalador",
+    "paste": "Colar 400 seções de Markdown",
+    "probe": "Os tempos de inicialização são as medianas de 20 testes após o aquecimento. A memória em repouso é a memória física usada pelo processo de teste no macOS 2,5 s após o início.",
+    "measured": "Medido",
+    "scenario": "Os valores do Plinth foram medidos. Os de WebView são exemplos editáveis.",
+    "edit": "Editar valor de WebView",
+    "apply": "Aplicar",
+    "reset": "Restaurar padrão",
+    "slow": "A reprodução em câmera lenta preserva a proporção dos tempos.",
+    "timeSaved": "{value} a menos",
+    "memorySaved": "{value} a menos de memória",
+    "downloadSaved": "{value} a menos para baixar",
+    "more": "{value} a mais",
+    "equal": "Mesmo valor",
+    "bundled": "O instalador do exemplo de WebView inclui o ambiente de execução."
+  },
+  "protection": {
+    "label": "Privacidade e segurança",
+    "title": "Seus arquivos ficam com você. Seus rascunhos também.",
+    "lead": "O Plinth edita os arquivos da sua pasta. Escreva e pesquise sem conta. As estatísticas de uso ficam desativadas por padrão e exigem seu consentimento. Os registros de falhas não são enviados automaticamente.",
+    "tryConflict": "Testar “Manter ambos”",
+    "details": "Proteção de arquivos e uso da rede",
+    "conflict": {
+      "title": "Compare antes de salvar",
+      "body": "Quando não é possível combinar as alterações, o Plinth pausa o salvamento automático da nota. Compare as versões e salve suas alterações em outro arquivo."
+    },
+    "history": {
+      "title": "Recupere um parágrafo",
+      "body": "Restaure rascunhos no histórico local. O Plinth mantém até 30 versões por caminho, com até 2 MiB cada. O modo de arquivos grandes não grava versões."
+    },
+    "updates": {
+      "title": "Atualizações verificadas",
+      "body": "Antes de instalar uma atualização pelo aplicativo, o Plinth verifica o tamanho do pacote e a assinatura Ed25519. Se uma verificação falhar, a instalação é interrompida."
+    },
+    "boundary": "Os arquivos .md locais são texto sem criptografia. Quem tiver acesso de leitura à pasta poderá ler as notas. A nuvem pode sincronizá-las conforme suas configurações. Faça um backup separado dos arquivos importantes.",
+    "scenario": "A que horas começa a apresentação?",
+    "story": "Você mudou o início para 10:30. A nuvem acabou de sincronizar uma agenda que indica 09:30. Mantenha as duas versões e veja o horário que fica no arquivo original.",
+    "example": {
+      "demo": "Exemplo interativo",
+      "event": "Lançamento do produto",
+      "time": "Início",
+      "titles": [
+        "Arquivo alterado no disco",
+        "Comparar alterações",
+        "Duas versões salvas"
+      ],
+      "sides": [
+        "No disco",
+        "Alterações não salvas"
+      ],
+      "actions": [
+        "Comparar",
+        "Manter ambos",
+        "Tentar de novo"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "Changelog",
+    "title": "Todos os lançamentos, correções e melhorias",
+    "lead": "Cada versão para computador do Plinth, sincronizada com o GitHub Releases.",
+    "latest": "Mais recente",
+    "totalReleases": "Versões",
+    "license": "Licença",
+    "viewOnGithub": "Ver no GitHub",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "Baixar última",
+    "showMore": "Mostrar tudo",
+    "showLess": "Recolher",
+    "stable": "Estável",
+    "beta": "Beta",
+    "empty": "Sincronizando notas de versão. Confira o GitHub Releases."
+  },
+  "communityPage": {
+    "eyebrow": "Comunidade Open Source",
+    "title": "Feito em aberto com escritores e desenvolvedores",
+    "lead": "O Plinth é GPL-3.0 de código aberto. Relate problemas ou crie temas e extensões sem Rust.",
+    "stats": {
+      "licenseLabel": "Licença",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "Idiomas",
+      "languagesValue": "14 (12 pacotes)",
+      "platformsLabel": "Desktop",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "Dados",
+      "offlineValue": ".md local"
+    },
+    "channelsEyebrow": "Canais",
+    "channelsTitle": "Participe da conversa",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "Inspecione o código Rust, reporte bugs ou envie pull requests.",
+        "cta": "Abrir repositório"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "Converse com outros usuários, compartilhe temas e tire dúvidas.",
+        "cta": "Entrar no Discord"
+      },
+      {
+        "id": "x",
+        "title": "X e e-mail",
+        "desc": "Acompanhe os lançamentos ou fale diretamente com o mantenedor.",
+        "cta": "Seguir no X"
+      }
+    ],
+    "ecosystemEyebrow": "Ecossistema",
+    "ecosystemTitle": "Temas, ícones e extensões",
+    "ecosystemLead": "Estenda o Plinth com arquivos JSON e TOML simples, sem Rust.",
+    "ecosystemCards": [
+      {
+        "title": "Catálogo oficial",
+        "desc": "12 pacotes oficiais de idioma, modelos iniciais e o catálogo comunitário revisado.",
+        "cta": "Ver plinth-extensions"
+      },
+      {
+        "title": "Guia de criação",
+        "desc": "Entenda plugin.json, theme.toml, iconThemes, pacotes de idioma e validação local.",
+        "cta": "Ler docs"
+      },
+      {
+        "title": "Especificação",
+        "desc": "Checklist de envio, JSON Schemas e regras de revisão.",
+        "cta": "Ver spec"
+      }
+    ],
+    "translateEyebrow": "Localização",
+    "translateTitle": "14 idiomas de interface",
+    "translateLead": "14 idiomas cobertos (inglês e chinês simplificado integrados; 12 pacotes em plinth-extensions).",
+    "translateCta": "Documentação dos pacotes de idioma",
+    "newsletterTitle": "Novas versões"
+  },
+  "fontsPage": {
+    "eyebrow": "Biblioteca oficial de fontes",
+    "title": "Tipografia selecionada, baixada sob demanda",
+    "lead": "O Plinth traz um catálogo verificado de 138 famílias open source sem inflar o instalador. Cada download confere tamanho e SHA-256 e fica salvo em uma pasta privada.",
+    "stats": {
+      "countLabel": "Famílias",
+      "countValue": "138 open source",
+      "scriptsLabel": "Escritas",
+      "scriptsValue": "Latim · CJK · Grego · Cirílico",
+      "verifyLabel": "Integridade",
+      "verifyValue": "SHA-256 fixado",
+      "localLabel": "Sistema e local",
+      "localValue": "Busca + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "Como funciona",
+    "pillarsTitle": "Instalador leve, controle total da tipografia",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "Catálogo verificado sob demanda",
+        "desc": "Apenas metadados e amostras leves acompanham o app. Ao baixar, tamanho, SHA-256 e licença original são conferidos."
+      },
+      {
+        "id": "scan",
+        "title": "Busca no sistema e glifos ausentes",
+        "desc": "Explore as fontes instaladas com os mesmos filtros e oculte famílias sem algum caractere do seu texto de teste."
+      },
+      {
+        "id": "pairing",
+        "title": "Combinação independente de Latim e CJK",
+        "desc": "Combine fontes latinas e CJK em UI, texto e código, ou importe pacotes locais .ttf, .otf e .zip sem alterar o sistema."
+      }
+    ],
+    "catalogEyebrow": "Catálogo",
+    "catalogTitle": "Todas as 138 famílias do catálogo",
+    "catalogLead": "As amostras vêm das mesmas versões verificadas usadas no Plinth. Filtre por escrita, forma, uso ou estilo.",
+    "searchPlaceholder": "Buscar por nome, alias ou origem…",
+    "clearSearch": "Limpar busca",
+    "resetFilters": "Limpar filtros",
+    "all": "Todas",
+    "showing": "{count} de {total} famílias",
+    "emptyTitle": "Nenhuma família encontrada",
+    "emptyDesc": "Remova um filtro ou busque por outro termo.",
+    "groups": {
+      "language": "Escrita",
+      "form": "Forma",
+      "usage": "Uso",
+      "style": "Estilo"
+    },
+    "filters": {
+      "latin": "Latim",
+      "french": "Francês",
+      "simplified": "Chinês simplificado",
+      "traditional": "Chinês tradicional",
+      "hongkong": "Hong Kong TC",
+      "japanese": "Japonês",
+      "korean": "Coreano",
+      "greek": "Grego",
+      "cyrillic": "Cirílico",
+      "sans": "Sans",
+      "serif": "Serif",
+      "monospace": "Monoespaçada",
+      "proportional": "Proporcional",
+      "interface": "UI",
+      "reading": "Leitura",
+      "heading": "Títulos",
+      "code": "Código",
+      "terminal": "Terminal",
+      "book": "Livro",
+      "hand": "Manuscrita",
+      "pixel": "Pixel",
+      "round": "Arredondada",
+      "geometric": "Geométrica",
+      "legible": "Alta legibilidade"
+    },
+    "card": {
+      "source": "Origem",
+      "license": "Licença"
+    },
+    "ctaTitle": "Teste essas fontes no Plinth",
+    "ctaDownload": "Baixar Plinth",
+    "ctaDocs": "Docs de fontes e temas"
+  },
+  "extensionsPage": {
+    "eyebrow": "Extensões",
+    "title": "Extensões e pacotes de idioma",
+    "lead": "Explore pacotes oficiais e da comunidade para o Plinth. Todos são verificados com SHA-256 e feitos em JSON e TOML sem Rust.",
+    "createCta": "Criar extensão",
+    "submitCta": "Enviar ao catálogo",
+    "stats": {
+      "totalLabel": "Pacotes",
+      "totalValue": "{count} verificados",
+      "categoriesLabel": "Categorias",
+      "categoriesValue": "3 tipos",
+      "verifyLabel": "Integridade",
+      "verifyValue": "SHA-256 fixado",
+      "authoringLabel": "Formato",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "Buscar por nome, ID ou repositório…",
+    "clearSearch": "Limpar",
+    "all": "Todas",
+    "official": "Oficial",
+    "showing": "{count} de {total} extensões",
+    "viewDetails": "Ver detalhes",
+    "emptyTitle": "Nenhuma extensão encontrada",
+    "emptyDesc": "Limpe a busca ou troque de categoria.",
+    "categoryEmptyTitle": "Ainda não há pacotes nesta categoria",
+    "categoryEmptyDesc": "Pacotes adicionados ao plinth-extensions aparecerão aqui.",
+    "categories": {
+      "languages": "Idiomas",
+      "themes": "Temas",
+      "icons": "Ícones"
+    },
+    "detail": {
+      "back": "Voltar",
+      "version": "Versão",
+      "id": "ID",
+      "minPlinth": "Plinth mín.",
+      "categories": "Categorias",
+      "permissions": "Permissões",
+      "noPermissions": "Nenhuma",
+      "sha256": "SHA-256",
+      "copySha": "Copiar",
+      "copied": "Copiado",
+      "installHeading": "Como instalar",
+      "installHint": "Abra Configurações → Extensões no Plinth ou baixe o .zip para instalar manualmente.",
+      "downloadZip": "Baixar .zip",
+      "visitRepo": "Ver repositório",
+      "close": "Fechar"
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Perguntas sobre extensões",
+    "faqs": [
+      {
+        "question": "O que é uma extensão do Plinth?",
+        "answer": "Um pacote JSON/TOML de recursos declarativos que adiciona idiomas, temas e ícones de arquivo."
+      },
+      {
+        "question": "Como instalar?",
+        "answer": "Em Configurações → Extensões ou importando um arquivo .zip manualmente."
+      },
+      {
+        "question": "São seguras?",
+        "answer": "Cada pacote é fixado no GitHub Releases e validado via SHA-256."
+      },
+      {
+        "question": "Preciso de Rust?",
+        "answer": "Não. Os modelos e Python 3.11+ bastam para validar e enviar."
+      }
+    ]
+  }
+}

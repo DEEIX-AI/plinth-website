@@ -1,0 +1,30 @@
+--- a/crates/plinth-web/src/lib.rs
++++ b/crates/plinth-web/src/lib.rs
+@@ -1,6 +1,8 @@
+ //! Plinth 网页端 WebAssembly 入口：管理字体注册、内存示例工作区与 `PlinthWasm` 画布实例。
+
+ pub mod demo;
++#[cfg(target_arch = "wasm32")]
++mod site_demo;
+
+ #[cfg(target_arch = "wasm32")]
+ use plinth_app::{WebApp, WebKeyDown};
+@@ -110,10 +112,16 @@
+         scale: f64,
+         dark: bool,
+         locale: &str,
++        example: Option<String>,
+     ) -> Result<PlinthWasm, JsValue> {
+         install_panic_hook();
+-        let (root, initial) = demo::seed_demo_workspace(locale);
+-        let inner = WebApp::new(width, height, scale, dark, locale, root, initial)
++        let (root, initial) = if let Some(id) = example.as_deref() {
++            site_demo::seed(locale, id)
++        } else {
++            let (root, initial) = demo::seed_demo_workspace(locale);
++            (root, initial.to_owned())
++        };
++        let inner = WebApp::new(width, height, scale, dark, locale, root, &initial)
+             .map_err(|err| JsValue::from_str(&err))?;
+         Ok(Self { inner })
+     }

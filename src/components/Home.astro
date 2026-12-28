@@ -1,0 +1,151 @@
+---
+import { LandingPage } from "./LandingPage";
+import { getMessages } from "@/lib/messages";
+import { ArrowRight, ArrowUpRight, Download, Plus } from "lucide-react";
+import { FeatureCards, ProtectionCards } from "./FeatureCards";
+import { BenchmarkMeta, BenchmarkTables } from "./BenchmarkTables";
+import { Platforms } from "./Platforms";
+import { REPO_URL, docsSiteHref, sitePaths, type SiteLocale } from "@/lib/content";
+import { sourceLocale } from "@/lib/languages";
+import { buildJsonLd } from "@/lib/seo";
+import results from "../../public/benchmarks/writing.json";
+
+const HOME_FEATURES = ["format", "focus", "open", "flow", "sheet", "folder"] as const;
+
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const m = getMessages(locale);
+const base = sourceLocale(locale);
+const { extensions, downloads, privacy, docs } = sitePaths(locale);
+const docsHref = docsSiteHref(docs);
+
+const faq = m.faq;
+function question(key: keyof typeof faq, link?: { label: string; href: string }) {
+  const { question, answer } = faq[key];
+  return { question, answer, link };
+}
+const questions = [
+  question("price"),
+  question("platforms", { label: m.ui.get, href: downloads }),
+  question("archive", { label: m.ui.archive, href: REPO_URL }),
+  question("extensions", { label: m.ui.extensions, href: extensions }),
+  question("privacy", { label: m.ui.privacy, href: privacy + "#network" }),
+  question("sync"),
+];
+const data = buildJsonLd(locale, questions);
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, "\\u003c")}></script>
+<LandingPage
+  client:load
+  locale={locale}
+  ui={m.ui}
+  scenes={m.scenes}
+  performanceLabels={{ label: m.performance.label, tryLong: m.performance.tryLong, demo: m.performance.demo }}
+>
+  <Fragment slot="focus">
+    <section class="chapter" id="focus">
+      <p class="eyebrow">
+        01 <i />
+        {m.ui.features}
+      </p>
+      <div class="section-heading">
+        <h2>{m.ui.write}</h2>
+        <a class="text-link" href={docsHref}>
+          {m.ui.docs} <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+      <FeatureCards locale={locale} items={HOME_FEATURES} />
+    </section>
+  </Fragment>
+
+  <Fragment slot="benchmarks">
+    <div class="section-heading">
+      <div class="home-heading-stack">
+        <h2>
+          {m.performance.title.replace(
+            "{lines}",
+            results.samples.stress_md.lines.toLocaleString(locale),
+          )}
+        </h2>
+        <p class="home-section-lead">{m.performance.lead}</p>
+      </div>
+      <a class="text-link" download href="/benchmarks/writing.json">
+        {m.performance.data} <Download size={15} aria-hidden="true" />
+      </a>
+    </div>
+    <BenchmarkTables locale={locale} />
+  </Fragment>
+  <BenchmarkMeta slot="method" />
+  <Fragment slot="closing">
+    <section class="chapter" id="trust">
+      <p class="eyebrow">
+        03 <i />
+        {m.protection.label}
+      </p>
+      <div class="section-heading">
+        <div class="home-heading-stack">
+          <h2>
+            {m.protection.title.replace(/\n/g, base === "zh-CN" ? "" : " ")}
+          </h2>
+          <p class="home-section-lead">{m.protection.lead}</p>
+        </div>
+        <a class="text-link" href={privacy}>
+          {m.ui.privacy} <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+      <ProtectionCards locale={locale} />
+      <div class="feat-security-foot">
+        <p class="feat-note">{m.protection.boundary}</p>
+        <a href={privacy + "#protection"} class="text-link">
+          {m.protection.details}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter answers" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow">
+          04 <i />
+          {m.ui.faq}
+        </p>
+        <h2 id="faq-title">{m.ui.faqLong}</h2>
+      </div>
+      <div>
+        {questions.map(({ question, answer, link }) => (
+          <details>
+            <summary>
+              {question}
+              <Plus size={19} aria-hidden />
+            </summary>
+            <p>{answer}</p>
+            {link && (
+              <a
+                class="text-link"
+                href={link.href}
+                target={link.href.startsWith("https:") ? "_blank" : undefined}
+                rel={link.href.startsWith("https:") ? "noopener noreferrer" : undefined}
+              >
+                {link.label}
+                <ArrowRight size={15} aria-hidden />
+              </a>
+            )}
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="feat-closing home-closing">
+      <div class="home-closing-copy">
+        <h2>{m.ui.resume}</h2>
+        <Platforms locale={locale} />
+      </div>
+      <div class="actions">
+        <a class="pill solid" href={downloads}>
+          {m.ui.get}
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </Fragment>
+</LandingPage>

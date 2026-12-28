@@ -1,0 +1,11 @@
+Preset,Superficie,Inchiostro,Accento,Contrasto,Livello WCAG,Ideale per
+Carta Nitida,#FFFFFF,#1F2329,#335CFF,15.8,AAA,Scrittura generale e demo
+Avorio Caldo,#FBF7F0,#2A2622,#B45309,14.1,AAA,Saggi lunghi e libri
+Ardesia Fredda,#F5F7FA,#1B2430,#0F766E,14.6,AAA,Specifiche tecniche e revisioni
+Crema Archivio,#F3ECE0,#332B24,#8B4513,12.1,AAA,Note di lettura e ricerca
+Nebbia Mattutina,#F2F5F8,#24303D,#2563EB,12.5,AAA,Note giornaliere e archivi
+Ardesia Notturna,#1B1F27,#E6E9EF,#7AA2F7,13.4,AAA,Scrittura notturna e bozze lunghe
+Terminale Inchiostro,#14161B,#D8DEE9,#88C0D0,13.1,AAA,Blocchi di codice e verifica JSON
+Pino Riposante,#1C211E,#DCE3DD,#86B89A,12.3,AAA,Sessioni estese con poca luce
+Studio Ambra,#1E1B18,#E8E0D5,#E0A458,12.6,AAA,Diario serale senza bagliori
+Crepuscolo Morbido,#222733,#D5DBE8,#8CA6F8,11.8,AAA,Vista divisa e confronti

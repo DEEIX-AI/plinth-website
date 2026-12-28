@@ -1,0 +1,58 @@
+{
+  "version": "0.0.11",
+  "date": "2026-12-19",
+  "device": "Apple M1 Pro · 16 GB · macOS 26.6",
+  "method": {
+    "startup": "Median of 20 launches after one warm-up per file. From process creation to the first visible frame. first_key_article_ms measures until the first edit is rendered. The 10K article contains 10,000 Chinese characters.",
+    "frames": "P95 application work per frame over 300 frames per action, including processing and drawing. The math sample has 1,000 inline and 1,000 display formulas.",
+    "search": "Median of 5 runs after warm-up, from query to first results in 1,000 or 10,000 synthetic notes. One in ten contains the search term.",
+    "memory": "idle_* is the physical footprint of a benchmark process measured 2.5 s after launch on macOS. window_article_13s_mb is a separate measurement of a full desktop window with a 10K article at 13 s. Neither is peak usage or RSS.",
+    "paste": "Median of 5 runs after warm-up. Paste 400 generated Markdown sections in the 10K article through the app text path until the edit is rendered. Excludes the system clipboard."
+  },
+  "metrics": {
+    "startup_article_ms": 183.991,
+    "first_key_article_ms": 210.778,
+    "live_typing_article_p95_ms": 0.8,
+    "scroll_article_p95_ms": 0.61,
+    "typing_answer_50k_p95_ms": 0.77,
+    "scroll_answer_50k_p95_ms": 0.58,
+    "typing_formula_2k_p95_ms": 0.54,
+    "scroll_formula_2k_p95_ms": 0.49,
+    "search_first_1k_ms": 25.5,
+    "search_first_10k_ms": 61.1,
+    "window_article_13s_mb": 53,
+    "scroll_stress_md_p95_ms": 5.66,
+    "typing_stress_md_p95_ms": 21.99,
+    "startup_stress_md_ms": 295.104,
+    "startup_blank_ms": 187.036,
+    "startup_huge_txt_ms": 226.181,
+    "startup_huge_rs_ms": 240.148,
+    "scroll_huge_txt_p95_ms": 1.1,
+    "scroll_huge_rs_p95_ms": 0.72,
+    "idle_huge_txt_mb": 22.0,
+    "idle_huge_rs_mb": 25.0,
+    "idle_article_mb": 22.0,
+    "paste_article_ms": 6.794
+  },
+  "samples": {
+    "stress_md": {
+      "bytes": 5242880,
+      "lines": 403296,
+      "format": "Repeated Markdown headings, bold text and links"
+    },
+    "huge_rs": {
+      "bytes": 138161269,
+      "lines": 4000005,
+      "format": "Rust with comments and emoji"
+    },
+    "huge_txt": {
+      "bytes": 104857650,
+      "lines": 699051,
+      "format": "Plain text"
+    }
+  },
+  "macos_arm64": {
+    "dmg_bytes": 9291665,
+    "main_executable_bytes": 15112336
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "theme-v1",
+  "meta": {
+    "id": "specimen.paper-slate",
+    "name": "Paper Slate",
+    "author": "Plinth",
+    "description": "Balanced editorial reading and engineering theme specimen",
+    "tags": ["light", "editorial", "specimen"],
+    "version": "1.0.0"
+  },
+  "mode": "light",
+  "palette": {
+    "frame": "#F4F5F7",
+    "card": "#FFFFFF",
+    "popup": "#FFFFFF",
+    "text": "#1F2329",
+    "text_muted": "#5C6675",
+    "text_dim": "#8C95A6",
+    "accent": "#335CFF",
+    "accent_fill": "#2F54EB",
+    "selection": "#DCE4FF",
+    "error": "#C93B3B",
+    "warning": "#9A6700"
+  },
+  "dark_override": {
+    "frame": "#14171D",
+    "card": "#1B1F27",
+    "text": "#E6E9EF",
+    "accent": "#7AA2F7",
+    "note": null
+  },
+  "typography": {
+    "ui_font": ["Inter", "Noto Sans SC"],
+    "body_font": ["Source Serif 4", "Noto Serif SC"],
+    "mono_font": ["JetBrains Mono"],
+    "body_size": 16,
+    "line_height": 1.68,
+    "heading_scale": 1.24
+  },
+  "layout": {
+    "content_max_width": 680,
+    "sidebar_width": 248,
+    "paragraph_spacing": 0.72,
+    "border_radius": 6
+  },
+  "checks": {
+    "wcag_aa_body": true,
+    "wcag_aaa_body": true,
+    "alerts_distinct": true,
+    "syntax_balanced": true,
+    "has_custom_css": false
+  }
+}

@@ -1,0 +1,70 @@
+---
+import pageStyles from "@/app/pages.css?url";
+import homeStyles from "@/app/globals.css?inline";
+import { bootstrapScript } from "@/lib/bootstrap";
+import { SITE_URL, type SiteLocale } from "@/lib/content";
+import type { buildMetadata } from "@/lib/seo";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+
+interface Props {
+  locale: SiteLocale;
+  meta: ReturnType<typeof buildMetadata>;
+  missing?: boolean;
+  home?: boolean;
+}
+
+const { locale, meta, missing = false, home = false } = Astro.props;
+const { openGraph: og, twitter, alternates } = meta;
+const image = og.images[0];
+const imageURL = new URL(image.url, SITE_URL).href;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin="anonymous" />
+    {home && <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin="anonymous" />}
+    <script is:inline set:html={bootstrapScript}></script>
+    <title>{missing ? "Page not found · Plinth" : meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="keywords" content={meta.keywords.join(",")} />
+    <meta name="application-name" content={meta.applicationName} />
+    <meta name="creator" content={meta.creator} />
+    <meta name="author" content={meta.authors[0].name} />
+    <link rel="author" href={meta.authors[0].url} />
+    <meta name="category" content={meta.category} />
+    <meta name="google-site-verification" content={meta.verification.google} />
+    <meta name="robots" content={missing ? "noindex" : "index, follow"} />
+    {!missing && <>
+      <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <link rel="canonical" href={alternates.canonical} />
+      {Object.entries(alternates.languages).map(([lang, url]) => (
+        <link rel="alternate" hreflang={lang} href={url} />
+      ))}
+      <meta property="og:title" content={og.title} />
+      <meta property="og:description" content={og.description} />
+      <meta property="og:url" content={og.url} />
+      <meta property="og:site_name" content={og.siteName} />
+      <meta property="og:locale" content={og.locale} />
+      {og.alternateLocale.map((lang) => <meta property="og:locale:alternate" content={lang} />)}
+      <meta property="og:type" content={og.type} />
+      <meta property="og:image" content={imageURL} />
+      <meta property="og:image:alt" content={image.alt} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta name="twitter:card" content={twitter.card} />
+      <meta name="twitter:site" content={twitter.site} />
+      <meta name="twitter:creator" content={twitter.creator} />
+      <meta name="twitter:title" content={twitter.title} />
+      <meta name="twitter:description" content={twitter.description} />
+      <meta name="twitter:image" content={imageURL} />
+    </>}
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {/* The landing page can paint from HTML alone. Other routes share one cacheable stylesheet. */}
+    {home ? <style is:inline set:html={homeStyles} /> : <link rel="stylesheet" href={pageStyles} />}
+  </head>
+  <body><slot /></body>
+</html>

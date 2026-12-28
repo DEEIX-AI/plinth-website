@@ -1,0 +1,388 @@
+.mascot {
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0.45em 0.48em #3021571c);
+}
+.intro {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: clamp(44px, 5vw, 88px) clamp(34px, 3.4vw, 60px);
+}
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+.intro h1 {
+  font-size: clamp(35px, min(4.25vw, 6.5vw - 26px), 55px);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -0.057em;
+}
+:lang(zh) .intro h1 {
+  letter-spacing: -0.038em;
+}
+.intro p {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.27vw, 18px);
+  line-height: 1.6;
+  letter-spacing: -0.018em;
+  color: var(--hint);
+  text-wrap: balance;
+}
+:lang(zh) .intro p {
+  letter-spacing: 0;
+}
+.intro-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 3px;
+}
+.intro-links .platforms {
+  font-size: 13px;
+  gap: 18px;
+}
+.intro-links .platforms svg {
+  font-size: 16px;
+  color: var(--hint);
+}
+.intro-links .pill {
+  padding-inline: 18px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* Plinth editorial secondary CTA */
+.intro-links .try-editor {
+  position: relative;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--site-border-15);
+  border-radius: var(--site-radius);
+  padding-inline: 18px;
+  gap: 8px;
+}
+.intro-links .try-editor:hover {
+  background: color-mix(in srgb, var(--plinth-accent) 5%, var(--paper));
+  border-color: color-mix(in srgb, var(--plinth-accent) 48%, transparent);
+}
+.desk {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  outline: 1px solid var(--site-border-10);
+  outline-offset: -1px;
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+  cursor: pointer;
+}
+/* The theme bootstrap runs before hydration. Fetch only the matching poster. */
+.desk:not([poster]) {
+  background: var(--paper) var(--poster-light) center / cover no-repeat;
+}
+html[data-theme="dark"] .desk:not([poster]) {
+  background-image: var(--poster-dark);
+}
+/* The inline player fits in 1344 physical pixels at these breakpoints. */
+@media (max-width: 480px) and (max-resolution: 3dppx),
+  (max-width: 720px) and (max-resolution: 2dppx),
+  (max-width: 960px) and (max-resolution: 1.5dppx),
+  (max-resolution: 1.1dppx) {
+  .workspace-view {
+    --compact-tour: 1;
+  }
+  .desk:not([poster]) {
+    background-image: var(--compact-light);
+  }
+  html[data-theme="dark"] .desk:not([poster]) {
+    background-image: var(--compact-dark);
+  }
+}
+.tour:fullscreen {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.tour:fullscreen .workspace-view {
+  width: min(100%, (100dvh - 84px) * 4 / 3);
+}
+.workspace-view[data-zoomed="true"] {
+  overflow: auto;
+  max-height: 58dvh;
+  border-radius: var(--site-radius);
+  outline: 1px solid var(--line);
+}
+.workspace-view[data-zoomed="true"] .desk {
+  width: max(100%, 1080px);
+  max-width: none;
+}
+.tour-bar,
+.scene-options {
+  display: flex;
+  align-items: center;
+}
+.tour-bar {
+  margin-top: 0;
+  border: 1px solid var(--site-border-8);
+  border-top: none;
+  border-radius: 0 0 var(--site-radius) var(--site-radius);
+  background: var(--paper);
+  justify-content: center;
+  gap: clamp(16px, 2.35vw, 44px);
+  color: var(--hint);
+}
+.tour-bar > button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+}
+.tour-bar svg {
+  width: 16px;
+  height: 16px;
+}
+.tour-bar > button:first-child svg {
+  width: 13px;
+  height: 13px;
+}
+.scene-options {
+  gap: clamp(15px, 2.4vw, 46px);
+}
+.scene-options button {
+  position: relative;
+  padding-block: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.scene-options button[aria-pressed="true"],
+.tour-bar button:hover {
+  color: var(--ink);
+}
+.scene-options i,
+.scene-options button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--line);
+}
+.scene-options i {
+  transform-origin: left;
+  background: var(--plinth-accent);
+  transform: scaleX(0);
+  transition: transform 0.24s linear;
+}
+.tour-bar .tour-zoom,
+.tour:has([data-zoomed="true"]) .tour-expand {
+  display: none;
+}
+.tour:has([data-zoomed="true"]) .tour-zoom {
+  display: grid;
+}
+@media (min-width: 921px) and (min-aspect-ratio: 5/3) {
+  .intro {
+    padding-block: clamp(30px, 2.8vw, 60px) clamp(26px, 2.4vw, 50px);
+  }
+}
+@media (max-width: 920px) {
+  .tour:not(:fullscreen) .tour-expand {
+    display: none;
+  }
+  .tour:not(:fullscreen) .tour-zoom {
+    display: grid;
+  }
+  .intro {
+    flex-direction: column;
+    align-items: start;
+    gap: 22px;
+    padding-block: 36px 28px;
+  }
+  .intro-links {
+    flex-direction: row;
+    gap: 26px;
+  }
+}
+@media (max-width: 640px) {
+  .intro {
+    padding-block: 32px 22px;
+  }
+  .intro h1 {
+    font-size: clamp(25px, 7.8vw, 44px);
+  }
+  :lang(en) .intro h1 {
+    font-size: clamp(30px, 9.3vw, 50px);
+  }
+  .intro p {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .intro h1 span,
+  .intro p span {
+    display: block;
+  }
+  .intro-links {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .intro-links .platforms {
+    gap: 15px;
+    font-size: 12px;
+  }
+  .tour-bar {
+    gap: 0;
+    margin-top: 6px;
+  }
+  .tour-bar > button {
+    width: 29px;
+  }
+  .scene-options {
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .scene-options button {
+    font-size: clamp(10px, 2.95vw, 14px);
+  }
+}
+@media (max-width: 760px) {
+  .intro-links .pill {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+.intro-links .download-short {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .intro-links .download-short {
+    display: inline;
+  }
+  .intro-links .product-name {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .intro-links .pill {
+    padding-right: 14px;
+  }
+  .intro-links .solid {
+    padding-left: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .intro-links .actions {
+    gap: 8px;
+  }
+  .intro-links .pill {
+    padding-inline: 10px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .intro-links .try-editor {
+    padding-left: 3px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+}
+.playground {
+  --inset: clamp(12px, 1.8vw, 24px);
+  --outside: clamp(14px, min(4vw, 4.5dvh), 64px);
+  --bar-height: 80px;
+  --available: calc(100dvh - 2 * var(--outside) - var(--bar-height) - var(--inset));
+  position: fixed;
+  margin: auto;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--site-radius);
+  border: 1px solid var(--site-border-10);
+  padding: 0 var(--inset) var(--inset);
+  width: calc(min(1120px, var(--available) * 4 / 3) + 2 * var(--inset));
+  max-width: calc(100vw - 2 * var(--outside));
+  max-height: calc(100dvh - 2 * var(--outside));
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.25);
+}
+/* Reserve the editor before either the JS chunk or the Wasm runtime has loaded. */
+.playground-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--fog);
+  border-radius: calc(var(--site-radius) - 1px);
+  border: 1px solid var(--site-border-8);
+}
+.playground-viewport > span {
+  display: none;
+}
+.playground-viewport > span:only-child {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  font-size: 13px;
+  color: var(--hint);
+}
+.playground-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: var(--bar-height);
+  padding-block: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.playground-bar strong {
+  font-weight: 600;
+}
+.playground-bar span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--hint);
+}
+@media (max-width: 760px), (max-height: 670px) {
+  .playground {
+    --bar-height: 88px;
+    --inset: 12px;
+  }
+  .playground-bar {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .playground-bar span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px), (max-height: 350px) {
+  .playground {
+    --bar-height: 102px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    scroll-behavior: auto;
+  }
+  .website * {
+    transition: none !important;
+  }
+  .website .loose-leaf {
+    transform: none;
+  }
+}

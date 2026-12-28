@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from "astro";
+import Site from "@/layouts/Site.astro";
+import Home from "@/components/Home.astro";
+import { SiteFrame } from "@/components/SiteFrame";
+import { DownloadsPage } from "@/components/DownloadsPage";
+import { ExtensionsPage } from "@/components/ExtensionsPage";
+import { PrivacyPage } from "@/components/PrivacyPage";
+import { locales, localizedPath, pages, sourceLocale, type SiteLocale, type SitePage } from "@/lib/languages";
+import { getMessages } from "@/lib/messages";
+import { siteMetadata } from "@/lib/seo";
+import { releaseInfo, changelogFor } from "@/lib/release-snapshot";
+
+export const getStaticPaths = (() =>
+  locales.flatMap((locale) => pages.map((page) => ({
+    params: { path: localizedPath(locale, page === "home" ? "/" : "/" + page).slice(1) || undefined },
+    props: { locale, page },
+  })))
+) satisfies GetStaticPaths;
+
+interface Props { locale: SiteLocale; page: SitePage }
+const { locale, page } = Astro.props;
+const m = getMessages(locale);
+const shared = { locale, ui: m.ui };
+const releases = page === "downloads" ? await releaseInfo() : null;
+const history = page === "downloads" ? await changelogFor(sourceLocale(locale)) : null;
+---
+<Site locale={locale} meta={siteMetadata(locale, page)} home={page === "home"}>
+  {page === "home" && <Home locale={locale} />}
+  {page === "privacy" && (
+    <SiteFrame client:load {...shared} page="privacy">
+      <PrivacyPage locale={locale} />
+    </SiteFrame>
+  )}
+  {page === "extensions" && <ExtensionsPage client:load {...shared} extensionsPage={m.extensionsPage} />}
+  {page === "downloads" && releases && history && (
+    <DownloadsPage client:load {...shared} {...releases} {...history} changelogCopy={m.changelogPage} />
+  )}
+</Site>

@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Plinth 收费吗？需要注册吗？",
+      "answer": "Plinth 是完全免费且开源的桌面软件（GPL-3.0），没有订阅墙或付费解锁，无需注册账号，断网也能正常写作和搜索本地笔记。"
+    },
+    "platforms": {
+      "question": "支持哪些系统？有手机版吗？",
+      "answer": "支持 macOS、Windows 和 Linux。暂时没有 iOS 或 Android 版。在手机上，选一款支持同一云盘的 Markdown 编辑器就能接着写。"
+    },
+    "archive": {
+      "question": "Plinth 是开源的吗？",
+      "answer": "是的，完全开源。Plinth 的全部 Rust 源码均采用 GPL-3.0 协议在 GitHub 公开，你可以自由审计代码、自行编译或提交 Issue 与 PR；主题、语言包和社区扩展目录维护在 plinth-extensions。"
+    },
+    "extensions": {
+      "question": "支持主题、语言包和自定义扩展吗？",
+      "answer": "支持。在「设置 → 扩展」中可直接浏览并安装官方和社区的主题、文件图标与界面语言包；你也可以零 Rust 编写自己的扩展并提交到 plinth-extensions 目录。"
+    },
+    "portable": {
+      "question": "换回其他编辑器，需要导出笔记吗？",
+      "answer": "不用。Plinth 直接读写原来的 .md 文件。搬到另一台电脑时，把笔记和附件文件夹一起复制，保留相对路径，图片就能照常显示。"
+    },
+    "privacy": {
+      "question": "Plinth 会把笔记上传到服务器吗？",
+      "answer": "Plinth 不会自动上传本地笔记。文件以明文保存在你选的文件夹里。加载外链图片时，Plinth 会向图片所在的网站发出请求。"
+    },
+    "sync": {
+      "question": "怎么在两台电脑之间同步笔记？",
+      "answer": "Plinth 没有自带的云同步服务。把笔记和附件放进 iCloud Drive 或 OneDrive，在两台电脑上打开同一个同步文件夹即可。"
+    },
+    "conflict": {
+      "question": "两台电脑同时改了一篇笔记，会互相覆盖吗？",
+      "answer": "如果云盘同步来的版本与你未保存的修改冲突，Plinth 会暂停自动保存。你可以先比较差异，也可以保留两份再合并。"
+    },
+    "history": {
+      "question": "删错一段又保存了，还能找回来吗？",
+      "answer": "在「文件 → 本地版本历史」里找删除前的快照。每个文件路径最多保留 30 份，每份上限 2 MiB。大文件模式不记录快照。"
+    },
+    "long": {
+      "question": "几万字的长文，每敲一个字都要重新排版吗？",
+      "answer": "通常只需重排正在编辑的段落。改动标题时，目录也可能需要更新。桌面版用 Rust 原生排版，不依赖 WebView。"
+    },
+    "search": {
+      "question": "一万篇笔记，全文搜索要等多久？",
+      "answer": "在 1 万篇测试笔记中搜一个关键词，首批结果用时 {ms} 毫秒。这是预热后 5 次搜索的中位数，测试设备为 {device}。"
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "长文阅读 · 快速滚动",
+      "title": "刚才那段引文在哪儿？",
+      "context": "评审已经讲到最后一张图，有人想核对前面引用的一篇博客。只记得标题在访谈记录之后。",
+      "steps": [
+        "从故障流程图开始向下滚动",
+        "快速翻过代码、访谈和数据表",
+        "从文末往回滚，停在博客标题处"
+      ],
+      "outcome": "找到《确认导出以后，文件去哪儿了？》。记住标题，下次就能从大纲直接跳到这里。"
+    },
+    "library": {
+      "category": "知识库 · 快速打开",
+      "title": "从 800 份笔记里找出 0142",
+      "context": "测试同事说「0142 又复现了」。你只记得编号，忘了半年前把这份记录放进了哪个文件夹。",
+      "steps": [
+        "按 ⌘ P 打开文件搜索",
+        "输入 0142，筛出对应的测试记录",
+        "按回车查看复现步骤"
+      ],
+      "outcome": "0142 测的是在中英混排的表格里查找。复测后，可以直接在这份 Markdown 里补上结果。"
+    },
+    "engineering": {
+      "category": "故障复盘 · Mermaid、SQL、TypeScript",
+      "title": "批量导出卡在 99%，哪些任务要重跑？",
+      "context": "日志里有 480 条超时记录。同一个任务每重试一次，就会多一条。对照流程图和 SQL，按任务编号去重。",
+      "steps": [
+        "沿流程图找到超时重试的路径",
+        "读 SQL，核对任务数和账号数",
+        "按 ⌘ / 查看源码，再切回排版视图"
+      ],
+      "outcome": "每个任务失败 4 次，共 120 个任务，涉及 87 个账号。工程师按任务补跑，客服按账号发信。"
+    },
+    "config": {
+      "category": "排查配置 · JSON",
+      "title": "重试 3 次，为什么有 4 条日志？",
+      "context": "每个任务都有 4 条读取记录，配置里的 maxRetries 却是 3。先查清这个字段管的是哪几次。",
+      "steps": [
+        "打开任务配置的结构预览",
+        "展开 retry，核对上限和触发条件",
+        "分栏对照结构图与 JSON 源码"
+      ],
+      "outcome": "首次读取 1 次，超时后重试 3 次。配置与日志一致，无需修改上限。"
+    },
+    "report": {
+      "category": "经营月报 · CSV 分栏对照",
+      "title": "一家店多了 62 单，全区只多了 48 单？",
+      "context": "北站店晚班的超时订单从 80 单涨到 142 单。开会前，先把月报和门店原表放在一起，核对差额。",
+      "steps": [
+        "从侧栏拖出「09 门店明细.csv」",
+        "拖到正文右侧，松开鼠标分栏",
+        "在表格预览中查看 North 的 PM 行"
+      ],
+      "outcome": "其余五个班次合计少了 14 单。剔除取消订单后，全区超时率从 4% 升至 5%，上升 1 个百分点。"
+    },
+    "meeting": {
+      "category": "会议纪要 · 任务清单",
+      "title": "下午两点，谁来顶班？",
+      "context": "北站店要试行新排班。纪要里的「酌情增派人手」还得写明谁发名单、何时回访、周五由谁复盘。",
+      "steps": [
+        "在「谁来跟进」里勾选已发名单",
+        "跳到给店长的摘要末尾",
+        "写下发送时间和回访日期"
+      ],
+      "outcome": "11:45，名单已发。周三回访北站晚班，周五对照另外两家店的数据，再决定是否调整排班。"
+    },
+    "clip": {
+      "category": "博客剪藏 · YAML 属性",
+      "title": "这句话是原文，还是我的批注？",
+      "context": "半年前保存的博客和上周的访谈都提到导出后找不到文件。写简报时，得把原话和自己的判断分开。",
+      "steps": [
+        "展开属性，核对作者、链接和标签",
+        "按 ⌘ / 查看 YAML 和引用标记",
+        "回到文末，补上访谈编号 P02"
+      ],
+      "outcome": "示例博文为原创。用桌面版收藏网页时，可以把富文本粘贴到笔记里，在文首记下出处，在文末写批注。"
+    },
+    "research": {
+      "category": "用户研究 · 查找与引用",
+      "title": "三个人点了两次，谁多存了一份？",
+      "context": "初稿写着「三位受访者都重复导出」。P02 却说「我知道它好了，可我不知道它放哪儿了。」回到访谈记录，看看第二次点击后发生了什么。",
+      "steps": [
+        "按 ⌘ F 查找 P02",
+        "核对原话和现场观察，按 Esc 退出",
+        "用 ⌘ P 打开「06 研究简报」"
+      ],
+      "outcome": "只有 P01 意外生成了副本。P02 打开窗口确认路径后就取消了，P03 则有意保留两个版本。"
+    },
+    "studio": {
+      "category": "声学报告 · 曲线与 LaTeX",
+      "title": "戴上耳机，底鼓怎么没了？",
+      "context": "混音师在监听位削掉了 6 dB 的低频。换到耳机里，底鼓几乎消失了。先把麦克风前移 35 厘米，看看房间对听感有多大影响。",
+      "steps": [
+        "对照移动前后的两条频响曲线",
+        "核对 49 Hz 和 66 Hz 的读数",
+        "切到源码检查 LaTeX，再切回公式"
+      ],
+      "outcome": "49 Hz 的峰值下降 6.2 dB，66 Hz 的凹陷只改善了 0.3 dB。下一步，分开测量左右声道。"
+    }
+  },
+  "index": [
+    "长文滚动",
+    "知识库",
+    "代码笔记",
+    "JSON",
+    "经营月报",
+    "会议纪要",
+    "博客剪藏",
+    "访谈整理",
+    "数学公式"
+  ],
+  "groups": {
+    "writing": "写作与排版",
+    "library": "查找与组织",
+    "engineering": "技术写作",
+    "reference": "分栏与预览",
+    "export": "保存与分享"
+  },
+  "tools": {
+    "format": [
+      "实时排版与源码",
+      "直接在排好版的正文里修改标题、链接和引用。按 ⌘ / 切换到 Markdown 源码。",
+      "查看源码",
+      "查看排版"
+    ],
+    "focus": [
+      "专注与打字机模式",
+      "按 F8 淡化其他段落。按 F9 让正在输入的这一行保持在屏幕中间。",
+      "开启专注",
+      "退出专注"
+    ],
+    "tasks": [
+      "任务清单",
+      "勾选任务，正文会划掉这一项，Markdown 文件里也会写入 [x]。",
+      "勾选第一项",
+      "取消勾选"
+    ],
+    "open": [
+      "快速打开",
+      "按 ⌘ P，输入部分文件名或编号，就能打开深藏在子文件夹里的笔记。",
+      "查找 0142",
+      "查看文件树"
+    ],
+    "quote": [
+      "文内查找与全文搜索",
+      "按 ⌘ F 在当前笔记里找一句话。搜索整个工作区，还能找到引用过它的其他文档。",
+      "查找 P02",
+      "查看原话"
+    ],
+    "props": [
+      "YAML 属性",
+      "在文首记录作者、来源和标签。展开属性面板，或直接修改 YAML。",
+      "查看 YAML",
+      "查看属性"
+    ],
+    "flow": [
+      "Mermaid 流程图",
+      "在代码块里写下节点和箭头，流程图就出现在正文里。",
+      "查看源码",
+      "查看流程图"
+    ],
+    "math": [
+      "LaTeX 公式",
+      "在句子里插入变量，或另起一行写推导。切回 LaTeX 检查单位和下标。",
+      "查看 LaTeX",
+      "查看公式"
+    ],
+    "code": [
+      "代码高亮",
+      "在同一篇笔记里写 SQL 查询和 TypeScript 测试。每个代码块按标注的语言高亮。",
+      "查看 TypeScript",
+      "查看 SQL"
+    ],
+    "split": [
+      "分栏对照",
+      "把标签页或侧栏文件拖到编辑区边缘。一边看曲线，一边核对原始读数。",
+      "查看读数",
+      "查看曲线"
+    ],
+    "sheet": [
+      "CSV、TSV 与 Excel",
+      "以只读表格预览数据。横向滚动到差额列，核对每个班次的变化。",
+      "查看差额",
+      "返回首列"
+    ],
+    "nodes": [
+      "JSON 结构图",
+      "沿分支找到嵌套字段，也可以把结构图和 JSON 源码并排查看。",
+      "查看源码",
+      "查看结构图"
+    ],
+    "folder": [
+      "本地文件与附件",
+      "直接打开已有文件夹。用相对路径引用图片，移动整个文件夹时链接依然有效。",
+      "查看附件",
+      "查看文件夹"
+    ],
+    "styles": [
+      "主题与排版",
+      "切换明暗主题，调整字体、行高、段距和栏宽。原文保持不变。",
+      "切到深色",
+      "切到浅色"
+    ],
+    "export": [
+      "导出与分享",
+      "导出 PDF 供审阅，生成 HTML 网页或 PNG 长图。交给同事续写时，分享 Markdown 和附件。",
+      "查看格式",
+      "收起格式"
+    ]
+  },
+  "extras": [
+    [
+      "笔记链接",
+      "输入 [[文件名]] 链接另一篇笔记，点击就能回到原文。"
+    ],
+    [
+      "插入与移动内容",
+      "在空行输入 / 插入表格或代码块。拖动段落旁的手柄即可调整顺序。"
+    ],
+    [
+      "大纲导航",
+      "点击大纲里的标题，在正文、附录和参考资料之间跳转。"
+    ],
+    [
+      "自动保存与草稿恢复",
+      "停笔、切换标签或离开窗口时自动保存。开启「热退出」，下次打开可继续编辑未保存的草稿。"
+    ],
+    [
+      "参考文档预览",
+      "在笔记旁只读预览 PDF、Word 和 EPUB 文件，放大插图查看细节。"
+    ],
+    [
+      "快捷键与工作区设置",
+      "自定义常用命令的快捷键。每个项目可以单独设置排版。"
+    ]
+  ],
+  "scenes": [
+    "旅行手记",
+    "分栏核对",
+    "故障复盘",
+    "文件检索",
+    "声学报告"
+  ],
+  "privacy": {
+    "eyebrow": "隐私说明",
+    "title": "笔记保存在本机。",
+    "lead": "Plinth 桌面版把修改写回原来的 Markdown 文件。设置、最近打开记录和恢复副本都存在本机。使用统计默认关闭，需你同意后才会发送。崩溃日志不会自动上传。在「设置 → 通用 → 隐私」同意后，Plinth 向 Cloudflare 托管的服务发送随机安装 ID、系统类型、版本、UTC 周起始日、活跃和编辑天数及首次编辑周标记，不包含文件信息或地区。可跨周关联的标签和明细保留约十周，长期只保留汇总。关闭后会清除本地 ID 和待发数据。",
+    "networkSection": {
+      "title": "什么时候会联网？",
+      "bullets": [
+        {
+          "label": "检查更新",
+          "detail": "配置了更新源的版本会定期检查更新。可在设置里关闭自动检查，或在 config.json 中设置 \"update\": {\"autoCheck\": false}。"
+        },
+        {
+          "label": "加载外链图片",
+          "detail": "Plinth 默认不加载网络图片。升级后会保留你之前明确设置的偏好。开启加载后，预览 Markdown 时会向图片所在的网站发出请求。"
+        },
+        {
+          "label": "使用外部服务",
+          "detail": "打开外部链接、导入网页或连接远程 Git 或 SSH 目录时，Plinth 会访问相应服务。应用内的更新日志可离线阅读。"
+        }
+      ],
+      "paragraphs": [
+        "官网的在线试写使用浏览器中的临时示例。切换示例、刷新或离开页面后，改动会清空。"
+      ]
+    },
+    "storageTitle": "本机存储位置",
+    "storageIntro": "选择操作系统，查看各类文件所在的目录。修改 config.json 时，请保留其他设置。",
+    "storageHeaders": [
+      "配置文件",
+      "恢复副本与本地历史",
+      "图片缓存",
+      "崩溃日志"
+    ],
+    "storageNotes": [
+      "Linux 默认使用 ~/.config、~/.local/state 和 ~/.cache。字体和自定义标签位于 $XDG_DATA_HOME/plinth/fonts，默认路径为 ~/.local/share/plinth/fonts。",
+      "Windows 便携版将配置、恢复副本、缓存和日志保存在程序旁的 data 文件夹里。",
+      "恢复副本、已放弃的草稿和本地历史可能包含笔记正文。工作区锁保存在系统运行时目录或临时目录。升级会保留已有文件。"
+    ],
+    "feedbackTitle": "反馈问题与报告漏洞",
+    "feedbackParagraphs": [
+      "反馈问题时，请附上「设置 → 关于」中的版本号、操作系统、安装包类型和能复现问题的最小示例。",
+      "公开截图或日志前，请移除用户名、文件路径、主机名、凭据、私人笔记和敏感的终端输出。安全漏洞请私下报告。"
+    ],
+    "issuesLabel": "在 GitHub 提交问题",
+    "securityLabel": "私下报告漏洞"
+  },
+  "ui": {
+    "heading": "Markdown，边写边排版。",
+    "lead": "用 Plinth 写长文、查笔记。无需登录，断网也能编辑本地 .md 文件。",
+    "languagePrivacy": "网站将语言选择和关闭提示的记录保存在此浏览器中。",
+    "tour": "产品演示",
+    "features": "功能",
+    "cases": "使用案例",
+    "changelog": "更新日志",
+    "faq": "常见问题",
+    "download": "下载",
+    "menu": "导航菜单",
+    "main": "主导航",
+    "product": "产品",
+    "resources": "资源",
+    "technical": "技术写作",
+    "library": "知识库",
+    "privacy": "隐私说明",
+    "contact": "联系",
+    "editor": "本地 Markdown 编辑器",
+    "copy": "复制邮箱地址",
+    "archive": "查看 GitHub 源码",
+    "based": "源自 ",
+    "design": "界面设计参考 ",
+    "write": "写笔记、找资料、核对数据。",
+    "allFeatures": "查看全部功能",
+    "meetings": "从会议纪要到研究简报。",
+    "allCases": "查看全部 9 个案例",
+    "lake": "小隙的湖畔日记",
+    "suitcase": "小隙的旅行箱",
+    "faqLong": "常见问题",
+    "resume": "打开笔记，接着写。",
+    "get": "下载 Plinth",
+    "nine": "Plinth 的九种用法。",
+    "casesIntro": "核对月报、整理访谈，或追查一次导出故障。点击步骤看演示，也可以直接在浏览器里编辑示例。",
+    "fiction": "案例与数据均为虚构，快捷键以 macOS 为例。",
+    "allTools": "查看全部功能",
+    "featuresLabel": "功能一览",
+    "titleFeatures": "从写第一行到导出全文。",
+    "featuresIntro": "点击预览，切换 Markdown 源码、试试专注模式，或看看流程图背后的代码。",
+    "keys": "演示使用 macOS 快捷键。",
+    "more": "更多编辑功能",
+    "editSample": "选一份示例，在线试写。",
+    "seeCases": "浏览使用案例",
+    "pause": "暂停演示",
+    "play": "播放演示",
+    "live": "在线实时试写",
+    "tourTitle": "Plinth 产品演示",
+    "shrink": "还原窗口",
+    "zoom": "放大查看，可拖动",
+    "exitFull": "退出全屏",
+    "full": "全屏查看",
+    "activities": "按场景浏览",
+    "step": "跳转到操作步骤",
+    "liveCase": "在线实时试写",
+    "getSample": "下载示例项目",
+    "enlarge": "放大预览",
+    "close": "关闭",
+    "groups": "按功能浏览",
+    "liveTitle": "Plinth 在线实时试写",
+    "temporary": "切换示例、刷新或离开页面会清空改动。",
+    "closeEditor": "关闭试写",
+    "loading": "正在加载编辑器…",
+    "apple": "Apple 芯片",
+    "intel": "Intel 芯片",
+    "installer": "安装程序",
+    "msi": "MSI 安装包",
+    "portable": "便携版",
+    "universal": "通用版",
+    "channel": "发布通道",
+    "stable": "稳定版",
+    "betaInfo": "抢先试用新功能。安装后将继续接收 Beta 版更新。",
+    "downloadInfo": "按操作系统和芯片类型选择安装包。安装后，打开笔记文件夹就能写。",
+    "new": "本版更新",
+    "installers": "安装包",
+    "device": "当前设备",
+    "arch": " 架构",
+    "checksums": "SHA-256 校验和",
+    "requested": "已发起下载 ",
+    "retry": "重试下载",
+    "release": "查看发布详情",
+    "feedback": "交流与反馈",
+    "discord": "加入 Discord",
+    "subscribe": "订阅重要版本通知",
+    "copied": "已复制邮箱地址",
+    "success": "订阅成功。重要版本发布时，我们会发邮件通知你。",
+    "already": "这个邮箱已订阅。",
+    "invalid": "请检查邮箱地址。",
+    "error": "订阅失败，请稍后重试。",
+    "exampleEmail": "邮箱地址",
+    "email": "接收版本通知的邮箱",
+    "sending": "订阅中…",
+    "subscribed": "已订阅",
+    "notify": "订阅更新",
+    "only": "只在重要版本发布时发送邮件。",
+    "editorInput": "Plinth 编辑器输入区",
+    "retryEditor": "加载失败，点击重试",
+    "greet": "和小隙打个招呼",
+    "privacyNav": "隐私说明目录",
+    "docs": "文档",
+    "extensions": "扩展",
+    "software": "软件",
+    "ecosystem": "生态",
+    "community": "开源社区",
+    "footerLead": "本地优先的开源 Markdown 写作软件，使用 Rust 构建，离线编辑本地 .md 文件。",
+    "openSource": "开源协议",
+    "quickstart": "扩展快速上手",
+    "catalogSpec": "目录与审核规范",
+    "sourceCode": "GitHub 源码",
+    "releases": "发布版本",
+    "issues": "问题反馈",
+    "toggleTheme": "切换深色模式",
+    "communityNav": "社区",
+    "macGuide": {
+      "toggle": "首次打开被 macOS 拦截？查看 3 步开启方式",
+      "title": "macOS 首次打开指南",
+      "reason": "Plinth 为开源项目，暂未购买 Apple 付费公证，macOS 会默认拦截未公证应用。安装包由 GitHub Actions 公开源码构建，可对照底部 SHA-256 校验。",
+      "hide": "收起",
+      "step1Title": "先拖入「应用程序」",
+      "step1Body": "打开 .dmg，将 Plinth 拖进「应用程序」文件夹。不要在 .dmg 内直接双击打开。",
+      "step2Title": "遇到提示先点「完成」",
+      "step2Body": "从「应用程序」打开 Plinth；若系统弹出安全拦截提示，点「完成」或「好」关闭即可。",
+      "step3Title": "在系统设置中点「仍然打开」",
+      "step3Body": "前往「系统设置 → 隐私与安全性」，滑到底部「安全性」找到 Plinth，点「仍然打开」并验证密码或触控 ID（仅首次需要）。",
+      "damagedTitle": "如果提示「已损坏，无法打开」或未看到「仍然打开」",
+      "damagedBody": "按 ⌘ + 空格 打开「终端」，粘贴下方命令后回车（清除下载隔离标记，无需管理员密码）：",
+      "copy": "复制",
+      "copied": "已复制",
+      "fullDoc": "查看完整 macOS 安装与排障文档",
+      "figureAlt": "macOS 系统设置示意：在「隐私与安全性」底部的「安全性」区域点击「仍然打开」以放行 Plinth"
+    },
+    "fonts": "字库",
+    "latestVersion": "当前版本",
+    "releasedOn": "发布于",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "社区与说明",
+      "fontsDesc": "138 款开源可商用字体，按需校验下载",
+      "casesDesc": "九个可在线试写的 Markdown 示例项目",
+      "changelogDesc": "与 GitHub Releases 同步的版本记录",
+      "communityDesc": "GitHub、Discord、X 与开源协作入口",
+      "privacyDesc": "本机存储路径与联网边界说明",
+      "faqDesc": "关于 Plinth 的常见问题解答"
+    },
+    "themeBuilder": "主题工坊"
+  },
+  "performance": {
+    "label": "性能对比",
+    "title": "{lines} 行 Markdown",
+    "lead": "打开、滚动和编辑一份 5 MiB 的文档要多久？",
+    "firstFrame": "万字文章首屏",
+    "firstEdit": "从启动到首字上屏",
+    "search1k": "搜索千篇笔记 · 首批结果",
+    "search10k": "搜索万篇笔记 · 首批结果",
+    "typing": "输入帧耗时 P95",
+    "scrolling": "滚动帧耗时 P95",
+    "sample": "测试样稿",
+    "article": "1 万汉字",
+    "answer": "5 万汉字",
+    "math": "2,000 个公式",
+    "method": "查看测试方法与数据",
+    "data": "下载 Plinth 实测数据 · JSON",
+    "demo": "长文演示 · 项目交接文档",
+    "tryLong": "在线试写长文",
+    "frames": "每项连续测 300 帧。P95 表示 95% 的帧处理耗时不超过该值，只计算应用内处理和绘制。公式样稿含行内和独立公式各 1,000 个。",
+    "runs": "启动测 20 次，计时到首屏或首字上屏。粘贴和搜索各测 5 次，计时到排版完成或出现首批结果。均取预热后的中位数，结果因设备而异。",
+    "memory": "万字文章 · 窗口空闲内存",
+    "memoryNote": "单独打开桌面窗口，启动 13 秒后读取 macOS 物理内存占用。",
+    "text": "文本处理",
+    "scrollTab": "滚动",
+    "inputTab": "输入",
+    "openTab": "首屏",
+    "toFrame": "启动到首屏",
+    "replay": "重播对比",
+    "compare": "返回对比",
+    "app": "应用性能",
+    "launch": "启动速度",
+    "blank": "从启动到显示空白窗口",
+    "footprint": "空闲内存",
+    "textFile": "打开 100 MiB 纯文本后",
+    "large": "大文件首屏",
+    "rust": "132 MiB · 约 400 万行 Rust 代码",
+    "package": "安装包",
+    "paste": "粘贴 400 节 Markdown",
+    "probe": "启动耗时取预热后 20 次测试的中位数。空闲内存取基准进程启动 2.5 秒后的物理内存占用。",
+    "measured": "实测",
+    "scenario": "Plinth 为实测值，WebView 为可调的示例值。",
+    "edit": "调整 WebView 数值",
+    "apply": "应用",
+    "reset": "恢复默认值",
+    "slow": "动画按耗时比例慢放。",
+    "timeSaved": "少用 {value}",
+    "memorySaved": "少占 {value}",
+    "downloadSaved": "少下载 {value}",
+    "more": "多用 {value}",
+    "equal": "相同",
+    "bundled": "示例安装包包含运行时。"
+  },
+  "protection": {
+    "label": "隐私与文件安全",
+    "title": "原稿留在本机，\n旧稿也能找回。",
+    "lead": "Plinth 直接读写你选的文件夹。写作和搜索无需登录。使用统计默认关闭，需你同意后才会发送。崩溃日志不会自动上传。",
+    "tryConflict": "试试「保留两份」",
+    "details": "查看文件保护与联网说明",
+    "conflict": {
+      "title": "改到同一行，先比较",
+      "body": "遇到无法自动合并的修改，Plinth 会暂停这篇笔记的自动保存。比较两版后，可以把自己的修改另存一份。"
+    },
+    "history": {
+      "title": "找回删掉的段落",
+      "body": "打开「本地版本历史」恢复旧稿。每个路径最多保留 30 份快照，单份上限 2 MiB。大文件模式不记录快照。"
+    },
+    "updates": {
+      "title": "安装更新前先验签",
+      "body": "应用内更新会核对安装包大小和 Ed25519 签名。任何一项不符，Plinth 都会停止安装。"
+    },
+    "boundary": "本地 .md 文件是明文。能读取文件夹的人也能看到笔记。把文件夹放进同步盘后，云盘会按你的设置同步。请为重要资料另做备份。",
+    "scenario": "发布会几点开始？",
+    "story": "你刚把开场时间改成 10:30，云盘却同步来一份写着 09:30 的日程。试着保留两份，看看哪份会写回原文件。",
+    "example": {
+      "demo": "交互示例",
+      "event": "新产品发布会",
+      "time": "开场时间",
+      "titles": [
+        "磁盘上的文件已更改",
+        "对比修改",
+        "已保留两份"
+      ],
+      "sides": [
+        "磁盘上的版本",
+        "未保存的修改"
+      ],
+      "actions": [
+        "比较",
+        "保留两份",
+        "再试一次"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "更新日志",
+    "title": "每个版本的更新、修复与演进",
+    "lead": "Plinth 桌面版的完整发布记录，与 GitHub Releases 保持同步。",
+    "latest": "当前最新",
+    "totalReleases": "已收录版本",
+    "license": "开源协议",
+    "viewOnGithub": "在 GitHub 查看",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "下载最新版",
+    "showMore": "展开完整说明",
+    "showLess": "收起说明",
+    "stable": "稳定版",
+    "beta": "测试版",
+    "empty": "更新日志正在同步中，请前往 GitHub Releases 查看最新发布。"
+  },
+  "communityPage": {
+    "eyebrow": "开源社区",
+    "title": "与写作者和开发者一起共建 Plinth",
+    "lead": "Plinth 基于 GPL-3.0 完全开源。你可以提交 Issue 与 PR，或零 Rust 制作主题和扩展。",
+    "stats": {
+      "licenseLabel": "开源协议",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "界面语言",
+      "languagesValue": "14 种（12 语言包）",
+      "platformsLabel": "支持平台",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "数据形态",
+      "offlineValue": "纯本地 .md"
+    },
+    "channelsEyebrow": "交流渠道",
+    "channelsTitle": "加入讨论与反馈",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "查看完整 Rust 源码、提交 Bug 反馈、发起功能讨论或贡献 Pull Request。",
+        "cta": "打开主仓库"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "和写作者与贡献者实时交流、分享主题与配置经验、获取上手帮助。",
+        "cta": "加入 Discord"
+      },
+      {
+        "id": "x",
+        "title": "X 与邮件",
+        "desc": "关注版本动态，或通过邮件直接联系维护者反馈问题与安全事项。",
+        "cta": "前往 X"
+      }
+    ],
+    "ecosystemEyebrow": "扩展生态",
+    "ecosystemTitle": "主题、图标与扩展目录",
+    "ecosystemLead": "只需 JSON 与 TOML 清单文件就能扩展 Plinth，无需安装 Rust 工具链。",
+    "ecosystemCards": [
+      {
+        "title": "官方扩展目录",
+        "desc": "浏览 12 个官方界面语言包、开发模板以及经过审核的社区扩展目录。",
+        "cta": "浏览 plinth-extensions"
+      },
+      {
+        "title": "扩展开发指南",
+        "desc": "几分钟掌握 plugin.json、theme.toml 配色 Token、iconThemes、语言包与本地校验。",
+        "cta": "查看开发文档"
+      },
+      {
+        "title": "目录与审核规范",
+        "desc": "对照提交清单、JSON Schema 与安全审核规则，将你的扩展上架到官方目录。",
+        "cta": "查看目录规范"
+      }
+    ],
+    "translateEyebrow": "多语言支持",
+    "translateTitle": "14 种官方界面语言",
+    "translateLead": "官网与桌面端已覆盖 14 种语言（英文与简体中文内置，其余 12 个官方语言包统一维护在 plinth-extensions）。",
+    "translateCta": "查看语言包说明",
+    "newsletterTitle": "订阅重要版本通知"
+  },
+  "fontsPage": {
+    "eyebrow": "官方字库目录",
+    "title": "精选开源字体，按需校验下载",
+    "lead": "Plinth 安装包只内置精选字体清单与轻量字样图，不会打包几百 MB 的字体文件。点击下载时才从固定上游版本拉取，经长度与 SHA-256 校验后连同原版开源协议存放在 Plinth 私有目录，不修改系统字库。",
+    "stats": {
+      "countLabel": "收录字族",
+      "countValue": "138 款开源字体",
+      "scriptsLabel": "覆盖语种",
+      "scriptsValue": "拉丁 · 中日韩 · 希腊 · 西里尔",
+      "verifyLabel": "完整性校验",
+      "verifyValue": "固定版本 + SHA-256",
+      "localLabel": "本机与导入",
+      "localValue": "扫描 + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "机制说明",
+    "pillarsTitle": "安装包保持轻量，排版交给你决定",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "目录内置，按需校验下载",
+        "desc": "安装包仅携带字体清单、上游固定版本与轻量字样图。主动下载时核对文件大小和 SHA-256 校验值，并将原版许可证保存在 Plinth 私有目录中。"
+      },
+      {
+        "id": "scan",
+        "title": "系统字体扫描与缺字筛查",
+        "desc": "可直接扫描本机已安装的所有字体，并用相同的多维标签筛选。输入自定义样文即可同屏对比，一键过滤缺失任意汉字或标点的字族。"
+      },
+      {
+        "id": "pairing",
+        "title": "中西文分离搭配与本地导入",
+        "desc": "界面、正文和代码均支持单独指定西文与 CJK 字体。也可以导入本地 .ttf、.otf 或 .zip 字体包，仅在 Plinth 内生效，不污染系统环境。"
+      }
+    ],
+    "catalogEyebrow": "字库清单",
+    "catalogTitle": "全部 138 款官方收录字族",
+    "catalogLead": "字样预览来自与客户端相同的上游校验版本。可按语种、字形、字宽、用途与风格组合筛选。",
+    "searchPlaceholder": "搜索字族名、中文名或上游来源…",
+    "clearSearch": "清除搜索",
+    "resetFilters": "重置筛选",
+    "all": "全部",
+    "showing": "共 {count} / {total} 款字族",
+    "emptyTitle": "没有匹配的字族",
+    "emptyDesc": "试试减少筛选条件，或换个字族名、来源关键词搜索。",
+    "groups": {
+      "language": "语种",
+      "form": "字形",
+      "usage": "用途",
+      "style": "风格"
+    },
+    "filters": {
+      "latin": "拉丁",
+      "french": "法文",
+      "simplified": "简体中文",
+      "traditional": "繁体中文",
+      "hongkong": "港版繁体",
+      "japanese": "日文",
+      "korean": "韩文",
+      "greek": "希腊文",
+      "cyrillic": "西里尔文",
+      "sans": "无衬线",
+      "serif": "衬线",
+      "monospace": "等宽",
+      "proportional": "比例",
+      "interface": "界面",
+      "reading": "正文阅读",
+      "heading": "标题",
+      "code": "代码",
+      "terminal": "终端",
+      "book": "书刊",
+      "hand": "手写 / 楷体",
+      "pixel": "像素",
+      "round": "圆体",
+      "geometric": "几何",
+      "legible": "易辨"
+    },
+    "card": {
+      "source": "上游",
+      "license": "协议"
+    },
+    "ctaTitle": "在 Plinth 里试排这些字体",
+    "ctaDownload": "下载 Plinth",
+    "ctaDocs": "字体与主题文档"
+  },
+  "extensionsPage": {
+    "eyebrow": "扩展目录",
+    "title": "扩展与官方语言包",
+    "lead": "浏览为 Plinth 打造的官方与社区扩展包。每个扩展均固定到 GitHub Release 版本并做 SHA-256 校验，只需 JSON 和 TOML 即可编写，无需安装 Rust。",
+    "createCta": "创建扩展",
+    "submitCta": "提交到目录",
+    "stats": {
+      "totalLabel": "已收录扩展",
+      "totalValue": "{count} 个已校验",
+      "categoriesLabel": "扩展类型",
+      "categoriesValue": "3 大分类",
+      "verifyLabel": "完整性校验",
+      "verifyValue": "固定版本 + SHA-256",
+      "authoringLabel": "开发方式",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "搜索扩展名称、ID 或仓库…",
+    "clearSearch": "清除搜索",
+    "all": "全部",
+    "official": "官方",
+    "showing": "共 {count} / {total} 个扩展",
+    "viewDetails": "查看详情",
+    "emptyTitle": "没有匹配的扩展",
+    "emptyDesc": "试试清空搜索关键词或切换到其他分类。",
+    "categoryEmptyTitle": "该分类暂无已上架扩展",
+    "categoryEmptyDesc": "官方与社区扩展审核合并进 plinth-extensions 后会同步出现在这里。你可以先查看开发文档与示例模板。",
+    "categories": {
+      "languages": "语言包",
+      "themes": "主题",
+      "icons": "图标主题"
+    },
+    "detail": {
+      "back": "返回扩展目录",
+      "version": "版本",
+      "id": "扩展 ID",
+      "minPlinth": "最低 Plinth 版本",
+      "categories": "分类",
+      "permissions": "权限声明",
+      "noPermissions": "无需任何权限",
+      "sha256": "SHA-256",
+      "copySha": "复制",
+      "copied": "已复制",
+      "installHeading": "安装方式",
+      "installHint": "在 Plinth 桌面端打开「设置 → 扩展」即可直接浏览安装；也可以下载下方 .zip 包后选择「手动安装」。",
+      "downloadZip": "下载 .zip",
+      "visitRepo": "访问仓库",
+      "close": "关闭详情"
+    },
+    "faqEyebrow": "常见问题",
+    "faqTitle": "关于扩展目录",
+    "faqs": [
+      {
+        "question": "什么是 Plinth 扩展？",
+        "answer": "Plinth 扩展是以 JSON 和 TOML 清单为主（可搭配 SVG 图标或 Fluent 翻译文件）的声明式资源包，用来扩展界面语言包、配色主题、样式覆盖层与文件图标。"
+      },
+      {
+        "question": "怎么安装扩展？",
+        "answer": "在 Plinth 桌面端打开「设置 → 扩展」，可以直接浏览并一键安装官方目录中的扩展；也可以先下载 .zip 压缩包，再通过「手动安装」导入。"
+      },
+      {
+        "question": "安装扩展安全吗？",
+        "answer": "所有收录到官方目录的扩展均在 plinth-extensions 经过人工审核，固定到具体 GitHub Release 标签，并在安装前核对 SHA-256 哈希。语言包、主题和图标包不声明任何权限。"
+      },
+      {
+        "question": "编写扩展需要 Rust 环境吗？",
+        "answer": "不需要。直接从 plinth-extensions 里的模板目录起步，使用 Python 3.11+ 本地校验并打包为 .zip，发布到 GitHub Release 后提 PR 添加目录项即可。"
+      }
+    ]
+  }
+}

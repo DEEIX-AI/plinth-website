@@ -1,0 +1,3311 @@
+[
+  {
+    "index": 0,
+    "id": "inter",
+    "family": "Inter",
+    "label": "Inter",
+    "rank": 1,
+    "bytes": 876576,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Inter",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/inter/OFL.txt"
+  },
+  {
+    "index": 1,
+    "id": "geist",
+    "family": "Geist",
+    "label": "Geist",
+    "rank": 2,
+    "bytes": 169056,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "heading"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Geist",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/geist/OFL.txt"
+  },
+  {
+    "index": 2,
+    "id": "red-hat-text",
+    "family": "Red Hat Text",
+    "label": "Red Hat Text",
+    "rank": 6,
+    "bytes": 97332,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "interface"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Red%20Hat%20Text",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/redhattext/OFL.txt"
+  },
+  {
+    "index": 3,
+    "id": "nunito-sans",
+    "family": "Nunito Sans",
+    "label": "Nunito Sans",
+    "rank": 7,
+    "bytes": 571240,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Nunito%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nunitosans/OFL.txt"
+  },
+  {
+    "index": 4,
+    "id": "ibm-plex-sans",
+    "family": "IBM Plex Sans",
+    "label": "IBM Plex Sans",
+    "rank": 8,
+    "bytes": 537244,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=IBM%20Plex%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexsans/OFL.txt"
+  },
+  {
+    "index": 5,
+    "id": "atkinson-hyperlegible-next",
+    "family": "Atkinson Hyperlegible Next",
+    "label": "Atkinson Hyperlegible Next",
+    "rank": 9,
+    "bytes": 114552,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "interface"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Atkinson%20Hyperlegible%20Next",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/atkinsonhyperlegiblenext/OFL.txt"
+  },
+  {
+    "index": 6,
+    "id": "merriweather",
+    "family": "Merriweather",
+    "label": "Merriweather",
+    "rank": 13,
+    "bytes": 4628080,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Merriweather",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/merriweather/OFL.txt"
+  },
+  {
+    "index": 7,
+    "id": "pt-serif",
+    "family": "PT Serif",
+    "label": "PT Serif",
+    "rank": 17,
+    "bytes": 359048,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=PT%20Serif",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ptserif/OFL.txt"
+  },
+  {
+    "index": 8,
+    "id": "roboto-serif",
+    "family": "Roboto Serif",
+    "label": "Roboto Serif",
+    "rank": 18,
+    "bytes": 3944924,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Roboto%20Serif",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/robotoserif/OFL.txt"
+  },
+  {
+    "index": 9,
+    "id": "lora",
+    "family": "Lora",
+    "label": "Lora",
+    "rank": 19,
+    "bytes": 212196,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Lora",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/lora/OFL.txt"
+  },
+  {
+    "index": 10,
+    "id": "spectral",
+    "family": "Spectral",
+    "label": "Spectral",
+    "rank": 20,
+    "bytes": 261088,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Spectral",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/spectral/OFL.txt"
+  },
+  {
+    "index": 11,
+    "id": "bitter",
+    "family": "Bitter",
+    "label": "Bitter",
+    "rank": 21,
+    "bytes": 328636,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Bitter",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bitter/OFL.txt"
+  },
+  {
+    "index": 12,
+    "id": "paper-mono",
+    "family": "Paper Mono",
+    "label": "Paper Mono",
+    "rank": 26,
+    "bytes": 114756,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "interface",
+      "code"
+    ],
+    "style": [],
+    "sourceLabel": "Paper Mono",
+    "sourceUrl": "https://github.com/paper-design/paper-mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/paper-design/paper-mono/blob/391e8031bd46736d3bf3c3426bf34785fa94077b/OFL.txt"
+  },
+  {
+    "index": 13,
+    "id": "geist-mono",
+    "family": "Geist Mono",
+    "label": "Geist Mono",
+    "rank": 27,
+    "bytes": 171948,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "interface"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Geist%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/geistmono/OFL.txt"
+  },
+  {
+    "index": 14,
+    "id": "ibm-plex-mono",
+    "family": "IBM Plex Mono",
+    "label": "IBM Plex Mono",
+    "rank": 28,
+    "bytes": 135580,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=IBM%20Plex%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexmono/OFL.txt"
+  },
+  {
+    "index": 15,
+    "id": "source-code-pro",
+    "family": "Source Code Pro",
+    "label": "Source Code Pro",
+    "rank": 29,
+    "bytes": 212340,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Source%20Code%20Pro",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourcecodepro/OFL.txt"
+  },
+  {
+    "index": 16,
+    "id": "jetbrains-mono",
+    "family": "JetBrains Mono",
+    "label": "JetBrains Mono",
+    "rank": 30,
+    "bytes": 187208,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=JetBrains%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/jetbrainsmono/OFL.txt"
+  },
+  {
+    "index": 17,
+    "id": "fira-code",
+    "family": "Fira Code",
+    "label": "Fira Code",
+    "rank": 33,
+    "bytes": 260364,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Fira%20Code",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/firacode/OFL.txt"
+  },
+  {
+    "index": 18,
+    "id": "cascadia-code",
+    "family": "Cascadia Code",
+    "label": "Cascadia Code",
+    "rank": 34,
+    "bytes": 727940,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Cascadia%20Code",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cascadiacode/OFL.txt"
+  },
+  {
+    "index": 19,
+    "id": "atkinson-hyperlegible-mono",
+    "family": "Atkinson Hyperlegible Mono",
+    "label": "Atkinson Hyperlegible Mono",
+    "rank": 35,
+    "bytes": 53960,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Atkinson%20Hyperlegible%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/atkinsonhyperlegiblemono/OFL.txt"
+  },
+  {
+    "index": 20,
+    "id": "lxgw-wenkai-tc",
+    "family": "LXGW WenKai TC",
+    "label": "霞鶩文楷 TC",
+    "rank": 43,
+    "bytes": 15341148,
+    "languages": [
+      "traditional",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "LXGW WenKai",
+    "sourceUrl": "https://github.com/lxgw/LxgwWenKaiTC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiTC/blob/dd9464779864a7d3efa7626498b9a39fa880097a/OFL.txt"
+  },
+  {
+    "index": 21,
+    "id": "lxgw-wenkai-gb",
+    "family": "LXGW WenKai GB",
+    "label": "霞鹜文楷 GB",
+    "rank": 49,
+    "bytes": 26170696,
+    "languages": [
+      "simplified",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "LXGW WenKai",
+    "sourceUrl": "https://github.com/lxgw/LxgwWenKaiGB",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiGB/blob/20aa2b45ba613e011f101f767ea11395577bf8af/OFL.txt"
+  },
+  {
+    "index": 22,
+    "id": "pretendard",
+    "family": "Pretendard Variable",
+    "label": "프리텐다드",
+    "rank": 66,
+    "bytes": 6739336,
+    "languages": [
+      "korean",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Pretendard",
+    "sourceUrl": "https://github.com/orioncactus/pretendard",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/orioncactus/pretendard/blob/v1.3.9/LICENSE"
+  },
+  {
+    "index": 23,
+    "id": "nanumgothic",
+    "family": "NanumGothic",
+    "label": "나눔고딕",
+    "rank": 70,
+    "bytes": 2054744,
+    "languages": [
+      "korean",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "interface"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=NanumGothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nanumgothic/OFL.txt"
+  },
+  {
+    "index": 24,
+    "id": "nanummyeongjo",
+    "family": "NanumMyeongjo",
+    "label": "나눔명조",
+    "rank": 72,
+    "bytes": 3058408,
+    "languages": [
+      "korean",
+      "latin"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=NanumMyeongjo",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nanummyeongjo/OFL.txt"
+  },
+  {
+    "index": 25,
+    "id": "sarasa-mono-tc",
+    "family": "Sarasa Mono TC",
+    "label": "更紗黑體等寬 TC",
+    "rank": 74,
+    "bytes": 50816214,
+    "languages": [
+      "traditional",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Sarasa Gothic",
+    "sourceUrl": "https://github.com/be5invis/Sarasa-Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/v1.0.44/LICENSE"
+  },
+  {
+    "index": 26,
+    "id": "lxgw-wenkai-mono-tc",
+    "family": "LXGW WenKai Mono TC",
+    "label": "霞鶩文楷等寬 TC",
+    "rank": 75,
+    "bytes": 15350816,
+    "languages": [
+      "traditional",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "monospace",
+    "usage": [
+      "code"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "LXGW WenKai",
+    "sourceUrl": "https://github.com/lxgw/LxgwWenKaiTC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiTC/blob/dd9464779864a7d3efa7626498b9a39fa880097a/OFL.txt"
+  },
+  {
+    "index": 27,
+    "id": "sarasa-mono-sc",
+    "family": "Sarasa Mono SC",
+    "label": "更纱黑体等宽 SC",
+    "rank": 76,
+    "bytes": 49872776,
+    "languages": [
+      "simplified",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Sarasa Gothic",
+    "sourceUrl": "https://github.com/be5invis/Sarasa-Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/v1.0.44/LICENSE"
+  },
+  {
+    "index": 28,
+    "id": "lxgw-wenkai-mono-gb",
+    "family": "LXGW WenKai Mono GB",
+    "label": "霞鹜文楷等宽 GB",
+    "rank": 77,
+    "bytes": 26198796,
+    "languages": [
+      "simplified",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "monospace",
+    "usage": [
+      "code"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "LXGW WenKai",
+    "sourceUrl": "https://github.com/lxgw/LxgwWenKaiGB",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiGB/blob/20aa2b45ba613e011f101f767ea11395577bf8af/OFL.txt"
+  },
+  {
+    "index": 29,
+    "id": "sarasa-mono-j",
+    "family": "Sarasa Mono J",
+    "label": "更紗ゴシック等幅 J",
+    "rank": 78,
+    "bytes": 51615775,
+    "languages": [
+      "japanese",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Sarasa Gothic",
+    "sourceUrl": "https://github.com/be5invis/Sarasa-Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/v1.0.44/LICENSE"
+  },
+  {
+    "index": 30,
+    "id": "m-plus-1-code",
+    "family": "M PLUS 1 Code",
+    "label": "M PLUS 1 Code",
+    "rank": 79,
+    "bytes": 3933000,
+    "languages": [
+      "japanese",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=M%20PLUS%201%20Code",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/mplus1code/OFL.txt"
+  },
+  {
+    "index": 31,
+    "id": "d2coding",
+    "family": "D2Coding",
+    "label": "D2Coding",
+    "rank": 84,
+    "bytes": 21298887,
+    "languages": [
+      "korean",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "D2Coding",
+    "sourceUrl": "https://github.com/naver/d2-coding-font",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/naver/d2-coding-font"
+  },
+  {
+    "index": 32,
+    "id": "sarasa-mono-k",
+    "family": "Sarasa Mono K",
+    "label": "사라사 고딕 등폭 K",
+    "rank": 85,
+    "bytes": 50297059,
+    "languages": [
+      "korean",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Sarasa Gothic",
+    "sourceUrl": "https://github.com/be5invis/Sarasa-Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/v1.0.44/LICENSE"
+  },
+  {
+    "index": 33,
+    "id": "fusion-pixel-12px-prop-zh-hans",
+    "family": "Fusion Pixel 12px Prop zh-Hans",
+    "label": "缝合像素 12px · 比例",
+    "rank": 86,
+    "bytes": 51250684,
+    "languages": [
+      "simplified",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [
+      "pixel"
+    ],
+    "sourceLabel": "Fusion Pixel",
+    "sourceUrl": "https://github.com/TakWolf/fusion-pixel-font",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/TakWolf/fusion-pixel-font"
+  },
+  {
+    "index": 34,
+    "id": "fusion-pixel-12px-mono-zh-hans",
+    "family": "Fusion Pixel 12px Mono zh-Hans",
+    "label": "缝合像素 12px · 等宽",
+    "rank": 87,
+    "bytes": 50905692,
+    "languages": [
+      "simplified",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "heading",
+      "code"
+    ],
+    "style": [
+      "pixel"
+    ],
+    "sourceLabel": "Fusion Pixel",
+    "sourceUrl": "https://github.com/TakWolf/fusion-pixel-font",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/TakWolf/fusion-pixel-font"
+  },
+  {
+    "index": 35,
+    "id": "sarasa-mono-hc",
+    "family": "Sarasa Mono HC",
+    "label": "更紗黑體等寬 HC",
+    "rank": 73,
+    "bytes": 50924947,
+    "languages": [
+      "traditional",
+      "hongkong",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Sarasa Gothic",
+    "sourceUrl": "https://github.com/be5invis/Sarasa-Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/v1.0.44/LICENSE"
+  },
+  {
+    "index": 36,
+    "id": "roboto",
+    "family": "Roboto",
+    "label": "Roboto",
+    "rank": 167,
+    "bytes": 488584,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Roboto",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/roboto/OFL.txt"
+  },
+  {
+    "index": 37,
+    "id": "open-sans",
+    "family": "Open Sans",
+    "label": "Open Sans",
+    "rank": 88,
+    "bytes": 532636,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Open%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/opensans/OFL.txt"
+  },
+  {
+    "index": 38,
+    "id": "source-sans-3",
+    "family": "Source Sans 3",
+    "label": "Source Sans 3",
+    "rank": 89,
+    "bytes": 646340,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Source%20Sans%203",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourcesans3/OFL.txt"
+  },
+  {
+    "index": 39,
+    "id": "noto-sans",
+    "family": "Noto Sans",
+    "label": "Noto Sans",
+    "rank": 90,
+    "bytes": 2049096,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosans/OFL.txt"
+  },
+  {
+    "index": 40,
+    "id": "lato",
+    "family": "Lato",
+    "label": "Lato",
+    "rank": 91,
+    "bytes": 656568,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Lato",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/lato/OFL.txt"
+  },
+  {
+    "index": 41,
+    "id": "work-sans",
+    "family": "Work Sans",
+    "label": "Work Sans",
+    "rank": 92,
+    "bytes": 361072,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Work%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/worksans/OFL.txt"
+  },
+  {
+    "index": 42,
+    "id": "manrope",
+    "family": "Manrope",
+    "label": "Manrope",
+    "rank": 93,
+    "bytes": 164700,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Manrope",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/manrope/OFL.txt"
+  },
+  {
+    "index": 43,
+    "id": "figtree",
+    "family": "Figtree",
+    "label": "Figtree",
+    "rank": 94,
+    "bytes": 62712,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Figtree",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/figtree/OFL.txt"
+  },
+  {
+    "index": 44,
+    "id": "libre-franklin",
+    "family": "Libre Franklin",
+    "label": "Libre Franklin",
+    "rank": 95,
+    "bytes": 187436,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Libre%20Franklin",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/librefranklin/OFL.txt"
+  },
+  {
+    "index": 45,
+    "id": "rubik",
+    "family": "Rubik",
+    "label": "Rubik",
+    "rank": 96,
+    "bytes": 359804,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Rubik",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/rubik/OFL.txt"
+  },
+  {
+    "index": 46,
+    "id": "outfit",
+    "family": "Outfit",
+    "label": "Outfit",
+    "rank": 97,
+    "bytes": 110884,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "interface"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Outfit",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/outfit/OFL.txt"
+  },
+  {
+    "index": 47,
+    "id": "dm-sans",
+    "family": "DM Sans",
+    "label": "DM Sans",
+    "rank": 98,
+    "bytes": 240164,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=DM%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/dmsans/OFL.txt"
+  },
+  {
+    "index": 48,
+    "id": "public-sans",
+    "family": "Public Sans",
+    "label": "Public Sans",
+    "rank": 99,
+    "bytes": 103316,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Public%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/publicsans/OFL.txt"
+  },
+  {
+    "index": 49,
+    "id": "plus-jakarta-sans",
+    "family": "Plus Jakarta Sans",
+    "label": "Plus Jakarta Sans",
+    "rank": 100,
+    "bytes": 176288,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "interface"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Plus%20Jakarta%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/plusjakartasans/OFL.txt"
+  },
+  {
+    "index": 50,
+    "id": "space-grotesk",
+    "family": "Space Grotesk",
+    "label": "Space Grotesk",
+    "rank": 101,
+    "bytes": 136676,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "interface"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Space%20Grotesk",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/spacegrotesk/OFL.txt"
+  },
+  {
+    "index": 51,
+    "id": "pt-sans",
+    "family": "PT Sans",
+    "label": "PT Sans",
+    "rank": 102,
+    "bytes": 442960,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=PT%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ptsans/OFL.txt"
+  },
+  {
+    "index": 52,
+    "id": "montserrat",
+    "family": "Montserrat",
+    "label": "Montserrat",
+    "rank": 176,
+    "bytes": 744936,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Montserrat",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/montserrat/OFL.txt"
+  },
+  {
+    "index": 53,
+    "id": "comfortaa",
+    "family": "Comfortaa",
+    "label": "Comfortaa",
+    "rank": 103,
+    "bytes": 201756,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "round"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Comfortaa",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/comfortaa/OFL.txt"
+  },
+  {
+    "index": 54,
+    "id": "urbanist",
+    "family": "Urbanist",
+    "label": "Urbanist",
+    "rank": 104,
+    "bytes": 84840,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "interface"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Urbanist",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/urbanist/OFL.txt"
+  },
+  {
+    "index": 55,
+    "id": "exo-2",
+    "family": "Exo 2",
+    "label": "Exo 2",
+    "rank": 105,
+    "bytes": 303940,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "interface"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Exo%202",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/exo2/OFL.txt"
+  },
+  {
+    "index": 56,
+    "id": "commissioner",
+    "family": "Commissioner",
+    "label": "Commissioner",
+    "rank": 106,
+    "bytes": 728952,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Commissioner",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/commissioner/OFL.txt"
+  },
+  {
+    "index": 57,
+    "id": "golos-text",
+    "family": "Golos Text",
+    "label": "Golos Text",
+    "rank": 107,
+    "bytes": 180364,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Golos%20Text",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/golostext/OFL.txt"
+  },
+  {
+    "index": 58,
+    "id": "mulish",
+    "family": "Mulish",
+    "label": "Mulish",
+    "rank": 108,
+    "bytes": 211988,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Mulish",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/mulish/OFL.txt"
+  },
+  {
+    "index": 59,
+    "id": "recursive",
+    "family": "Recursive",
+    "label": "Recursive",
+    "rank": 109,
+    "bytes": 2379132,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Recursive",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/recursive/OFL.txt"
+  },
+  {
+    "index": 60,
+    "id": "instrument-sans",
+    "family": "Instrument Sans",
+    "label": "Instrument Sans",
+    "rank": 110,
+    "bytes": 194336,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Instrument%20Sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/instrumentsans/OFL.txt"
+  },
+  {
+    "index": 61,
+    "id": "onest",
+    "family": "Onest",
+    "label": "Onest",
+    "rank": 111,
+    "bytes": 193056,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Onest",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/onest/OFL.txt"
+  },
+  {
+    "index": 62,
+    "id": "source-serif-4",
+    "family": "Source Serif 4",
+    "label": "Source Serif 4",
+    "rank": 112,
+    "bytes": 1209508,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Source%20Serif%204",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourceserif4/OFL.txt"
+  },
+  {
+    "index": 63,
+    "id": "noto-serif",
+    "family": "Noto Serif",
+    "label": "Noto Serif",
+    "rank": 113,
+    "bytes": 1887192,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoserif/OFL.txt"
+  },
+  {
+    "index": 64,
+    "id": "eb-garamond",
+    "family": "EB Garamond",
+    "label": "EB Garamond",
+    "rank": 114,
+    "bytes": 851176,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=EB%20Garamond",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ebgaramond/OFL.txt"
+  },
+  {
+    "index": 65,
+    "id": "crimson-pro",
+    "family": "Crimson Pro",
+    "label": "Crimson Pro",
+    "rank": 115,
+    "bytes": 246324,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Crimson%20Pro",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/crimsonpro/OFL.txt"
+  },
+  {
+    "index": 66,
+    "id": "literata",
+    "family": "Literata",
+    "label": "Literata",
+    "rank": 116,
+    "bytes": 955132,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Literata",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/literata/OFL.txt"
+  },
+  {
+    "index": 67,
+    "id": "libre-baskerville",
+    "family": "Libre Baskerville",
+    "label": "Libre Baskerville",
+    "rank": 117,
+    "bytes": 171900,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Libre%20Baskerville",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/librebaskerville/OFL.txt"
+  },
+  {
+    "index": 68,
+    "id": "vollkorn",
+    "family": "Vollkorn",
+    "label": "Vollkorn",
+    "rank": 118,
+    "bytes": 577864,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Vollkorn",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/vollkorn/OFL.txt"
+  },
+  {
+    "index": 69,
+    "id": "alegreya",
+    "family": "Alegreya",
+    "label": "Alegreya",
+    "rank": 119,
+    "bytes": 425288,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Alegreya",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/alegreya/OFL.txt"
+  },
+  {
+    "index": 70,
+    "id": "playfair-display",
+    "family": "Playfair Display",
+    "label": "Playfair Display",
+    "rank": 168,
+    "bytes": 300724,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Playfair%20Display",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/playfairdisplay/OFL.txt"
+  },
+  {
+    "index": 71,
+    "id": "bodoni-moda",
+    "family": "Bodoni Moda",
+    "label": "Bodoni Moda",
+    "rank": 121,
+    "bytes": 162104,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Bodoni%20Moda",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bodonimoda/OFL.txt"
+  },
+  {
+    "index": 72,
+    "id": "cormorant-garamond",
+    "family": "Cormorant Garamond",
+    "label": "Cormorant Garamond",
+    "rank": 122,
+    "bytes": 1195560,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Cormorant%20Garamond",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cormorantgaramond/OFL.txt"
+  },
+  {
+    "index": 73,
+    "id": "spectral-sc",
+    "family": "Spectral SC",
+    "label": "Spectral SC",
+    "rank": 123,
+    "bytes": 260936,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Spectral%20SC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/spectralsc/OFL.txt"
+  },
+  {
+    "index": 74,
+    "id": "gentium-plus",
+    "family": "Gentium Plus",
+    "label": "Gentium Plus",
+    "rank": 124,
+    "bytes": 822956,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Gentium%20Plus",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gentiumplus/OFL.txt"
+  },
+  {
+    "index": 75,
+    "id": "charis-sil",
+    "family": "Charis SIL",
+    "label": "Charis SIL",
+    "rank": 125,
+    "bytes": 752900,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Charis%20SIL",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/charissil/OFL.txt"
+  },
+  {
+    "index": 76,
+    "id": "brygada-1918",
+    "family": "Brygada 1918",
+    "label": "Brygada 1918",
+    "rank": 126,
+    "bytes": 242256,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Brygada%201918",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/brygada1918/OFL.txt"
+  },
+  {
+    "index": 77,
+    "id": "newsreader",
+    "family": "Newsreader",
+    "label": "Newsreader",
+    "rank": 127,
+    "bytes": 451664,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Newsreader",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/newsreader/OFL.txt"
+  },
+  {
+    "index": 78,
+    "id": "old-standard-tt",
+    "family": "Old Standard TT",
+    "label": "Old Standard TT",
+    "rank": 128,
+    "bytes": 249668,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Old%20Standard%20TT",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/oldstandardtt/OFL.txt"
+  },
+  {
+    "index": 79,
+    "id": "zilla-slab",
+    "family": "Zilla Slab",
+    "label": "Zilla Slab",
+    "rank": 129,
+    "bytes": 270104,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Zilla%20Slab",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/zillaslab/OFL.txt"
+  },
+  {
+    "index": 80,
+    "id": "stix-two-text",
+    "family": "STIX Two Text",
+    "label": "STIX Two Text",
+    "rank": 130,
+    "bytes": 418956,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=STIX%20Two%20Text",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/stixtwotext/OFL.txt"
+  },
+  {
+    "index": 81,
+    "id": "roboto-mono",
+    "family": "Roboto Mono",
+    "label": "Roboto Mono",
+    "rank": 131,
+    "bytes": 183700,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Roboto%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/robotomono/OFL.txt"
+  },
+  {
+    "index": 82,
+    "id": "noto-sans-mono",
+    "family": "Noto Sans Mono",
+    "label": "Noto Sans Mono",
+    "rank": 132,
+    "bytes": 1708408,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosansmono/OFL.txt"
+  },
+  {
+    "index": 83,
+    "id": "inconsolata",
+    "family": "Inconsolata",
+    "label": "Inconsolata",
+    "rank": 133,
+    "bytes": 347180,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Inconsolata",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/inconsolata/OFL.txt"
+  },
+  {
+    "index": 84,
+    "id": "anonymous-pro",
+    "family": "Anonymous Pro",
+    "label": "Anonymous Pro",
+    "rank": 134,
+    "bytes": 158100,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Anonymous%20Pro",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/anonymouspro/OFL.txt"
+  },
+  {
+    "index": 85,
+    "id": "space-mono",
+    "family": "Space Mono",
+    "label": "Space Mono",
+    "rank": 135,
+    "bytes": 99356,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Space%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/spacemono/OFL.txt"
+  },
+  {
+    "index": 86,
+    "id": "overpass-mono",
+    "family": "Overpass Mono",
+    "label": "Overpass Mono",
+    "rank": 136,
+    "bytes": 258800,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Overpass%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/overpassmono/OFL.txt"
+  },
+  {
+    "index": 87,
+    "id": "martian-mono",
+    "family": "Martian Mono",
+    "label": "Martian Mono",
+    "rank": 137,
+    "bytes": 148460,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Martian%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/martianmono/OFL.txt"
+  },
+  {
+    "index": 88,
+    "id": "victor-mono",
+    "family": "Victor Mono",
+    "label": "Victor Mono",
+    "rank": 138,
+    "bytes": 194312,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Victor%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/victormono/OFL.txt"
+  },
+  {
+    "index": 89,
+    "id": "dm-mono",
+    "family": "DM Mono",
+    "label": "DM Mono",
+    "rank": 139,
+    "bytes": 49744,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=DM%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/dmmono/OFL.txt"
+  },
+  {
+    "index": 90,
+    "id": "red-hat-mono",
+    "family": "Red Hat Mono",
+    "label": "Red Hat Mono",
+    "rank": 140,
+    "bytes": 68356,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Red%20Hat%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/redhatmono/OFL.txt"
+  },
+  {
+    "index": 91,
+    "id": "cutive-mono",
+    "family": "Cutive Mono",
+    "label": "Cutive Mono",
+    "rank": 141,
+    "bytes": 80004,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "monospace",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Cutive%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cutivemono/OFL.txt"
+  },
+  {
+    "index": 92,
+    "id": "cousine",
+    "family": "Cousine",
+    "label": "Cousine",
+    "rank": 142,
+    "bytes": 296856,
+    "languages": [
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Cousine",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cousine/OFL.txt"
+  },
+  {
+    "index": 93,
+    "id": "intel-one-mono",
+    "family": "Intel One Mono",
+    "label": "Intel One Mono",
+    "rank": 143,
+    "bytes": 125144,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Intel%20One%20Mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/intelonemono/OFL.txt"
+  },
+  {
+    "index": 94,
+    "id": "noto-sans-sc",
+    "family": "Noto Sans SC",
+    "label": "思源黑体",
+    "rank": 167,
+    "bytes": 17772300,
+    "languages": [
+      "simplified",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20SC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/OFL.txt"
+  },
+  {
+    "index": 95,
+    "id": "noto-serif-sc",
+    "family": "Noto Serif SC",
+    "label": "思源宋体",
+    "rank": 168,
+    "bytes": 25125512,
+    "languages": [
+      "simplified",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif%20SC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoserifsc/OFL.txt"
+  },
+  {
+    "index": 96,
+    "id": "zcool-xiaowei",
+    "family": "ZCOOL XiaoWei",
+    "label": "站酷小薇体",
+    "rank": 147,
+    "bytes": 6313808,
+    "languages": [
+      "simplified",
+      "latin"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=ZCOOL%20XiaoWei",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/zcoolxiaowei/OFL.txt"
+  },
+  {
+    "index": 97,
+    "id": "noto-sans-tc",
+    "family": "Noto Sans TC",
+    "label": "思源黑體 TC",
+    "rank": 150,
+    "bytes": 11941968,
+    "languages": [
+      "traditional",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20TC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanstc/OFL.txt"
+  },
+  {
+    "index": 98,
+    "id": "zen-maru-gothic",
+    "family": "Zen Maru Gothic",
+    "label": "Zen Maru Gothic",
+    "rank": 151,
+    "bytes": 3832756,
+    "languages": [
+      "japanese",
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "round"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Zen%20Maru%20Gothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/zenmarugothic/OFL.txt"
+  },
+  {
+    "index": 99,
+    "id": "noto-serif-tc",
+    "family": "Noto Serif TC",
+    "label": "思源宋體 TC",
+    "rank": 152,
+    "bytes": 16851596,
+    "languages": [
+      "traditional",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif%20TC",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoseriftc/OFL.txt"
+  },
+  {
+    "index": 100,
+    "id": "iansui",
+    "family": "Iansui",
+    "label": "芫荽",
+    "rank": 153,
+    "bytes": 9420560,
+    "languages": [
+      "traditional",
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": null,
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Iansui",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/iansui/OFL.txt"
+  },
+  {
+    "index": 101,
+    "id": "noto-sans-hk",
+    "family": "Noto Sans HK",
+    "label": "思源黑體 HK",
+    "rank": 154,
+    "bytes": 11905808,
+    "languages": [
+      "hongkong",
+      "traditional",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20HK",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanshk/OFL.txt"
+  },
+  {
+    "index": 102,
+    "id": "noto-serif-hk",
+    "family": "Noto Serif HK",
+    "label": "思源宋體 HK",
+    "rank": 155,
+    "bytes": 16828640,
+    "languages": [
+      "hongkong",
+      "traditional",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif%20HK",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoserifhk/OFL.txt"
+  },
+  {
+    "index": 103,
+    "id": "zen-kaku-gothic-new",
+    "family": "Zen Kaku Gothic New",
+    "label": "Zen Kaku Gothic New",
+    "rank": 156,
+    "bytes": 2360248,
+    "languages": [
+      "japanese",
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Zen%20Kaku%20Gothic%20New",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/zenkakugothicnew/OFL.txt"
+  },
+  {
+    "index": 104,
+    "id": "shippori-mincho",
+    "family": "Shippori Mincho",
+    "label": "Shippori Mincho",
+    "rank": 158,
+    "bytes": 8677284,
+    "languages": [
+      "japanese",
+      "latin"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Shippori%20Mincho",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/shipporimincho/OFL.txt"
+  },
+  {
+    "index": 105,
+    "id": "zen-old-mincho",
+    "family": "Zen Old Mincho",
+    "label": "Zen Old Mincho",
+    "rank": 159,
+    "bytes": 5442512,
+    "languages": [
+      "japanese",
+      "latin",
+      "french",
+      "cyrillic",
+      "greek"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Zen%20Old%20Mincho",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/zenoldmincho/OFL.txt"
+  },
+  {
+    "index": 106,
+    "id": "klee-one",
+    "family": "Klee One",
+    "label": "Klee One",
+    "rank": 161,
+    "bytes": 8724204,
+    "languages": [
+      "japanese",
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": null,
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [
+      "hand"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Klee%20One",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/kleeone/OFL.txt"
+  },
+  {
+    "index": 107,
+    "id": "dotgothic16",
+    "family": "DotGothic16",
+    "label": "DotGothic16",
+    "rank": 172,
+    "bytes": 2069236,
+    "languages": [
+      "japanese",
+      "latin",
+      "french",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "heading"
+    ],
+    "style": [
+      "pixel"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=DotGothic16",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/dotgothic16/OFL.txt"
+  },
+  {
+    "index": 108,
+    "id": "gowun-dodum",
+    "family": "Gowun Dodum",
+    "label": "Gowun Dodum",
+    "rank": 162,
+    "bytes": 7229088,
+    "languages": [
+      "korean",
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Gowun%20Dodum",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gowundodum/OFL.txt"
+  },
+  {
+    "index": 109,
+    "id": "gowun-batang",
+    "family": "Gowun Batang",
+    "label": "Gowun Batang",
+    "rank": 165,
+    "bytes": 8433296,
+    "languages": [
+      "korean",
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Gowun%20Batang",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gowunbatang/OFL.txt"
+  },
+  {
+    "index": 110,
+    "id": "nanum-gothic-coding",
+    "family": "NanumGothicCoding",
+    "label": "나눔고딕코딩",
+    "rank": 166,
+    "bytes": 2315852,
+    "languages": [
+      "korean",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=NanumGothicCoding",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nanumgothiccoding/OFL.txt"
+  },
+  {
+    "index": 111,
+    "id": "sn-pro",
+    "family": "SN Pro",
+    "label": "SN Pro",
+    "rank": 3,
+    "bytes": 338948,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [
+      "round"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=SN%20Pro",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/snpro/OFL.txt"
+  },
+  {
+    "index": 112,
+    "id": "ia-writer-quattro",
+    "family": "iA Writer Quattro V",
+    "label": "iA Writer Quattro",
+    "rank": 4,
+    "bytes": 163744,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "interface"
+    ],
+    "style": [],
+    "sourceLabel": "iA Fonts",
+    "sourceUrl": "https://github.com/iaolo/iA-Fonts",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/iaolo/iA-Fonts/blob/c6588670c71e9ac628acc27b72cde4bf12726b7f/iA%20Writer%20Quattro/LICENSE.md"
+  },
+  {
+    "index": 113,
+    "id": "maple-mono",
+    "family": "Maple Mono",
+    "label": "Maple Mono",
+    "rank": 170,
+    "bytes": 382064,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Maple Mono",
+    "sourceUrl": "https://github.com/subframe7536/maple-font",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/subframe7536/maple-font"
+  },
+  {
+    "index": 114,
+    "id": "commit-mono",
+    "family": "CommitMono",
+    "label": "CommitMono",
+    "rank": 31,
+    "bytes": 724227,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Commit Mono",
+    "sourceUrl": "https://github.com/eigilnikolajsen/commit-mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/eigilnikolajsen/commit-mono"
+  },
+  {
+    "index": 115,
+    "id": "monaspace-neon",
+    "family": "Monaspace Neon Var",
+    "label": "Monaspace Neon",
+    "rank": 32,
+    "bytes": 4208172,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Monaspace",
+    "sourceUrl": "https://github.com/githubnext/monaspace",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/githubnext/monaspace/blob/v1.400/LICENSE"
+  },
+  {
+    "index": 116,
+    "id": "halant",
+    "family": "Halant",
+    "label": "Halant",
+    "rank": 14,
+    "bytes": 289408,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Halant",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/halant/OFL.txt"
+  },
+  {
+    "index": 117,
+    "id": "instrument-serif",
+    "family": "Instrument Serif",
+    "label": "Instrument Serif",
+    "rank": 15,
+    "bytes": 70012,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Instrument%20Serif",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/instrumentserif/OFL.txt"
+  },
+  {
+    "index": 118,
+    "id": "fraunces",
+    "family": "Fraunces",
+    "label": "Fraunces",
+    "rank": 16,
+    "bytes": 360440,
+    "languages": [
+      "latin",
+      "french"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "heading",
+      "reading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Fraunces",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/fraunces/OFL.txt"
+  },
+  {
+    "index": 119,
+    "id": "smiley-sans",
+    "family": "Smiley Sans",
+    "label": "得意黑",
+    "rank": 148,
+    "bytes": 5781344,
+    "languages": [
+      "simplified",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "heading"
+    ],
+    "style": [],
+    "sourceLabel": "Smiley Sans",
+    "sourceUrl": "https://github.com/atelier-anchor/smiley-sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/atelier-anchor/smiley-sans/blob/v2.0.1/LICENSE"
+  },
+  {
+    "index": 120,
+    "id": "noto-sans-jp",
+    "family": "Noto Sans JP",
+    "label": "源ノ角ゴシック",
+    "rank": 53,
+    "bytes": 9589900,
+    "languages": [
+      "japanese",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20JP",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosansjp/OFL.txt"
+  },
+  {
+    "index": 121,
+    "id": "noto-serif-jp",
+    "family": "Noto Serif JP",
+    "label": "源ノ明朝",
+    "rank": 60,
+    "bytes": 13574352,
+    "languages": [
+      "japanese",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif%20JP",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoserifjp/OFL.txt"
+  },
+  {
+    "index": 122,
+    "id": "m-plus-1",
+    "family": "M PLUS 1",
+    "label": "M PLUS 1",
+    "rank": 57,
+    "bytes": 4196856,
+    "languages": [
+      "japanese",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=M%20PLUS%201",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/mplus1/OFL.txt"
+  },
+  {
+    "index": 123,
+    "id": "biz-udpgothic",
+    "family": "BIZ UDPGothic",
+    "label": "BIZ UDPゴシック",
+    "rank": 56,
+    "bytes": 4669688,
+    "languages": [
+      "japanese",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "interface"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=BIZ%20UDPGothic",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bizudpgothic/OFL.txt"
+  },
+  {
+    "index": 124,
+    "id": "biz-udpmincho",
+    "family": "BIZ UDPMincho",
+    "label": "BIZ UDP明朝",
+    "rank": 62,
+    "bytes": 6156444,
+    "languages": [
+      "japanese",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "legible"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=BIZ%20UDPMincho",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bizudpmincho/OFL.txt"
+  },
+  {
+    "index": 125,
+    "id": "ibm-plex-sans-jp",
+    "family": "IBM Plex Sans JP",
+    "label": "IBM Plex Sans JP",
+    "rank": 58,
+    "bytes": 2396484,
+    "languages": [
+      "japanese",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=IBM%20Plex%20Sans%20JP",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexsansjp/OFL.txt"
+  },
+  {
+    "index": 126,
+    "id": "line-seed-jp",
+    "family": "LINE Seed JP",
+    "label": "LINE Seed JP",
+    "rank": 59,
+    "bytes": 3663744,
+    "languages": [
+      "japanese",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [
+      "geometric"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=LINE%20Seed%20JP",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/lineseedjp/OFL.txt"
+  },
+  {
+    "index": 127,
+    "id": "hackgen",
+    "family": "HackGen",
+    "label": "HackGen",
+    "rank": 80,
+    "bytes": 40456176,
+    "languages": [
+      "japanese",
+      "latin",
+      "greek",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "HackGen",
+    "sourceUrl": "https://github.com/yuru7/HackGen",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/yuru7/HackGen/blob/v2.10.0/LICENSE"
+  },
+  {
+    "index": 128,
+    "id": "noto-sans-kr",
+    "family": "Noto Sans KR",
+    "label": "본고딕",
+    "rank": 68,
+    "bytes": 10414588,
+    "languages": [
+      "korean",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Sans%20KR",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanskr/OFL.txt"
+  },
+  {
+    "index": 129,
+    "id": "noto-serif-kr",
+    "family": "Noto Serif KR",
+    "label": "본명조",
+    "rank": 71,
+    "bytes": 23795420,
+    "languages": [
+      "korean",
+      "latin",
+      "cyrillic"
+    ],
+    "shape": "serif",
+    "width": "proportional",
+    "usage": [
+      "reading",
+      "heading"
+    ],
+    "style": [
+      "book"
+    ],
+    "sourceLabel": "Google Fonts",
+    "sourceUrl": "https://fonts.google.com/?query=Noto%20Serif%20KR",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoserifkr/OFL.txt"
+  },
+  {
+    "index": 130,
+    "id": "wanted-sans",
+    "family": "Wanted Sans Variable",
+    "label": "Wanted Sans",
+    "rank": 67,
+    "bytes": 4669352,
+    "languages": [
+      "korean",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "proportional",
+    "usage": [
+      "interface",
+      "reading"
+    ],
+    "style": [],
+    "sourceLabel": "Wanted Sans",
+    "sourceUrl": "https://github.com/wanteddev/wanted-sans",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/wanteddev/wanted-sans/blob/v1.0.3/OFL.txt"
+  },
+  {
+    "index": 131,
+    "id": "monoplex-kr",
+    "family": "Monoplex KR",
+    "label": "Monoplex KR",
+    "rank": 81,
+    "bytes": 15694402,
+    "languages": [
+      "korean",
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "terminal"
+    ],
+    "style": [],
+    "sourceLabel": "Monoplex",
+    "sourceUrl": "https://github.com/y-kim/monoplex",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/y-kim/monoplex"
+  },
+  {
+    "index": 132,
+    "id": "departure-mono",
+    "family": "Departure Mono",
+    "label": "Departure Mono",
+    "rank": 171,
+    "bytes": 82890,
+    "languages": [
+      "latin"
+    ],
+    "shape": "sans",
+    "width": "monospace",
+    "usage": [
+      "code",
+      "heading",
+      "terminal"
+    ],
+    "style": [
+      "pixel"
+    ],
+    "sourceLabel": "Departure Mono",
+    "sourceUrl": "https://github.com/rektdeckard/departure-mono",
+    "licenseLabel": "SIL OFL 1.1",
+    "licenseUrl": "https://github.com/rektdeckard/departure-mono"
+  }
+]

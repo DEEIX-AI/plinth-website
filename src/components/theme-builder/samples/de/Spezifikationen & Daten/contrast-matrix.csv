@@ -1,0 +1,11 @@
+Vorlage,Fläche,Tinte,Akzent,Textkontrast,WCAG-Stufe,Geeignet für
+Klares Papier,#FFFFFF,#1F2329,#335CFF,15.8,AAA,Alltägliches Schreiben und Demos
+Warmes Elfenbein,#FBF7F0,#2A2622,#B45309,14.1,AAA,Lange Essays und Buchprojekte
+Kühler Schiefer,#F5F7FA,#1B2430,#0F766E,14.6,AAA,Technische Spezifikationen und Reviews
+Archivcreme,#F3ECE0,#332B24,#8B4513,12.1,AAA,Lesenotizen und Recherche
+Morgennebel,#F2F5F8,#24303D,#2563EB,12.5,AAA,Tägliche Notizen und Wissensbasen
+Mitternachtsschiefer,#1B1F27,#E6E9EF,#7AA2F7,13.4,AAA,Nachtarbeit und lange Entwürfe
+Tintenterminal,#14161B,#D8DEE9,#88C0D0,13.1,AAA,Codeblöcke und JSON-Prüfung
+Kieferngrau,#1C211E,#DCE3DD,#86B89A,12.3,AAA,Lange Sitzungen bei wenig Licht
+Bernsteinstudio,#1E1B18,#E8E0D5,#E0A458,12.6,AAA,Abendliches Tagebuchschreiben
+Sanfte Dämmerung,#222733,#D5DBE8,#8CA6F8,11.8,AAA,Geteilte Ansicht und Diffs

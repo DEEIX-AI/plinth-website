@@ -1,0 +1,40 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss" source("../");
+@import "./website.css";
+@import "./tour.css";
+@import "./features.css";
+@import "./language.css";
+@import "./fonts.css";
+@source not "../components/docs";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper, #ffffff);
+    color: var(--ink, #17171a);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(76, 80, 250, 0.16);
+    color: var(--ink, #17171a);
+  }
+}
+
+:root {
+  --font-geist-sans: "Geist Variable";
+  --font-geist-mono: "Geist Mono Variable";
+}

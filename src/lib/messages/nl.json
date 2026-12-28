@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Is Plinth gratis? Heb ik een account nodig?",
+      "answer": "Plinth is volledig gratis en open source onder GPL-3.0 — geen abonnementen, betaalmuren of account vereist. Je kunt lokale notities ook offline schrijven en doorzoeken."
+    },
+    "platforms": {
+      "question": "Op welke systemen werkt Plinth? Is er een mobiele app?",
+      "answer": "Plinth draait op macOS, Windows en Linux. Er is nog geen app voor iOS of Android. Gebruik op je telefoon een Markdown-editor die dezelfde gesynchroniseerde map kan openen."
+    },
+    "archive": {
+      "question": "Is Plinth open source?",
+      "answer": "Ja, volledig open source. De volledige Rust-broncode van Plinth staat onder GPL-3.0 op GitHub: je kunt de code inspecteren, zelf compileren of bijdragen via issues en pull requests. Thema’s, taalpakketten en extensies worden beheerd in plinth-extensions."
+    },
+    "extensions": {
+      "question": "Ondersteunt Plinth thema’s, taalpakketten en extensies?",
+      "answer": "Ja. Open Instellingen → Extensies om officiële en community-thema’s, bestandspictogrammen en taalpakketten te installeren. Je kunt ook zonder Rust eigen extensies bouwen en indienen bij plinth-extensions."
+    },
+    "portable": {
+      "question": "Moet ik mijn notities exporteren als ik weer van editor wissel?",
+      "answer": "Nee. Plinth bewerkt de oorspronkelijke .md-bestanden. Kopieer bij een overstap naar een andere computer ook de bijlagen, zodat relatieve paden naar afbeeldingen blijven kloppen."
+    },
+    "privacy": {
+      "question": "Uploadt Plinth mijn notities naar een server?",
+      "answer": "Plinth uploadt je lokale notities niet automatisch. De bestanden staan als onversleutelde tekst in de gekozen map. Als je een externe afbeelding laadt, krijgt de website die de afbeelding host een verzoek."
+    },
+    "sync": {
+      "question": "Hoe synchroniseer ik notities tussen twee computers?",
+      "answer": "Plinth heeft geen eigen synchronisatiedienst. Zet je notities en bijlagen in iCloud Drive of OneDrive en open dezelfde gesynchroniseerde map op beide computers."
+    },
+    "conflict": {
+      "question": "Wat als ik één notitie op twee computers bewerk?",
+      "answer": "Bij een conflict tussen de gesynchroniseerde versie en je niet-opgeslagen wijzigingen pauzeert Plinth het automatisch opslaan. Vergelijk de versies of bewaar beide om ze later samen te voegen."
+    },
+    "history": {
+      "question": "Kan ik een verwijderde alinea na het opslaan nog terughalen?",
+      "answer": "Zoek in het menu Bestand in de lokale versiegeschiedenis naar een eerdere kopie. Plinth bewaart per bestandspad maximaal 30 kopieën van elk tot 2 MiB. De modus voor grote bestanden maakt geen kopieën."
+    },
+    "long": {
+      "question": "Wordt bij elke toetsaanslag het hele document opnieuw opgemaakt?",
+      "answer": "Meestal verandert alleen de alinea die je bewerkt. De desktopapp gebruikt een native Rust-engine zonder WebView. Een gewijzigde kop kan ook de inhoudsopgave beïnvloeden."
+    },
+    "search": {
+      "question": "Hoe snel doorzoekt Plinth de tekst van 10.000 notities?",
+      "answer": "Bij 10.000 testnotities verschenen de eerste resultaten na {ms} ms. Dat is de mediaan van vijf zoekopdrachten na opwarming op {device}."
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "Lange teksten",
+      "title": "Waar stond dat citaat?",
+      "context": "Het artikel stond na de interviews.",
+      "steps": [
+        "Begin bij het diagram",
+        "Scroll langs code en tabellen",
+        "Ga terug naar het artikel"
+      ],
+      "outcome": "Kies de volgende keer de kop in de inhoudsopgave."
+    },
+    "library": {
+      "category": "Kennisbank",
+      "title": "Vind 0142 tussen 800 notities",
+      "context": "Test 0142 mislukt opnieuw. Waar staat de beschrijving?",
+      "steps": [
+        "Druk op ⌘ P",
+        "Typ 0142",
+        "Druk op Enter"
+      ],
+      "outcome": "Noteer het resultaat bij de zoektest in de tweetalige tabel."
+    },
+    "engineering": {
+      "category": "Code · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript",
+      "title": "Export vast op 99%. Welke taken moeten opnieuw?",
+      "context": "Het logboek bevat 480 time-outs. Elke nieuwe poging voegt een regel toe. Controleer hoe de SQL-query elke taak maar één keer telt.",
+      "steps": [
+        "Volg de lus",
+        "Tel taken en accounts met SQL",
+        "Bekijk de bron met ⌘ /"
+      ],
+      "outcome": "Voer 120 taken opnieuw uit en mail de 87 betrokken accounts."
+    },
+    "config": {
+      "category": "JSON",
+      "title": "Drie nieuwe pogingen, vier logregels?",
+      "context": "maxRetries staat op 3.",
+      "steps": [
+        "Open de configuratie",
+        "Klap retry uit",
+        "Vergelijk met JSON"
+      ],
+      "outcome": "Na de eerste poging volgen drie nieuwe pogingen."
+    },
+    "report": {
+      "category": "Rapporten · CSV · CSV",
+      "title": "62 extra vertragingen in één winkel en maar 48 in totaal?",
+      "context": "Het aantal vertragingen in de avonddienst van North stijgt van 80 naar 142.",
+      "steps": [
+        "Sleep CSV 09",
+        "Laat rechts los",
+        "Bekijk de rij North PM"
+      ],
+      "outcome": "De andere diensten tellen 14 vertragingen minder. Het percentage stijgt van 4 naar 5%."
+    },
+    "meeting": {
+      "category": "Overleg",
+      "title": "Wie neemt de dienst van 14.00 uur over?",
+      "context": "North test een nieuw rooster.",
+      "steps": [
+        "Vink de verzending af",
+        "Ga naar de samenvatting",
+        "Noteer tijd en beldatum"
+      ],
+      "outcome": "Verstuurd om 11:45. Woensdag bellen en vrijdag evalueren."
+    },
+    "clip": {
+      "category": "Knipsels",
+      "title": "Een citaat of mijn eigen opmerking?",
+      "context": "Een artikel en een interview noemen hetzelfde ontbrekende bestand.",
+      "steps": [
+        "Controleer auteur en URL",
+        "Bekijk YAML met ⌘ /",
+        "Voeg P02 onderaan toe"
+      ],
+      "outcome": "Bewaar de link bij de tekst en zet je opmerkingen eronder."
+    },
+    "research": {
+      "category": "Interviews",
+      "title": "Drie mensen klikten twee keer. Wie maakte een kopie?",
+      "context": "Bekijk wat P02 na de tweede klik deed.",
+      "steps": [
+        "Zoek P02 met ⌘ F",
+        "Lees en druk op Esc",
+        "Open notitie 06 met ⌘ P"
+      ],
+      "outcome": "Alleen P01 maakte per ongeluk een kopie. P02 annuleerde en P03 wilde twee versies."
+    },
+    "studio": {
+      "category": "Formules",
+      "title": "Waar is de basdrum gebleven?",
+      "context": "Na een verlaging van 6 dB is de basdrum bijna weg op de koptelefoon. Schuif de microfoon 35 cm naar voren.",
+      "steps": [
+        "Vergelijk de curves",
+        "Controleer 49 en 66 Hz",
+        "Bekijk de LaTeX-formule"
+      ],
+      "outcome": "De piek bij 49 Hz daalt 6,2 dB. Bij 66 Hz is de verbetering slechts 0,3 dB."
+    }
+  },
+  "index": [
+    "Lange teksten",
+    "Kennisbank",
+    "Code",
+    "JSON",
+    "Rapporten",
+    "Overleg",
+    "Knipsels",
+    "Interviews",
+    "Formules"
+  ],
+  "groups": {
+    "writing": "Schrijven en opmaak",
+    "library": "Zoeken en ordenen",
+    "engineering": "Technisch schrijven",
+    "reference": "Gesplitste weergave en voorbeeld",
+    "export": "Opslaan en delen"
+  },
+  "tools": {
+    "format": [
+      "Live Markdown",
+      "Bewerk koppen, links en citaten. ⌘ / toont de bron.",
+      "Brontekst",
+      "Opmaak"
+    ],
+    "focus": [
+      "Focus- en typemachinemodus",
+      "F8 vervaagt andere alinea’s. F9 houdt de actieve regel in het midden.",
+      "Focus aan",
+      "Focus uit"
+    ],
+    "tasks": [
+      "Takenlijsten",
+      "Vink een taak af om die door te strepen en met [x] op te slaan.",
+      "Afvinken",
+      "Herstellen"
+    ],
+    "open": [
+      "Snel openen",
+      "Druk op ⌘ P en typ een deel van de bestandsnaam.",
+      "Zoek 0142",
+      "Bestanden"
+    ],
+    "quote": [
+      "Tekst zoeken",
+      "Gebruik ⌘ F in je notitie of doorzoek de hele map.",
+      "Zoek P02",
+      "Citaat"
+    ],
+    "props": [
+      "YAML-eigenschappen",
+      "Bewerk auteur, bron en labels in het paneel of in YAML.",
+      "YAML",
+      "Eigenschappen"
+    ],
+    "flow": [
+      "Mermaid-diagrammen",
+      "Beschrijf knopen en pijlen in een codeblok.",
+      "Brontekst",
+      "Diagram"
+    ],
+    "math": [
+      "LaTeX-formules",
+      "Controleer eenheden en indices in LaTeX.",
+      "LaTeX",
+      "Formule"
+    ],
+    "code": [
+      "Syntaxiskleuren",
+      "SQL en TypeScript hebben elk hun eigen syntaxiskleuren.",
+      "TypeScript",
+      "SQL"
+    ],
+    "split": [
+      "Gesplitste weergave",
+      "Sleep een tab naar de rand om grafiek en gegevens te vergelijken.",
+      "Gegevens",
+      "Grafiek"
+    ],
+    "sheet": [
+      "CSV, TSV en Excel",
+      "Scroll door de alleen-lezen tabel om de diensten te vergelijken.",
+      "Verschil",
+      "Eerste kolom"
+    ],
+    "nodes": [
+      "JSON-boom",
+      "Vergelijk geneste velden met de oorspronkelijke JSON.",
+      "JSON",
+      "Boom"
+    ],
+    "folder": [
+      "Lokale bestanden en afbeeldingen",
+      "Relatieve links blijven werken als je de hele map verplaatst.",
+      "Afbeeldingen",
+      "Map"
+    ],
+    "styles": [
+      "Thema’s en typografie",
+      "Verander lettertype en regelafstand zonder de tekst te wijzigen.",
+      "Donker",
+      "Licht"
+    ],
+    "export": [
+      "Exporteren en delen",
+      "Deel PDF, HTML, PNG of Markdown met afbeeldingen.",
+      "Formaten",
+      "Inklappen"
+    ]
+  },
+  "extras": [
+    [
+      "Wikilinks",
+      "Koppel notities met [[naam]]."
+    ],
+    [
+      "Blokken",
+      "Typ / voor een tabel. Versleep alinea’s om ze te verplaatsen."
+    ],
+    [
+      "Inhoudsopgave",
+      "Klik op een kop om erheen te springen."
+    ],
+    [
+      "Automatisch opslaan",
+      "Een pauze of tabwissel slaat je werk op."
+    ],
+    [
+      "Bronnen",
+      "Lees PDF, Word en EPUB naast je notities."
+    ],
+    [
+      "Sneltoetsen",
+      "Pas opdrachten en opmaak per project aan."
+    ]
+  ],
+  "scenes": [
+    "Dagboek",
+    "Panelen",
+    "Code",
+    "Zoeken",
+    "Audio"
+  ],
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Je notities blijven in je eigen mappen.",
+    "lead": "Plinth schrijft naar de oorspronkelijke Markdown-bestanden. Instellingen en herstelkopieën blijven op je apparaat. Gebruiksstatistieken staan standaard uit en vereisen je toestemming. Crashrapporten worden nooit automatisch verzonden.",
+    "networkSection": {
+      "title": "Wanneer gaat Plinth online?",
+      "bullets": [
+        {
+          "label": "Updates",
+          "detail": "Zet periodieke controles uit in de instellingen.  config.json → \"update\": {\"autoCheck\": false}"
+        },
+        {
+          "label": "Externe afbeeldingen",
+          "detail": "Externe afbeeldingen worden standaard geblokkeerd. Plinth onthoudt je keuze. Als je laden toestaat, vraagt het Markdown-voorbeeld de afbeeldingen op bij de server waar ze staan."
+        },
+        {
+          "label": "Externe diensten",
+          "detail": "Links, geïmporteerde webpagina’s en externe Git- of SSH-mappen maken verbinding met de betreffende dienst."
+        }
+      ],
+      "paragraphs": [
+        "Plinth in je browser · Je wijzigingen verdwijnen als je een ander voorbeeld kiest, de pagina vernieuwt of vertrekt."
+      ]
+    },
+    "storageTitle": "Lokale opslag",
+    "storageIntro": "Kies je systeem. Behoud de overige instellingen in config.json.",
+    "storageHeaders": [
+      "Instellingen",
+      "Herstelkopieën en geschiedenis",
+      "Afbeeldingscache",
+      "Crashlogboeken"
+    ],
+    "storageNotes": [
+      "Linux · ~/.config, ~/.local/state, ~/.cache. Lettertypen en labels → $XDG_DATA_HOME/plinth/fonts (~/.local/share/plinth/fonts).",
+      "De draagbare Windows-versie gebruikt de map data naast het programma.",
+      "Kopieën, concepten en geschiedenis kunnen tekst uit notities bevatten."
+    ],
+    "feedbackTitle": "Een probleem melden",
+    "feedbackParagraphs": [
+      "Vermeld versie, systeem, installatiepakket en een reproduceerbaar voorbeeld.",
+      "Verwijder persoonlijke gegevens, paden en wachtwoorden voordat je iets deelt."
+    ],
+    "issuesLabel": "GitHub Issues",
+    "securityLabel": "Kwetsbaarheid privé melden"
+  },
+  "ui": {
+    "heading": "Markdown met directe opmaak.",
+    "lead": "Schrijf lange teksten en doorzoek lokale .md-bestanden met Plinth. Ook offline en zonder account.",
+    "languagePrivacy": "Deze website onthoudt in je browser welke taal je koos en of je de taalsuggestie sloot.",
+    "tour": "Rondleiding",
+    "features": "Functies",
+    "cases": "Voorbeelden",
+    "changelog": "Nieuw",
+    "faq": "Veelgestelde vragen",
+    "download": "Downloaden",
+    "menu": "Menu",
+    "main": "Navigatie",
+    "product": "Product",
+    "resources": "Informatie",
+    "technical": "Technisch schrijven",
+    "library": "Kennisbank",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "editor": "Lokale Markdown-editor",
+    "copy": "E-mailadres kopiëren",
+    "archive": "GitHub-repository",
+    "based": "Gebaseerd op ",
+    "design": "Ontwerp geïnspireerd door ",
+    "write": "Schrijf, zoek en controleer je cijfers.",
+    "allFeatures": "Alle functies",
+    "meetings": "Van notulen tot onderzoeksverslag.",
+    "allCases": "Alle 9 voorbeelden",
+    "lake": "Xi bij het meer",
+    "suitcase": "De koffer van Xi",
+    "faqLong": "Veelgestelde vragen",
+    "resume": "Ga verder waar je gebleven was.",
+    "get": "Plinth downloaden",
+    "nine": "Negen manieren om Plinth te gebruiken.",
+    "casesIntro": "Controleer een maandrapport, zoek een citaat op of onderzoek een mislukte export. Kies een stap of bewerk de bestanden in je browser.",
+    "fiction": "Fictieve gegevens en macOS-sneltoetsen.",
+    "allTools": "Alle functies",
+    "featuresLabel": "Functies",
+    "titleFeatures": "Van eerste regel tot PDF.",
+    "featuresIntro": "Klik op een voorbeeld om de Markdown-bron te zien, de focusmodus te proberen of de code van een diagram te bekijken.",
+    "keys": "Sneltoetsen voor macOS.",
+    "more": "Meer hulpmiddelen",
+    "editSample": "Bewerk een voorbeeld in je browser.",
+    "seeCases": "Bekijk voorbeelden",
+    "pause": "Pauzeren",
+    "play": "Afspelen",
+    "live": "Online proberen",
+    "tourTitle": "Plinth · Rondleiding",
+    "shrink": "Uitzoomen",
+    "zoom": "Inzoomen en verplaatsen",
+    "exitFull": "Volledig scherm afsluiten",
+    "full": "Volledig scherm",
+    "activities": "Voorbeelden",
+    "step": "Ga naar stap",
+    "liveCase": "Online proberen",
+    "getSample": "Project downloaden",
+    "enlarge": "Voorbeeld vergroten",
+    "close": "Sluiten",
+    "groups": "Functies",
+    "liveTitle": "Plinth in je browser",
+    "temporary": "Je wijzigingen verdwijnen als je een ander voorbeeld kiest, de pagina vernieuwt of vertrekt.",
+    "closeEditor": "Sluiten",
+    "loading": "Editor laden…",
+    "apple": "Apple Silicon",
+    "intel": "Intel",
+    "installer": "Installatieprogramma",
+    "msi": "MSI",
+    "portable": "Draagbaar",
+    "universal": "Universeel",
+    "channel": "Kanaal vrijgeven",
+    "stable": "Stabiel",
+    "betaInfo": "Probeer nieuwe functies en ontvang toekomstige bèta-updates.",
+    "downloadInfo": "Kies je besturingssysteem en processor. Installeer Plinth en open je map met notities.",
+    "new": "Nieuw",
+    "installers": "Installateurs",
+    "device": "Dit apparaat",
+    "arch": " · CPU",
+    "checksums": "SHA-256",
+    "requested": "Download gestart · ",
+    "retry": "Opnieuw proberen",
+    "release": "Versie bekijken",
+    "feedback": "Feedback geven",
+    "discord": "Discord",
+    "subscribe": "E-mail bij grote updates",
+    "copied": "E-mailadres gekopieerd",
+    "success": "Aanmelding bevestigd.",
+    "already": "Dit adres is al aangemeld.",
+    "invalid": "Controleer je e-mailadres.",
+    "error": "Aanmelden mislukt.",
+    "exampleEmail": "you@example.com",
+    "email": "E-mailadres voor updates",
+    "sending": "Aanmelden…",
+    "subscribed": "Aangemeld",
+    "notify": "Aanmelden",
+    "only": "Alleen bij grote updates.",
+    "editorInput": "Plinth in je browser",
+    "retryEditor": "Laden mislukt. Opnieuw proberen",
+    "greet": "Begroet Xi",
+    "privacyNav": "Privacy",
+    "docs": "Documentatie",
+    "extensions": "Extensies",
+    "software": "Software",
+    "ecosystem": "Ecosysteem",
+    "community": "Community",
+    "footerLead": "Open-source, local-first Markdown-editor gebouwd in Rust. Bewerk gewone .md-bestanden offline.",
+    "openSource": "Open source",
+    "quickstart": "Snelstart extensies",
+    "catalogSpec": "Catalogusspecificatie",
+    "sourceCode": "GitHub-broncode",
+    "releases": "Releases",
+    "issues": "Issues",
+    "toggleTheme": "Donkere modus wisselen",
+    "communityNav": "Community",
+    "macGuide": {
+      "toggle": "Geblokkeerd door macOS bij eerste start? Bekijk de handleiding in 3 stappen",
+      "title": "Plinth openen op macOS",
+      "reason": "Plinth is open source en nog niet door Apple genotariseerd, waardoor macOS dergelijke apps standaard blokkeert. Installatiebestanden worden openbaar via GitHub Actions gebouwd en zijn controleerbaar met de SHA-256-sommen hieronder.",
+      "hide": "Verbergen",
+      "step1Title": "Sleep eerst naar Apps",
+      "step1Body": "Open het .dmg-bestand en sleep Plinth naar Apps. Open de app niet rechtstreeks vanuit het schijfkopiebestand.",
+      "step2Title": "Sluit de eerste waarschuwing",
+      "step2Body": "Start Plinth vanuit Apps. Klik bij de beveiligingsmelding van macOS op Gereed of OK.",
+      "step3Title": "Klik op Open toch in Instellingen",
+      "step3Body": "Open Systeeminstellingen → Privacy en beveiliging, scrol naar Beveiliging, klik naast Plinth op Open toch en bevestig (alleen de eerste keer).",
+      "damagedTitle": "Melding ‘beschadigd’ of geen knop Open toch?",
+      "damagedBody": "Druk op ⌘ + spatie om Terminal te openen, plak deze opdracht en druk op Return (verwijdert de quarantainemarkering zonder beheerderswachtwoord):",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "fullDoc": "Volledige macOS-installatie- en probleemoplossingsgids lezen",
+      "figureAlt": "macOS Systeeminstellingen: Privacy en beveiliging met de knop Open toch gemarkeerd voor Plinth"
+    },
+    "fonts": "Lettertypen",
+    "latestVersion": "Nieuwste versie",
+    "releasedOn": "Uitgebracht",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "Community",
+      "fontsDesc": "138 SIL OFL 1.1 lettertypen",
+      "casesDesc": "Negen interactieve voorbeelden",
+      "changelogDesc": "Release-notes van GitHub",
+      "communityDesc": "GitHub, Discord, X en open source",
+      "privacyDesc": "Lokale opslag en netwerk",
+      "faqDesc": "Veelgestelde vragen"
+    },
+    "themeBuilder": "Thema-editor"
+  },
+  "performance": {
+    "label": "Prestaties",
+    "title": "{lines} regels Markdown",
+    "lead": "Hoe lang duurt scrollen, typen of het openen van een bestand van 5 MiB?",
+    "firstFrame": "Eerste weergave van 10.000 tekens",
+    "firstEdit": "Van opstarten tot eerste getypte teken",
+    "search1k": "Eerste resultaten in 1.000 notities",
+    "search10k": "Eerste resultaten in 10.000 notities",
+    "typing": "Typen per frame · P95",
+    "scrolling": "Scrollen per frame · P95",
+    "sample": "Testbestand",
+    "article": "10.000 Chinese tekens",
+    "answer": "50.000 Chinese tekens",
+    "math": "2.000 formules",
+    "method": "Bekijk de meetmethode",
+    "data": "Meetgegevens downloaden · JSON",
+    "demo": "Lange tekst · Projectoverdracht",
+    "tryLong": "Probeer een lange tekst",
+    "frames": "Per actie zijn 300 frames gemeten. P95 geeft aan binnen welke tijd de app 95% van de frames heeft verwerkt en getekend. Het formulebestand bevat 1.000 formules in de tekst en 1.000 op een eigen regel.",
+    "runs": "Medianen na opwarming. 20 starts tot het eerste beeld of de eerste zichtbare wijziging, 5 plakacties tot de tekst verschijnt en 5 zoekopdrachten tot de eerste resultaten. Tijden verschillen per apparaat.",
+    "memory": "Geheugen in rust · 10.000 tekens",
+    "memoryNote": "We maten het fysieke geheugengebruik in macOS in een apart venster, 13 seconden na het opstarten.",
+    "text": "Tekstverwerking",
+    "scrollTab": "Scrollen",
+    "inputTab": "Typen",
+    "openTab": "Openen",
+    "toFrame": "Van start tot eerste beeld",
+    "replay": "Vergelijking herhalen",
+    "compare": "Terug naar vergelijking",
+    "app": "App-prestaties",
+    "launch": "Opstarttijd",
+    "blank": "Van opstarten tot een leeg venster",
+    "footprint": "Geheugen in rust",
+    "textFile": "Met een tekstbestand van 100 MiB open",
+    "large": "Eerste beeld van een groot bestand",
+    "rust": "4 miljoen regels Rust, 132 MiB",
+    "package": "Download",
+    "paste": "400 Markdown-secties plakken",
+    "probe": "Opstarttijden zijn medianen van 20 metingen na opwarming. Geheugen in rust is het fysieke geheugengebruik van het testproces in macOS 2,5 seconden na het starten.",
+    "measured": "Gemeten",
+    "scenario": "De waarden van Plinth zijn gemeten. De WebView-waarden zijn aanpasbare voorbeelden.",
+    "edit": "WebView-waarde aanpassen",
+    "apply": "Toepassen",
+    "reset": "Standaardwaarde herstellen",
+    "slow": "De vertraagde weergave behoudt de tijdsverhouding.",
+    "timeSaved": "{value} korter",
+    "memorySaved": "{value} minder geheugen",
+    "downloadSaved": "{value} minder te downloaden",
+    "more": "{value} meer",
+    "equal": "Gelijk",
+    "bundled": "In het WebView-voorbeeld bevat het installatiebestand de runtime."
+  },
+  "protection": {
+    "label": "Privacy en bestandsveiligheid",
+    "title": "Bewaar je bestanden lokaal. Haal oude versies terug.",
+    "lead": "Plinth bewerkt de bestanden in je map. Je kunt schrijven en zoeken zonder account. Gebruiksstatistieken staan standaard uit en vereisen je toestemming. Crashrapporten worden nooit automatisch verzonden.",
+    "tryConflict": "Probeer ‘Beide bewaren’",
+    "details": "Bestandsbeveiliging en netwerkgebruik",
+    "conflict": {
+      "title": "Vergelijk voor je opslaat",
+      "body": "Als wijzigingen niet automatisch kunnen worden samengevoegd, pauzeert Plinth het automatisch opslaan van die notitie. Vergelijk de versies en sla je wijzigingen apart op."
+    },
+    "history": {
+      "title": "Haal een alinea terug",
+      "body": "Herstel een concept uit de lokale geschiedenis. Plinth bewaart maximaal 30 versies per pad van elk maximaal 2 MiB. In de modus voor grote bestanden worden geen versies opgeslagen."
+    },
+    "updates": {
+      "title": "Gecontroleerde updates",
+      "body": "Bij updates in de app controleert Plinth vóór installatie de pakketgrootte en de Ed25519-handtekening. Als een controle mislukt, stopt de installatie."
+    },
+    "boundary": "Lokale .md-bestanden bestaan uit platte tekst. Iedereen met leestoegang tot je map kan je notities lezen. Een clouddienst kan ze volgens je instellingen synchroniseren. Maak een aparte back-up van belangrijke bestanden.",
+    "scenario": "Hoe laat begint de presentatie?",
+    "story": "Je hebt de starttijd gewijzigd in 10:30. Je clouddienst synchroniseert een programma met 09:30. Bewaar beide versies en kijk welke tijd in het originele bestand blijft staan.",
+    "example": {
+      "demo": "Interactief voorbeeld",
+      "event": "Productpresentatie",
+      "time": "Starttijd",
+      "titles": [
+        "Bestand op schijf gewijzigd",
+        "Wijzigingen vergelijken",
+        "Beide versies bewaard"
+      ],
+      "sides": [
+        "Op schijf",
+        "Niet-opgeslagen wijzigingen"
+      ],
+      "actions": [
+        "Vergelijken",
+        "Beide bewaren",
+        "Opnieuw"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "Changelog",
+    "title": "Alle releases, fixes en updates",
+    "lead": "Elke desktoprelease van Plinth, gesynchroniseerd vanuit GitHub Releases.",
+    "latest": "Laatste",
+    "totalReleases": "Releases",
+    "license": "Licentie",
+    "viewOnGithub": "Bekijk op GitHub",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "Download nieuwste",
+    "showMore": "Toon alles",
+    "showLess": "Inklappen",
+    "stable": "Stabiel",
+    "beta": "Bèta",
+    "empty": "Releasenotities worden gesynchroniseerd. Bekijk GitHub Releases."
+  },
+  "communityPage": {
+    "eyebrow": "Open-sourcecommunity",
+    "title": "Open gebouwd met schrijvers en ontwikkelaars",
+    "lead": "Plinth is GPL-3.0 open source. Meld bugs of bouw thema's en extensies zonder Rust.",
+    "stats": {
+      "licenseLabel": "Licentie",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "UI-talen",
+      "languagesValue": "14 (12 pakketten)",
+      "platformsLabel": "Desktop",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "Data",
+      "offlineValue": "Lokaal .md"
+    },
+    "channelsEyebrow": "Kanalen",
+    "channelsTitle": "Praat mee",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "Bekijk de volledige Rust-code, meld bugs of stuur pull requests.",
+        "cta": "Repository openen"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "Chat met andere gebruikers, deel thema's en krijg snel hulp.",
+        "cta": "Word lid van Discord"
+      },
+      {
+        "id": "x",
+        "title": "X en e-mail",
+        "desc": "Volg release-updates of mail de beheerder direct.",
+        "cta": "Volg op X"
+      }
+    ],
+    "ecosystemEyebrow": "Ecosysteem",
+    "ecosystemTitle": "Thema's, iconen en extensies",
+    "ecosystemLead": "Breid Plinth uit met simpele JSON- en TOML-bestanden, zonder Rust.",
+    "ecosystemCards": [
+      {
+        "title": "Officiële catalogus",
+        "desc": "12 officiële taalpakketten, startsjablonen en de gecontroleerde community-extensiecatalogus.",
+        "cta": "Bekijk plinth-extensions"
+      },
+      {
+        "title": "Ontwikkelgids",
+        "desc": "Leer plugin.json, theme.toml, iconThemes, taalpakketten en lokale validatie.",
+        "cta": "Lees documentatie"
+      },
+      {
+        "title": "Catalogusspecificatie",
+        "desc": "Checklist, JSON-schema's en beoordelingsregels.",
+        "cta": "Bekijk spec"
+      }
+    ],
+    "translateEyebrow": "Lokalisatie",
+    "translateTitle": "14 interfacetalen",
+    "translateLead": "14 talen ondersteund (Engels en Vereenvoudigd Chinees ingebouwd; 12 pakketten in plinth-extensions).",
+    "translateCta": "Documentatie voor taalpakketten",
+    "newsletterTitle": "Grote release-updates"
+  },
+  "fontsPage": {
+    "eyebrow": "Officiële lettertypebibliotheek",
+    "title": "Zorgvuldig gekozen typografie, op aanvraag",
+    "lead": "Plinth bevat een gecontroleerde catalogus met 138 opensourcefamilies zonder een zwaar installatiebestand. Elke download controleert SHA-256 en staat in een privémap.",
+    "stats": {
+      "countLabel": "Families",
+      "countValue": "138 open source",
+      "scriptsLabel": "Schriften",
+      "scriptsValue": "Latijn · CJK · Grieks · Cyrillisch",
+      "verifyLabel": "Integriteit",
+      "verifyValue": "SHA-256 vastgezet",
+      "localLabel": "Systeem & lokaal",
+      "localValue": "Scan + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "Hoe het werkt",
+    "pillarsTitle": "Klein installatiepakket, volledige controle",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "Gecontroleerde catalogus op aanvraag",
+        "desc": "Alleen metadata en lichte voorbeelden worden meegeleverd. Bij downloaden worden grootte en SHA-256 met licentie gecontroleerd."
+      },
+      {
+        "id": "scan",
+        "title": "Systeemscan en ontbrekende tekens",
+        "desc": "Doorzoek alle geïnstalleerde lettertypen met dezelfde filters en verberg families die tekens missen in jouw voorbeeldtekst."
+      },
+      {
+        "id": "pairing",
+        "title": "Aparte Latijn- & CJK-combinaties",
+        "desc": "Combineer Latijnse en CJK-lettertypen voor UI, tekst en code, of importeer lokale .ttf-, .otf- en .zip-pakketten."
+      }
+    ],
+    "catalogEyebrow": "Catalogus",
+    "catalogTitle": "Alle 138 families in de catalogus",
+    "catalogLead": "Voorbeelden komen uit dezelfde gecontroleerde bronnen als in Plinth. Filter op schrift, vorm, gebruik of stijl.",
+    "searchPlaceholder": "Zoek op naam, alias of bron…",
+    "clearSearch": "Zoekopdracht wissen",
+    "resetFilters": "Filters resetten",
+    "all": "Alle",
+    "showing": "{count} van {total} families",
+    "emptyTitle": "Geen overeenkomende families",
+    "emptyDesc": "Verwijder een filter of probeer een andere zoekterm.",
+    "groups": {
+      "language": "Schrift",
+      "form": "Vorm",
+      "usage": "Gebruik",
+      "style": "Stijl"
+    },
+    "filters": {
+      "latin": "Latijn",
+      "french": "Frans",
+      "simplified": "Vereenv. Chinees",
+      "traditional": "Trad. Chinees",
+      "hongkong": "Hongkong TC",
+      "japanese": "Japans",
+      "korean": "Koreaans",
+      "greek": "Grieks",
+      "cyrillic": "Cyrillisch",
+      "sans": "Sans",
+      "serif": "Serif",
+      "monospace": "Monospace",
+      "proportional": "Proportioneel",
+      "interface": "UI",
+      "reading": "Lezen",
+      "heading": "Koppen",
+      "code": "Code",
+      "terminal": "Terminal",
+      "book": "Boek",
+      "hand": "Handgeschreven",
+      "pixel": "Pixel",
+      "round": "Rond",
+      "geometric": "Geometrisch",
+      "legible": "Goed leesbaar"
+    },
+    "card": {
+      "source": "Bron",
+      "license": "Licentie"
+    },
+    "ctaTitle": "Probeer deze lettertypen in Plinth",
+    "ctaDownload": "Download Plinth",
+    "ctaDocs": "Typografie- & themadocs"
+  },
+  "extensionsPage": {
+    "eyebrow": "Extensies",
+    "title": "Extensies & taalpakketten",
+    "lead": "Bekijk officiële en communitypakketten voor Plinth. Elk pakket is SHA-256-geverifieerd en gebouwd met JSON en TOML zonder Rust.",
+    "createCta": "Extensie maken",
+    "submitCta": "Indienen",
+    "stats": {
+      "totalLabel": "Pakketten",
+      "totalValue": "{count} geverifieerd",
+      "categoriesLabel": "Categorieën",
+      "categoriesValue": "3 typen",
+      "verifyLabel": "Integriteit",
+      "verifyValue": "SHA-256 vastgezet",
+      "authoringLabel": "Formaat",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "Zoek op naam, ID of repository…",
+    "clearSearch": "Wissen",
+    "all": "Alle",
+    "official": "Officieel",
+    "showing": "{count} van {total} extensies",
+    "viewDetails": "Details",
+    "emptyTitle": "Geen overeenkomende extensies",
+    "emptyDesc": "Wis je zoekopdracht of kies een andere categorie.",
+    "categoryEmptyTitle": "Nog geen pakketten in deze categorie",
+    "categoryEmptyDesc": "Zodra pakketten in plinth-extensions staan, verschijnen ze hier.",
+    "categories": {
+      "languages": "Talen",
+      "themes": "Thema’s",
+      "icons": "Iconen"
+    },
+    "detail": {
+      "back": "Terug",
+      "version": "Versie",
+      "id": "ID",
+      "minPlinth": "Min. Plinth",
+      "categories": "Categorieën",
+      "permissions": "Rechten",
+      "noPermissions": "Geen nodig",
+      "sha256": "SHA-256",
+      "copySha": "Kopiëren",
+      "copied": "Gekopieerd",
+      "installHeading": "Installeren",
+      "installHint": "Open Instellingen → Extensies in Plinth of installeer de .zip handmatig.",
+      "downloadZip": "Download .zip",
+      "visitRepo": "Repository",
+      "close": "Sluiten"
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Vragen over extensies",
+    "faqs": [
+      {
+        "question": "Wat is een Plinth-extensie?",
+        "answer": "Een declaratief JSON/TOML-pakket voor taalpakketten, thema’s en bestandspictogrammen."
+      },
+      {
+        "question": "Hoe installeer ik er een?",
+        "answer": "Via Instellingen → Extensies of handmatig met een .zip-bestand."
+      },
+      {
+        "question": "Zijn ze veilig?",
+        "answer": "Alle pakketten zijn vastgezet op GitHub Releases en SHA-256-gecontroleerd."
+      },
+      {
+        "question": "Heb ik Rust nodig?",
+        "answer": "Nee, Python 3.11+ en de sjablonen zijn voldoende."
+      }
+    ]
+  }
+}

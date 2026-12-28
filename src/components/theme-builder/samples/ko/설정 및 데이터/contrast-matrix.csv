@@ -1,0 +1,11 @@
+프리셋,종이,잉크,강조색,본문 대비,WCAG 등급,추천 용도
+Crisp Paper,#FFFFFF,#1F2329,#335CFF,15.8,AAA,일반 글쓰기와 데모
+Warm Ivory,#FBF7F0,#2A2622,#B45309,14.1,AAA,장문 에세이와 도서
+Cool Slate,#F5F7FA,#1B2430,#0F766E,14.6,AAA,기술 문서와 리뷰
+Archival Cream,#F3ECE0,#332B24,#8B4513,12.1,AAA,독서 노트와 조사
+Morning Mist,#F2F5F8,#24303D,#2563EB,12.5,AAA,일상 노트와 지식 기반
+Midnight Slate,#1B1F27,#E6E9EF,#7AA2F7,13.4,AAA,야간 글쓰기와 장문
+Ink Terminal,#14161B,#D8DEE9,#88C0D0,13.1,AAA,코드와 JSON 확인
+Pine Low-Glare,#1C211E,#DCE3DD,#86B89A,12.3,AAA,어두운 환경 장시간 독서
+Amber Study,#1E1B18,#E8E0D5,#E0A458,12.6,AAA,심야 일기와 기록
+Soft Dusk,#222733,#D5DBE8,#8CA6F8,11.8,AAA,분할 편집과 비교

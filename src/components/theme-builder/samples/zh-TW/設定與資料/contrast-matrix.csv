@@ -1,0 +1,11 @@
+預設名稱,紙面,墨色,強調色,內文對比度,WCAG 等級,適用場景
+Crisp Paper,#FFFFFF,#1F2329,#335CFF,15.8,AAA,一般寫作與展示
+Warm Ivory,#FBF7F0,#2A2622,#B45309,14.1,AAA,長文隨筆與書籍
+Cool Slate,#F5F7FA,#1B2430,#0F766E,14.6,AAA,技術規格與評測
+Archival Cream,#F3ECE0,#332B24,#8B4513,12.1,AAA,閱讀筆記與研究
+Morning Mist,#F2F5F8,#24303D,#2563EB,12.5,AAA,日常筆記與知識庫
+Midnight Slate,#1B1F27,#E6E9EF,#7AA2F7,13.4,AAA,夜間寫作與長稿
+Ink Terminal,#14161B,#D8DEE9,#88C0D0,13.1,AAA,程式碼與 JSON 檢視
+Pine Low-Glare,#1C211E,#DCE3DD,#86B89A,12.3,AAA,低光環境長時間閱讀
+Amber Study,#1E1B18,#E8E0D5,#E0A458,12.6,AAA,深夜日記與隨想
+Soft Dusk,#222733,#D5DBE8,#8CA6F8,11.8,AAA,分割編輯與差異比對

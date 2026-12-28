@@ -1,0 +1,33 @@
+---
+import Site from "@/layouts/Site.astro";
+import { DocsShell } from "./DocsShell";
+import { getDocHref, getDocsPageTree } from "@/lib/docs/manifest";
+import { loadRenderedDoc } from "@/lib/docs/loader";
+import { documentationVersion } from "@/lib/releases";
+import { getMessages } from "@/lib/messages";
+import { docMetadata } from "@/lib/seo";
+import type { Locale } from "@/lib/content";
+import "@/app/docs.css";
+
+interface Props { locale: Locale; slug: string[] }
+const { locale, slug } = Astro.props;
+const doc = await loadRenderedDoc(slug, locale);
+if (!doc) throw new Error("Missing documentation for " + getDocHref(locale, slug));
+const { title, description, rawMarkdown, toc, html } = doc;
+const meta = docMetadata(locale, getDocHref("en", slug), title, description);
+const index = slug.length === 0;
+---
+<Site locale={locale} meta={meta}>
+  <DocsShell
+    client:load
+    locale={locale}
+    version={documentationVersion}
+    ui={getMessages(locale).ui}
+    tree={getDocsPageTree(locale, "stable")}
+    pathname={getDocHref(locale, slug)}
+    article={index ? null : { title, rawMarkdown }}
+    toc={toc}
+  >
+    {!index && <Fragment set:html={html} />}
+  </DocsShell>
+</Site>

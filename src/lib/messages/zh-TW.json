@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Plinth 要付費嗎？需要註冊嗎？",
+      "answer": "Plinth 是完全免費且開放原始碼的桌面軟體（GPL-3.0），沒有訂閱牆或付費解鎖，無需註冊帳號，離線也能正常寫作與搜尋本機筆記。"
+    },
+    "platforms": {
+      "question": "支援哪些系統？有手機版嗎？",
+      "answer": "支援 macOS、Windows 和 Linux。目前沒有 iOS 或 Android 版。在手機上可用能開啟同一個同步資料夾的 Markdown 編輯器接著寫。"
+    },
+    "archive": {
+      "question": "Plinth 是開放原始碼的嗎？",
+      "answer": "是的，完全開放原始碼。Plinth 的全部 Rust 原始碼皆採用 GPL-3.0 授權在 GitHub 公開，你可以自由稽核程式碼、自行編譯或提交 Issue 與 PR；佈景主題、語言包與社群擴充功能目錄維護於 plinth-extensions。"
+    },
+    "extensions": {
+      "question": "支援佈景主題、語言包與自訂擴充功能嗎？",
+      "answer": "支援。在「設定 → 擴充功能」中即可瀏覽並安裝官方與社群的佈景主題、檔案圖示與介面語言包；你也可以零 Rust 撰寫自己的擴充功能並提交到 plinth-extensions 目錄。"
+    },
+    "portable": {
+      "question": "以後換回其他編輯器，需要匯出筆記嗎？",
+      "answer": "不用。Plinth 直接讀寫原本的 .md 檔。換電腦時，把筆記和附件資料夾一起複製，保留相對路徑，圖片就能正常顯示。"
+    },
+    "privacy": {
+      "question": "Plinth 會將筆記上傳到伺服器嗎？",
+      "answer": "Plinth 不會自動上傳本機筆記。檔案以明文存放在你選的資料夾。載入外部圖片時，Plinth 會向圖片所在的網站發出請求。"
+    },
+    "sync": {
+      "question": "如何在兩台電腦之間同步筆記？",
+      "answer": "Plinth 沒有內建雲端同步服務。把筆記和附件放進 iCloud Drive 或 OneDrive，在兩台電腦開啟同一個同步資料夾即可。"
+    },
+    "conflict": {
+      "question": "兩台電腦同時修改筆記，會互相覆寫嗎？",
+      "answer": "如果雲端同步的版本與尚未儲存的修改衝突，Plinth 會暫停自動儲存。你可以先比較差異，或保留兩份再合併。"
+    },
+    "history": {
+      "question": "誤刪一段文字又存檔了，還能復原嗎？",
+      "answer": "到「檔案 → 本機版本歷史」找刪除前的快照。每個檔案路徑最多保留 30 份，每份上限 2 MiB。大檔案模式不會建立快照。"
+    },
+    "long": {
+      "question": "寫了幾萬字，每打一個字都會重新排版整篇嗎？",
+      "answer": "通常只需重新排版正在編輯的段落。修改標題時，目錄也可能需要更新。桌面版採用原生 Rust 排版引擎，不依賴 WebView。"
+    },
+    "search": {
+      "question": "全文搜尋一萬篇筆記要等多久？",
+      "answer": "在 1 萬篇測試筆記中，首批結果耗時 {ms} 毫秒。這是暖機後 5 次搜尋的中位數，測試設備為 {device}。"
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "長文閱讀 · 快速滾動",
+      "title": "剛才那段引文在哪兒？",
+      "context": "評審已經講到最後一張圖，有人想核對前面引用的一篇部落格。只記得標題在訪談記錄之後。",
+      "steps": [
+        "從故障流程圖開始向下滾動",
+        "快速翻過程式碼、訪談和資料表",
+        "從文末往回滾，停在部落格標題處"
+      ],
+      "outcome": "找到《確認匯出以後，檔案去哪兒了？》。記住標題，下次就能從大綱直接跳到這裡。"
+    },
+    "library": {
+      "category": "知識庫 · 快速開啟",
+      "title": "從 800 份筆記裡找出 0142",
+      "context": "測試同事說「0142 又復現了」。你只記得編號，忘了半年前把這份記錄放進了哪個資料夾。",
+      "steps": [
+        "按 ⌘ P 開啟檔案搜尋",
+        "輸入 0142，篩出對應的測試記錄",
+        "按回車檢視復現步驟"
+      ],
+      "outcome": "0142 測的是在中英混排的表格裡查詢。複測後，可以直接在這份 Markdown 裡補上結果。"
+    },
+    "engineering": {
+      "category": "故障復盤 · Mermaid、SQL、TypeScript",
+      "title": "批次匯出卡在 99%，哪些工作要重跑？",
+      "context": "紀錄裡有 480 筆逾時事件。同一個工作每重試一次，就會多一筆。對照流程圖和 SQL，依工作編號去重。",
+      "steps": [
+        "沿流程圖找到逾時重試的路徑",
+        "讀 SQL，核對任務數和帳號數",
+        "按 ⌘ / 檢視原始碼，再切回排版檢視"
+      ],
+      "outcome": "每個任務失敗 4 次，共 120 個任務，涉及 87 個帳號。工程師按任務補跑，客服按帳號發信。"
+    },
+    "config": {
+      "category": "排查設定 · JSON",
+      "title": "重試 3 次，為什麼有 4 條記錄？",
+      "context": "每個任務都有 4 條讀取記錄，設定裡的 maxRetries 卻是 3。先查清這個欄位管的是哪幾次。",
+      "steps": [
+        "開啟任務設定的結構預覽",
+        "展開 retry，核對上限和觸發條件",
+        "分欄對照結構圖與 JSON 原始碼"
+      ],
+      "outcome": "首次讀取 1 次，逾時後重試 3 次。設定與記錄一致，無需修改上限。"
+    },
+    "report": {
+      "category": "經營月報 · CSV 分欄對照",
+      "title": "一家店多了 62 單，全區只多了 48 單？",
+      "context": "北站店晚班的逾時訂單從 80 單漲到 142 單。開會前，先把月報和門店原表放在一起，核對差額。",
+      "steps": [
+        "從側欄拖出「09 門店明細.csv」",
+        "拖到正文右側，鬆開滑鼠分欄",
+        "在表格預覽中檢視 North 的 PM 行"
+      ],
+      "outcome": "其餘五個班次合計少了 14 單。剔除取消訂單後，全區逾時率從 4% 升至 5%，上升 1 個百分點。"
+    },
+    "meeting": {
+      "category": "會議紀要 · 任務清單",
+      "title": "下午兩點，誰來頂班？",
+      "context": "北站店要試行新排班。紀要裡的「酌情增派人手」還得寫明誰發名單、何時回訪、週五由誰復盤。",
+      "steps": [
+        "在「誰來跟進」裡勾選已發名單",
+        "跳到給店長的摘要末尾",
+        "寫下發送時間和回訪日期"
+      ],
+      "outcome": "11:45，名單已發。週三回訪北站晚班，週五對照另外兩家店的資料，再決定是否調整排班。"
+    },
+    "clip": {
+      "category": "部落格剪藏 · YAML 屬性",
+      "title": "這句話是原文，還是我的批註？",
+      "context": "半年前儲存的部落格和上週的訪談都提到匯出後找不到檔案。寫簡報時，得把原話和自己的判斷分開。",
+      "steps": [
+        "展開屬性，核對作者、連結和標籤",
+        "按 ⌘ / 檢視 YAML 和引用標記",
+        "回到文末，補上訪談編號 P02"
+      ],
+      "outcome": "範例博文為原創。用桌面版收藏網頁時，可以把富文本貼上到筆記裡，在文首記下出處，在文末寫批註。"
+    },
+    "research": {
+      "category": "使用者研究 · 查詢與引用",
+      "title": "三個人點了兩次，誰多存了一份？",
+      "context": "初稿寫著「三位受訪者都重複匯出」。P02 卻說「我知道它好了，可我不知道它放哪兒了。」回到訪談記錄，看看第二次點選後發生了什麼。",
+      "steps": [
+        "按 ⌘ F 查詢 P02",
+        "核對原話和現場觀察，按 Esc 退出",
+        "用 ⌘ P 開啟「06 研究簡報」"
+      ],
+      "outcome": "只有 P01 意外生成了副本。P02 開啟視窗確認路徑後就取消了，P03 則有意保留兩個版本。"
+    },
+    "studio": {
+      "category": "聲學報告 · 曲線與 LaTeX",
+      "title": "戴上耳機，底鼓怎麼沒了？",
+      "context": "混音師在監聽位削掉了 6 dB 的低頻。換到耳機裡，底鼓幾乎消失了。先把麥克風前移 35 釐米，看看房間對聽感有多大影響。",
+      "steps": [
+        "對照移動前後的兩條頻響曲線",
+        "核對 49 Hz 和 66 Hz 的讀數",
+        "切到原始碼檢查 LaTeX，再切回公式"
+      ],
+      "outcome": "49 Hz 的峰值下降 6.2 dB，66 Hz 的凹陷只改善了 0.3 dB。下一步，分開測量左右聲道。"
+    }
+  },
+  "index": [
+    "長文滾動",
+    "知識庫",
+    "程式碼筆記",
+    "JSON",
+    "經營月報",
+    "會議紀要",
+    "部落格剪藏",
+    "訪談整理",
+    "數學公式"
+  ],
+  "groups": {
+    "writing": "寫作與排版",
+    "library": "查詢與組織",
+    "engineering": "技術寫作",
+    "reference": "分欄與預覽",
+    "export": "儲存與分享"
+  },
+  "tools": {
+    "format": [
+      "即時排版與原始碼",
+      "直接在排好版的正文裡修改標題、連結和引用。按 ⌘ / 切換到 Markdown 原始碼。",
+      "檢視原始碼",
+      "檢視排版"
+    ],
+    "focus": [
+      "專注與打字機模式",
+      "按 F8 淡化其他段落。按 F9 讓正在輸入的這一行保持在螢幕中間。",
+      "開啟專注",
+      "退出專注"
+    ],
+    "tasks": [
+      "任務清單",
+      "勾選任務，正文會劃掉這一項，Markdown 檔案裡也會寫入 [x]。",
+      "勾選第一項",
+      "取消勾選"
+    ],
+    "open": [
+      "快速開啟",
+      "按 ⌘ P，輸入部分檔名或編號，就能開啟深藏在子資料夾裡的筆記。",
+      "查詢 0142",
+      "檢視檔案樹"
+    ],
+    "quote": [
+      "文內查詢與全文搜尋",
+      "按 ⌘ F 在當前筆記裡找一句話。搜尋整個工作區，還能找到引用過它的其他文件。",
+      "查詢 P02",
+      "檢視原話"
+    ],
+    "props": [
+      "YAML 屬性",
+      "在文首記錄作者、來源和標籤。展開屬性面板，或直接修改 YAML。",
+      "檢視 YAML",
+      "檢視屬性"
+    ],
+    "flow": [
+      "Mermaid 流程圖",
+      "在程式碼塊裡寫下節點和箭頭，流程圖就出現在正文裡。",
+      "檢視原始碼",
+      "檢視流程圖"
+    ],
+    "math": [
+      "LaTeX 公式",
+      "在句子裡插入變數，或另起一行寫推導。切回 LaTeX 檢查單位和下標。",
+      "檢視 LaTeX",
+      "檢視公式"
+    ],
+    "code": [
+      "程式碼高亮",
+      "在同一篇筆記裡寫 SQL 查詢和 TypeScript 測試。每個程式碼塊按標註的語言高亮。",
+      "檢視 TypeScript",
+      "檢視 SQL"
+    ],
+    "split": [
+      "分欄對照",
+      "把標籤頁或側欄檔案拖到編輯區邊緣。一邊看曲線，一邊核對原始讀數。",
+      "檢視讀數",
+      "檢視曲線"
+    ],
+    "sheet": [
+      "CSV、TSV 與 Excel",
+      "以只讀表格預覽資料。橫向滾動到差額列，核對每個班次的變化。",
+      "檢視差額",
+      "返回首列"
+    ],
+    "nodes": [
+      "JSON 結構圖",
+      "沿分支找到巢狀欄位，也可以把結構圖和 JSON 原始碼並排檢視。",
+      "檢視原始碼",
+      "檢視結構圖"
+    ],
+    "folder": [
+      "本機檔案與附件",
+      "直接開啟已有資料夾。用相對路徑引用圖片，移動整個資料夾時連結依然有效。",
+      "檢視附件",
+      "檢視資料夾"
+    ],
+    "styles": [
+      "主題與排版",
+      "切換明暗主題，調整字型、行高、段距和欄寬。原文保持不變。",
+      "切到深色",
+      "切到淺色"
+    ],
+    "export": [
+      "匯出與分享",
+      "匯出 PDF 供審閱，生成 HTML 網頁或 PNG 長圖。交給同事續寫時，分享 Markdown 和附件。",
+      "檢視格式",
+      "收起格式"
+    ]
+  },
+  "extras": [
+    [
+      "筆記連結",
+      "輸入 [[檔名]] 連結另一篇筆記，點選就能回到原文。"
+    ],
+    [
+      "插入與移動內容",
+      "在空行輸入 / 插入表格或程式碼塊。拖動段落旁的手柄即可調整順序。"
+    ],
+    [
+      "大綱導覽",
+      "點選大綱裡的標題，在正文、附錄和參考資料之間跳轉。"
+    ],
+    [
+      "自動儲存與草稿恢復",
+      "停筆、切換標籤或離開視窗時自動儲存。開啟「熱退出」，下次開啟可繼續編輯未儲存的草稿。"
+    ],
+    [
+      "參考文件預覽",
+      "在筆記旁只讀預覽 PDF、Word 和 EPUB 檔案，放大插圖檢視細節。"
+    ],
+    [
+      "快速鍵與工作區設定",
+      "自訂常用命令的快速鍵。每個專案可以單獨設定排版。"
+    ]
+  ],
+  "scenes": [
+    "旅行手記",
+    "分欄核對",
+    "故障復盤",
+    "檔案檢索",
+    "聲學報告"
+  ],
+  "privacy": {
+    "eyebrow": "隱私說明",
+    "title": "筆記儲存在本機。",
+    "lead": "Plinth 桌面版把修改寫回原來的 Markdown 檔案。設定、最近開啟記錄和復原副本都存在本機。使用統計預設關閉，須經你同意才會傳送。不會自動上傳當機記錄。在「設定 → 一般 → 隱私」同意後，Plinth 會向 Cloudflare 代管的服務傳送隨機安裝 ID、系統類型、版本、UTC 週起始日、活躍與編輯天數及首次編輯週標記，不含檔案資訊或地區。可跨週關聯的標籤與明細保留約十週，長期只保留彙總。關閉後會清除本機 ID 和待傳資料。",
+    "networkSection": {
+      "title": "什麼時候會聯網？",
+      "bullets": [
+        {
+          "label": "檢查更新",
+          "detail": "設定了更新源的版本會定期檢查更新。可在設定裡關閉自動檢查，或在 config.json 中設定 \"update\": {\"autoCheck\": false}。"
+        },
+        {
+          "label": "載入外鏈圖片",
+          "detail": "Plinth 預設不載入網路圖片。更新後會保留你先前指定的偏好設定。開啟載入後，預覽 Markdown 時會向圖片所在的網站發出請求。"
+        },
+        {
+          "label": "使用外部服務",
+          "detail": "開啟外部連結、匯入網頁或連線遠端 Git 或 SSH 目錄時，Plinth 會存取相應服務。應用程式內的更新記錄可離線閱讀。"
+        }
+      ],
+      "paragraphs": [
+        "官網的線上試寫使用瀏覽器中的臨時範例。切換範例、重新整理或離開頁面後，改動會清空。"
+      ]
+    },
+    "storageTitle": "本機儲存位置",
+    "storageIntro": "選擇作業系統，檢視各類檔案所在的目錄。修改 config.json 時，請保留其他設定。",
+    "storageHeaders": [
+      "設定檔案",
+      "復原副本與本機歷程",
+      "圖片快取",
+      "崩潰記錄"
+    ],
+    "storageNotes": [
+      "Linux 預設使用 ~/.config、~/.local/state 和 ~/.cache。字型和自訂標籤位於 $XDG_DATA_HOME/plinth/fonts，預設路徑為 ~/.local/share/plinth/fonts。",
+      "Windows 免安裝版將設定、復原副本、快取和記錄儲存在程式旁的 data 資料夾裡。",
+      "復原副本、已放棄的草稿和本機歷程可能包含筆記正文。工作區鎖儲存在系統執行時目錄或臨時目錄。升級會保留已有檔案。"
+    ],
+    "feedbackTitle": "反饋問題與報告漏洞",
+    "feedbackParagraphs": [
+      "反饋問題時，請附上「設定 → 關於」中的版本號、作業系統、安裝檔型別和能復現問題的最小範例。",
+      "公開截圖或記錄前，請移除使用者名稱、檔案路徑、主機名、憑據、私人筆記和敏感的終端輸出。安全漏洞請私下報告。"
+    ],
+    "issuesLabel": "在 GitHub 提交問題",
+    "securityLabel": "私下報告漏洞"
+  },
+  "ui": {
+    "heading": "Markdown，邊寫邊排版。",
+    "lead": "用 Plinth 寫長文、查筆記。免登入，離線也能編輯本機的 .md 檔案。",
+    "languagePrivacy": "網站將語言偏好和關閉提示的記錄儲存在此瀏覽器中。",
+    "tour": "產品示範",
+    "features": "功能",
+    "cases": "使用案例",
+    "changelog": "更新記錄",
+    "faq": "常見問題",
+    "download": "下載",
+    "menu": "導覽選單",
+    "main": "主導覽",
+    "product": "產品",
+    "resources": "資源",
+    "technical": "技術寫作",
+    "library": "知識庫",
+    "privacy": "隱私說明",
+    "contact": "聯絡",
+    "editor": "本機 Markdown 編輯器",
+    "copy": "複製信箱地址",
+    "archive": "檢視 GitHub 原始碼",
+    "based": "源自 ",
+    "design": "介面設計參考 ",
+    "write": "寫筆記、找資料、核對數字。",
+    "allFeatures": "檢視全部功能",
+    "meetings": "從會議紀要到研究簡報。",
+    "allCases": "檢視全部 9 個案例",
+    "lake": "小隙的湖畔日記",
+    "suitcase": "小隙的旅行箱",
+    "faqLong": "常見問題",
+    "resume": "開啟筆記，接著寫。",
+    "get": "下載 Plinth",
+    "nine": "Plinth 的九種用法。",
+    "casesIntro": "核對月報、整理訪談，或追查一次匯出故障。點選步驟看示範，也可以直接在瀏覽器裡編輯範例。",
+    "fiction": "案例與資料均為虛構，快速鍵以 macOS 為例。",
+    "allTools": "檢視全部功能",
+    "featuresLabel": "功能一覽",
+    "titleFeatures": "從寫第一行到匯出全文。",
+    "featuresIntro": "點選預覽，切換 Markdown 原始碼、試試專注模式，或看看流程圖背後的程式碼。",
+    "keys": "示範使用 macOS 快速鍵。",
+    "more": "更多編輯功能",
+    "editSample": "選一份範例，線上試寫。",
+    "seeCases": "瀏覽使用案例",
+    "pause": "暫停示範",
+    "play": "播放示範",
+    "live": "線上即時試寫",
+    "tourTitle": "Plinth 產品示範",
+    "shrink": "還原視窗",
+    "zoom": "放大檢視，可拖動",
+    "exitFull": "退出全螢幕",
+    "full": "全螢幕檢視",
+    "activities": "按場景瀏覽",
+    "step": "跳轉到操作步驟",
+    "liveCase": "線上即時試寫",
+    "getSample": "下載範例專案",
+    "enlarge": "放大預覽",
+    "close": "關閉",
+    "groups": "按功能瀏覽",
+    "liveTitle": "Plinth 線上即時試寫",
+    "temporary": "切換範例、重新整理或離開頁面會清空改動。",
+    "closeEditor": "關閉試寫",
+    "loading": "正在載入編輯器…",
+    "apple": "Apple 晶片",
+    "intel": "Intel 晶片",
+    "installer": "安裝程式",
+    "msi": "MSI 安裝檔",
+    "portable": "免安裝版",
+    "universal": "通用版",
+    "channel": "發布通道",
+    "stable": "穩定版",
+    "betaInfo": "搶先試用新功能。安裝後將繼續接收 Beta 版更新。",
+    "downloadInfo": "依作業系統和處理器類型選擇安裝檔。安裝後，開啟筆記資料夾就能寫。",
+    "new": "本版更新",
+    "installers": "安裝檔",
+    "device": "當前裝置",
+    "arch": " 架構",
+    "checksums": "SHA-256 校驗和",
+    "requested": "已發起下載 ",
+    "retry": "重試下載",
+    "release": "檢視發布詳情",
+    "feedback": "交流與反饋",
+    "discord": "加入 Discord",
+    "subscribe": "訂閱重要版本通知",
+    "copied": "已複製信箱地址",
+    "success": "訂閱成功。重要版本發布時，我們會發郵件通知你。",
+    "already": "這個信箱已訂閱。",
+    "invalid": "請檢查信箱地址。",
+    "error": "訂閱失敗，請稍後重試。",
+    "exampleEmail": "信箱地址",
+    "email": "接收版本通知的信箱",
+    "sending": "訂閱中…",
+    "subscribed": "已訂閱",
+    "notify": "訂閱",
+    "only": "只在重要版本發布時傳送郵件。",
+    "editorInput": "Plinth 編輯器輸入區",
+    "retryEditor": "載入失敗，點選重試",
+    "greet": "和小隙打個招呼",
+    "privacyNav": "隱私說明目錄",
+    "docs": "文件",
+    "extensions": "擴充功能",
+    "software": "軟體",
+    "ecosystem": "生態系",
+    "community": "開源社群",
+    "footerLead": "本機優先的開源 Markdown 寫作軟體，使用 Rust 建構，離線編輯本機 .md 檔案。",
+    "openSource": "開源授權",
+    "quickstart": "擴充功能快速上手",
+    "catalogSpec": "目錄與審核規範",
+    "sourceCode": "GitHub 原始碼",
+    "releases": "發行版本",
+    "issues": "問題回報",
+    "toggleTheme": "切換深色模式",
+    "communityNav": "社群",
+    "macGuide": {
+      "toggle": "首次開啟被 macOS 攔截？查看 3 步驟開啟方式",
+      "title": "macOS 首次開啟指南",
+      "reason": "Plinth 為開源專案，尚未購買 Apple 付費公證，macOS 預設會攔截未公證應用程式。安裝檔由 GitHub Actions 公開原始碼建置，可對照底部 SHA-256 驗證。",
+      "hide": "收合",
+      "step1Title": "先拖入「應用程式」",
+      "step1Body": "打開 .dmg，將 Plinth 拖進「應用程式」資料夾。請勿直接在 .dmg 內雙擊開啟。",
+      "step2Title": "遇到提示先按「完成」",
+      "step2Body": "從「應用程式」開啟 Plinth；若系統跳出安全性提示，按「完成」或「好」關閉即可。",
+      "step3Title": "在系統設定中按「強制打開」",
+      "step3Body": "前往「系統設定 → 隱私權與安全性」，滑到底部「安全性」找到 Plinth，按「強制打開」並輸入密碼或 Touch ID（僅首次需要）。",
+      "damagedTitle": "若提示「已損毀，無法打開」或未看到「強制打開」",
+      "damagedBody": "按 ⌘ + 空白鍵 開啟「終端機」，貼上以下指令並按 Return（清除下載隔離標記，無需管理員密碼）：",
+      "copy": "複製",
+      "copied": "已複製",
+      "fullDoc": "查看完整 macOS 安裝與疑難排解文件",
+      "figureAlt": "macOS 系統設定示意：在「隱私權與安全性」底部的「安全性」區域點擊「強制打開」以放行 Plinth"
+    },
+    "fonts": "字庫",
+    "latestVersion": "目前版本",
+    "releasedOn": "發布於",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "社群與說明",
+      "fontsDesc": "138 款開源可商用字型，按需校驗下載",
+      "casesDesc": "九個可線上試寫的 Markdown 範例專案",
+      "changelogDesc": "與 GitHub Releases 同步的版本紀錄",
+      "communityDesc": "GitHub、Discord、X 與開源協作入口",
+      "privacyDesc": "本機儲存路徑與連線邊界說明",
+      "faqDesc": "關於 Plinth 的常見問題解答"
+    },
+    "themeBuilder": "主題工坊"
+  },
+  "performance": {
+    "label": "效能比較",
+    "title": "{lines} 行 Markdown",
+    "lead": "一份 5 MiB 的文件，捲動、輸入和開啟各要多久？",
+    "firstFrame": "萬字文章首畫面",
+    "firstEdit": "從啟動到第一個字上螢幕",
+    "search1k": "千篇筆記首批搜尋結果",
+    "search10k": "萬篇筆記首批搜尋結果",
+    "typing": "輸入影格耗時 P95",
+    "scrolling": "捲動影格耗時 P95",
+    "sample": "測試文件",
+    "article": "1 萬個漢字",
+    "answer": "5 萬個漢字",
+    "math": "2,000 個公式",
+    "method": "查看測試方法與數據",
+    "data": "下載測試數據 · JSON",
+    "demo": "長文示範 · 專案交接文件",
+    "tryLong": "線上試寫長文",
+    "frames": "每項連續測試 300 個影格。P95 代表 95% 的影格耗時不超過該值，僅計算應用程式內的處理與繪製時間。測試文件含行內與獨立公式各 1,000 個。",
+    "runs": "啟動測 20 次，計時到首畫面或第一個字出現。貼上和搜尋各測 5 次，計時到排版完成或出現首批結果。皆取暖機後的中位數，結果依裝置而異。",
+    "memory": "萬字文章 · 視窗閒置記憶體",
+    "memoryNote": "另開桌面視窗，啟動 13 秒後量測 macOS 實體記憶體用量。",
+    "text": "文字處理",
+    "scrollTab": "捲動",
+    "inputTab": "輸入",
+    "openTab": "首畫面",
+    "toFrame": "啟動到顯示首畫面",
+    "replay": "重播比較",
+    "compare": "返回比較",
+    "app": "應用程式效能",
+    "launch": "啟動速度",
+    "blank": "從啟動到顯示空白視窗",
+    "footprint": "閒置記憶體",
+    "textFile": "開啟 100 MiB 純文字檔",
+    "large": "大型檔案首畫面",
+    "rust": "約 400 萬行 Rust 程式碼，132 MiB",
+    "package": "安裝檔",
+    "paste": "貼上 400 節 Markdown",
+    "probe": "啟動時間採暖機後 20 次測試的中位數。 閒置記憶體採用基準測試程序啟動 2.5 秒後的 macOS 實體記憶體用量。",
+    "measured": "實測",
+    "scenario": "Plinth 為實測值，WebView 為可調整的範例值。",
+    "edit": "調整 WebView 數值",
+    "apply": "套用",
+    "reset": "還原預設值",
+    "slow": "動畫依耗時比例慢速播放。",
+    "timeSaved": "少用 {value}",
+    "memorySaved": "少占 {value}",
+    "downloadSaved": "少下載 {value}",
+    "more": "多用 {value}",
+    "equal": "相同",
+    "bundled": "範例安裝檔包含執行環境。"
+  },
+  "protection": {
+    "label": "隱私與檔案安全",
+    "title": "原稿留在本機，\n舊稿也能找回。",
+    "lead": "Plinth 直接讀寫你選的資料夾。編輯與搜尋免登入。使用統計預設關閉，須經你同意才會傳送。不會自動上傳當機記錄。",
+    "tryConflict": "試試「保留兩份」",
+    "details": "查看檔案保護與連線說明",
+    "conflict": {
+      "title": "改到同一行，先比對",
+      "body": "遇到無法自動合併的修改，Plinth 會暫停這篇筆記的自動儲存。比對兩版後，可以將自己的修改另存一份。"
+    },
+    "history": {
+      "title": "找回刪掉的段落",
+      "body": "從本機版本記錄還原舊稿。每個路徑最多保留 30 份快照，每份上限 2 MiB。大檔案模式不記錄快照。"
+    },
+    "updates": {
+      "title": "安裝更新前先驗證",
+      "body": "應用程式內更新會核對安裝套件大小及 Ed25519 簽章。任一項不符就會停止安裝。"
+    },
+    "boundary": "本機的 .md 檔案採用純文字格式。能讀取資料夾的人也能看到筆記。將資料夾放在雲端硬碟時，檔案會依照你的設定同步。重要資料請另外備份。",
+    "scenario": "發表會幾點開始？",
+    "story": "你剛將開場時間改成 10:30，雲端硬碟卻同步了一份寫著 09:30 的議程。試著保留兩份，看看哪份會寫回原始檔。",
+    "example": {
+      "demo": "互動範例",
+      "event": "新品發表會",
+      "time": "開場時間",
+      "titles": [
+        "磁碟上的檔案已變更",
+        "比對修改",
+        "已保留兩份"
+      ],
+      "sides": [
+        "磁碟上的版本",
+        "尚未儲存的修改"
+      ],
+      "actions": [
+        "比對",
+        "保留兩份",
+        "再試一次"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "更新日誌",
+    "title": "每個版本的更新、修復與演進",
+    "lead": "Plinth 桌面版的完整發布紀錄，與 GitHub Releases 保持同步。",
+    "latest": "目前最新",
+    "totalReleases": "已收錄版本",
+    "license": "開源授權",
+    "viewOnGithub": "在 GitHub 檢視",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "下載最新版",
+    "showMore": "展開完整說明",
+    "showLess": "收合說明",
+    "stable": "穩定版",
+    "beta": "測試版",
+    "empty": "更新日誌同步中，請前往 GitHub Releases 檢視最新發布。"
+  },
+  "communityPage": {
+    "eyebrow": "開源社群",
+    "title": "與寫作者和開發者一起共建 Plinth",
+    "lead": "Plinth 採用 GPL-3.0 完全開源。你可以提交 Issue 與 PR，或零 Rust 製作佈景主題與擴充功能。",
+    "stats": {
+      "licenseLabel": "開源授權",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "介面語言",
+      "languagesValue": "14 種（12 語言包）",
+      "platformsLabel": "支援平台",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "資料型態",
+      "offlineValue": "純本機 .md"
+    },
+    "channelsEyebrow": "交流管道",
+    "channelsTitle": "加入討論與回饋",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "檢視完整 Rust 原始碼、回報錯誤、提出功能討論或提交 Pull Request。",
+        "cta": "開啟主儲存庫"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "與寫作者及貢獻者即時交流、分享佈景主題與設定經驗。",
+        "cta": "加入 Discord"
+      },
+      {
+        "id": "x",
+        "title": "X 與電子郵件",
+        "desc": "追蹤版本動態，或透過電子郵件聯繫維護者。",
+        "cta": "前往 X"
+      }
+    ],
+    "ecosystemEyebrow": "擴充生態",
+    "ecosystemTitle": "佈景主題、圖示與擴充目錄",
+    "ecosystemLead": "只需 JSON 與 TOML 清單檔即可擴充 Plinth，無需安裝 Rust 工具鏈。",
+    "ecosystemCards": [
+      {
+        "title": "官方擴充目錄",
+        "desc": "瀏覽 12 個官方介面語言包、開發範本與經過審核的社群擴充功能目錄。",
+        "cta": "瀏覽 plinth-extensions"
+      },
+      {
+        "title": "擴充開發指南",
+        "desc": "快速掌握 plugin.json、theme.toml Token、iconThemes、語言包與本機驗證。",
+        "cta": "檢視開發文件"
+      },
+      {
+        "title": "目錄與審核規範",
+        "desc": "依提交清單、JSON Schema 與安全審核規則上架你的擴充功能。",
+        "cta": "檢視目錄規範"
+      }
+    ],
+    "translateEyebrow": "多語言支援",
+    "translateTitle": "14 種官方介面語言",
+    "translateLead": "官網與桌面版涵蓋 14 種語言（英文與簡體中文內建，其餘 12 個官方語言包維護於 plinth-extensions）。",
+    "translateCta": "檢視語言包說明",
+    "newsletterTitle": "訂閱重要版本通知"
+  },
+  "fontsPage": {
+    "eyebrow": "官方字庫目錄",
+    "title": "精選開源字型，按需校驗下載",
+    "lead": "Plinth 安裝檔只內建精選字型清單與輕量字樣圖，不打包數百 MB 的字型檔。點擊下載時才從固定上游版本取得，經長度與 SHA-256 校驗後連同原版授權存放在 Plinth 私有目錄，不更動系統字庫。",
+    "stats": {
+      "countLabel": "收錄字族",
+      "countValue": "138 款開源字型",
+      "scriptsLabel": "涵蓋語種",
+      "scriptsValue": "拉丁 · 中日韓 · 希臘 · 西里爾",
+      "verifyLabel": "完整性校驗",
+      "verifyValue": "固定版本 + SHA-256",
+      "localLabel": "本機與匯入",
+      "localValue": "掃描 + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "運作方式",
+    "pillarsTitle": "安裝檔保持輕量，排版由你掌控",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "目錄內建，按需校驗下載",
+        "desc": "安裝檔僅攜帶清單、上游固定版本與輕量字樣圖。下載時核對檔案大小與 SHA-256，並保留原版開源授權於私有目錄。"
+      },
+      {
+        "id": "scan",
+        "title": "系統字型掃描與缺字篩查",
+        "desc": "可直接掃描本機已安裝的字型並以多維標籤篩選。輸入自訂樣文即可同屏對比，一鍵排除缺字字族。"
+      },
+      {
+        "id": "pairing",
+        "title": "西文與 CJK 分離搭配",
+        "desc": "介面、內文與程式碼可分別指定西文與 CJK 字型，也支援匯入本地 .ttf、.otf 或 .zip 字型包而不影響系統。"
+      }
+    ],
+    "catalogEyebrow": "字庫清單",
+    "catalogTitle": "全部 138 款官方收錄字族",
+    "catalogLead": "字樣預覽來自與用戶端相同的上游校驗版本。可按語種、字形、字寬、用途與風格篩選。",
+    "searchPlaceholder": "搜尋字族名稱、別名或來源…",
+    "clearSearch": "清除搜尋",
+    "resetFilters": "重設篩選",
+    "all": "全部",
+    "showing": "共 {count} / {total} 款字族",
+    "emptyTitle": "沒有符合的字族",
+    "emptyDesc": "請嘗試移除篩選條件，或更換關鍵字搜尋。",
+    "groups": {
+      "language": "語種",
+      "form": "字形",
+      "usage": "用途",
+      "style": "風格"
+    },
+    "filters": {
+      "latin": "拉丁",
+      "french": "法文",
+      "simplified": "簡體中文",
+      "traditional": "繁體中文",
+      "hongkong": "香港繁體",
+      "japanese": "日文",
+      "korean": "韓文",
+      "greek": "希臘文",
+      "cyrillic": "西里爾文",
+      "sans": "無襯線",
+      "serif": "襯線",
+      "monospace": "等寬",
+      "proportional": "比例",
+      "interface": "介面",
+      "reading": "閱讀",
+      "heading": "標題",
+      "code": "程式碼",
+      "terminal": "終端機",
+      "book": "書刊",
+      "hand": "手寫 / 楷體",
+      "pixel": "像素",
+      "round": "圓體",
+      "geometric": "幾何",
+      "legible": "高易辨"
+    },
+    "card": {
+      "source": "上游",
+      "license": "授權"
+    },
+    "ctaTitle": "在 Plinth 裡試排這些字型",
+    "ctaDownload": "下載 Plinth",
+    "ctaDocs": "字型與主題文件"
+  },
+  "extensionsPage": {
+    "eyebrow": "擴充目錄",
+    "title": "擴充功能與官方語言包",
+    "lead": "瀏覽為 Plinth 打造的官方與社群擴充包。每個擴充均固定於 GitHub Release 版本並以 SHA-256 校驗，只需 JSON 與 TOML 即可編寫。",
+    "createCta": "建立擴充",
+    "submitCta": "提交到目錄",
+    "stats": {
+      "totalLabel": "已收錄擴充",
+      "totalValue": "{count} 個已校驗",
+      "categoriesLabel": "擴充類型",
+      "categoriesValue": "3 大分類",
+      "verifyLabel": "完整性校驗",
+      "verifyValue": "固定版本 + SHA-256",
+      "authoringLabel": "開發方式",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "搜尋擴充名稱、ID 或倉庫…",
+    "clearSearch": "清除搜尋",
+    "all": "全部",
+    "official": "官方",
+    "showing": "共 {count} / {total} 個擴充",
+    "viewDetails": "檢視詳情",
+    "emptyTitle": "沒有符合的擴充",
+    "emptyDesc": "請嘗試清除搜尋關鍵字或切換至其他分類。",
+    "categoryEmptyTitle": "此分類暫無已上架擴充",
+    "categoryEmptyDesc": "官方與社群擴充合併至 plinth-extensions 後會同步顯示於此。歡迎先閱讀開發文件與範例模板。",
+    "categories": {
+      "languages": "語言包",
+      "themes": "主題",
+      "icons": "圖示主題"
+    },
+    "detail": {
+      "back": "返回擴充目錄",
+      "version": "版本",
+      "id": "擴充 ID",
+      "minPlinth": "最低 Plinth 版本",
+      "categories": "分類",
+      "permissions": "權限聲明",
+      "noPermissions": "無需任何權限",
+      "sha256": "SHA-256",
+      "copySha": "複製",
+      "copied": "已複製",
+      "installHeading": "安裝方式",
+      "installHint": "在 Plinth 桌面版開啟「設定 → 擴充功能」即可瀏覽安裝，或下載下方 .zip 後選擇「手動安裝」。",
+      "downloadZip": "下載 .zip",
+      "visitRepo": "前往倉庫",
+      "close": "關閉詳情"
+    },
+    "faqEyebrow": "常見問題",
+    "faqTitle": "關於擴充目錄",
+    "faqs": [
+      {
+        "question": "什麼是 Plinth 擴充？",
+        "answer": "Plinth 擴充是以 JSON 與 TOML 清單為主的宣告式資源套件，可新增語言包、佈景主題、樣式覆蓋與檔案圖示。"
+      },
+      {
+        "question": "如何安裝擴充？",
+        "answer": "在「設定 → 擴充功能」中即可瀏覽與安裝目錄項目，或下載 .zip 後手動匯入。"
+      },
+      {
+        "question": "安裝擴充安全嗎？",
+        "answer": "目錄中的所有套件皆固定於 GitHub Release 並在安裝前驗證 SHA-256。語言包、主題與圖示無需權限。"
+      },
+      {
+        "question": "開發擴充需要 Rust 嗎？",
+        "answer": "不需要。使用範本與 Python 3.11+ 本地驗證打包即可提交至 plinth-extensions。"
+      }
+    ]
+  }
+}

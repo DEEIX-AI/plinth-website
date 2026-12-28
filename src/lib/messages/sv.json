@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Är Plinth gratis? Behöver jag ett konto?",
+      "answer": "Plinth är helt gratis och öppen källkod under GPL-3.0 — inga prenumerationer, betalväggar eller konto krävs. Du kan skriva och söka i lokala anteckningar offline."
+    },
+    "platforms": {
+      "question": "Vilka system stöds? Finns det en mobilapp?",
+      "answer": "Plinth finns för macOS, Windows och Linux. Det finns ännu ingen app för iOS eller Android. På mobilen kan du använda en Markdown-redigerare som öppnar samma synkade mapp."
+    },
+    "archive": {
+      "question": "Är Plinth öppen källkod?",
+      "answer": "Ja, helt öppen källkod. Hela Plinths Rust-källkod finns publicerad under GPL-3.0 på GitHub — du kan granska koden, bygga den själv eller bidra via ärenden och pull requests. Teman, språkpaket och tillägg hanteras i plinth-extensions."
+    },
+    "extensions": {
+      "question": "Stöder Plinth teman, språkpaket och tillägg?",
+      "answer": "Ja. Öppna Inställningar → Tillägg för att installera officiella och community-skapade teman, filikoner och språkpaket. Du kan också bygga egna tillägg utan att skriva Rust och skicka in dem till plinth-extensions."
+    },
+    "portable": {
+      "question": "Måste jag exportera anteckningarna om jag byter tillbaka?",
+      "answer": "Nej. Plinth redigerar dina ursprungliga .md-filer. Kopiera även bilagorna när du byter dator så att relativa bildlänkar fortsätter fungera."
+    },
+    "privacy": {
+      "question": "Laddar Plinth upp mina anteckningar?",
+      "answer": "Plinth laddar inte automatiskt upp lokala anteckningar. De ligger i klartext i den mapp du valt. När en extern bild hämtas skickas en förfrågan till webbplatsen där bilden finns."
+    },
+    "sync": {
+      "question": "Hur synkar jag anteckningar mellan två datorer?",
+      "answer": "Plinth har ingen egen synktjänst. Lägg anteckningar och bilagor i iCloud Drive eller OneDrive och öppna samma synkade mapp på båda datorerna."
+    },
+    "conflict": {
+      "question": "Vad händer om jag ändrar samma anteckning på två datorer?",
+      "answer": "Om den synkade versionen krockar med osparade ändringar pausar Plinth automatiskt sparande. Jämför versionerna eller behåll båda och slå ihop dem senare."
+    },
+    "history": {
+      "question": "Kan jag få tillbaka ett raderat stycke efter att jag sparat?",
+      "answer": "Leta efter en tidigare kopia i den lokala versionshistoriken i Arkiv-menyn. Plinth sparar högst 30 kopior per sökväg, på upp till 2 MiB vardera. Läget för stora filer sparar inga kopior."
+    },
+    "long": {
+      "question": "Görs hela textens layout om för varje tangenttryckning?",
+      "answer": "Vanligtvis påverkas bara stycket du ändrar. Datorappen använder en inbyggd Rust-motor utan WebView. Ändrar du en rubrik kan även innehållsförteckningen behöva uppdateras."
+    },
+    "search": {
+      "question": "Hur snabbt går det att söka i texten i 10 000 anteckningar?",
+      "answer": "De första träffarna bland 10 000 testanteckningar visades efter {ms} ms. Det är medianen av fem sökningar efter uppvärmning på {device}."
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "Långa texter",
+      "title": "Var fanns citatet?",
+      "context": "Artikeln låg efter intervjuerna.",
+      "steps": [
+        "Börja vid diagrammet",
+        "Rulla förbi kod och tabeller",
+        "Gå tillbaka till artikeln"
+      ],
+      "outcome": "Välj rubriken i dispositionen nästa gång."
+    },
+    "library": {
+      "category": "Kunskapsbas",
+      "title": "Hitta 0142 bland 800 anteckningar",
+      "context": "Test 0142 misslyckades igen. Var ligger beskrivningen?",
+      "steps": [
+        "Tryck på ⌘ P",
+        "Skriv 0142",
+        "Tryck på Retur"
+      ],
+      "outcome": "Lägg till resultatet i testet för sökning i en tvåspråkig tabell."
+    },
+    "engineering": {
+      "category": "Kod · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript",
+      "title": "Exporten fastnade på 99 %. Vilka jobb måste köras om?",
+      "context": "Loggen visar 480 tidsgränsfel. Varje nytt försök ger en ny rad. Se hur SQL-frågan räknar varje jobb bara en gång.",
+      "steps": [
+        "Följ slingan",
+        "Räkna jobb och konton med SQL",
+        "Se källtexten med ⌘ /"
+      ],
+      "outcome": "Kör om 120 jobb och meddela 87 konton."
+    },
+    "config": {
+      "category": "JSON",
+      "title": "Tre nya försök men fyra loggposter?",
+      "context": "maxRetries är satt till 3.",
+      "steps": [
+        "Visa inställningarna",
+        "Öppna retry",
+        "Jämför med JSON"
+      ],
+      "outcome": "Ett första försök och tre nya ger fyra poster."
+    },
+    "report": {
+      "category": "Rapporter · CSV · CSV",
+      "title": "62 fler förseningar i en butik men bara 48 totalt?",
+      "context": "Förseningarna på kvällspasset i North ökar från 80 till 142.",
+      "steps": [
+        "Dra CSV 09",
+        "Släpp till höger",
+        "Kontrollera North PM"
+      ],
+      "outcome": "Övriga pass har 14 färre förseningar. Andelen ökar från 4 till 5 %."
+    },
+    "meeting": {
+      "category": "Möten",
+      "title": "Vem tar passet klockan 14?",
+      "context": "North testar ett nytt schema.",
+      "steps": [
+        "Bocka av utskicket",
+        "Hoppa till sammanfattningen",
+        "Ange tid och datum för uppföljning"
+      ],
+      "outcome": "Skickat 11:45. Ring på onsdag och utvärdera på fredag."
+    },
+    "clip": {
+      "category": "Urklipp",
+      "title": "Ett citat eller min egen kommentar?",
+      "context": "En artikel och en intervju tar upp samma saknade fil.",
+      "steps": [
+        "Kontrollera författare och URL",
+        "Visa YAML med ⌘ /",
+        "Lägg till P02 sist"
+      ],
+      "outcome": "Spara länken med texten och skriv egna kommentarer nedanför."
+    },
+    "research": {
+      "category": "Intervjuer",
+      "title": "Tre personer klickade två gånger. Vem sparade en dubblett?",
+      "context": "Kontrollera vad P02 gjorde efter andra klicket.",
+      "steps": [
+        "Sök efter P02 med ⌘ F",
+        "Läs och tryck på Esc",
+        "Öppna anteckning 06 med ⌘ P"
+      ],
+      "outcome": "Bara P01 skapade en kopia av misstag. P02 avbröt och P03 ville ha två versioner."
+    },
+    "studio": {
+      "category": "Formler",
+      "title": "Vart tog bastrumman vägen?",
+      "context": "Efter en sänkning på 6 dB hörs bastrumman knappt i hörlurarna. Flytta mikrofonen 35 cm framåt.",
+      "steps": [
+        "Jämför kurvorna",
+        "Läs av 49 och 66 Hz",
+        "Granska LaTeX"
+      ],
+      "outcome": "Toppen vid 49 Hz sjunker 6,2 dB. Vid 66 Hz är förbättringen bara 0,3 dB."
+    }
+  },
+  "index": [
+    "Långa texter",
+    "Kunskapsbas",
+    "Kod",
+    "JSON",
+    "Rapporter",
+    "Möten",
+    "Urklipp",
+    "Intervjuer",
+    "Formler"
+  ],
+  "groups": {
+    "writing": "Text och typografi",
+    "library": "Sök och ordna",
+    "engineering": "Tekniskt skrivande",
+    "reference": "Delad vy och förhandsvisning",
+    "export": "Spara och dela"
+  },
+  "tools": {
+    "format": [
+      "Markdown i realtid",
+      "Redigera rubriker, länkar och citat. ⌘ / visar källtexten.",
+      "Källtext",
+      "Formatering"
+    ],
+    "focus": [
+      "Fokus- och skrivmaskinsläge",
+      "F8 tonar ned övriga stycken. F9 centrerar den aktiva raden.",
+      "Fokus på",
+      "Fokus av"
+    ],
+    "tasks": [
+      "Uppgiftslistor",
+      "Bocka av en uppgift för att stryka den och spara [x].",
+      "Bocka av",
+      "Ångra"
+    ],
+    "open": [
+      "Snabböppning",
+      "Tryck på ⌘ P och skriv en del av filnamnet.",
+      "Sök 0142",
+      "Filer"
+    ],
+    "quote": [
+      "Textsökning",
+      "Sök med ⌘ F i anteckningen eller sök i hela mappen.",
+      "Sök P02",
+      "Citat"
+    ],
+    "props": [
+      "YAML-egenskaper",
+      "Ändra författare, källa och taggar i panelen eller i YAML.",
+      "YAML",
+      "Egenskaper"
+    ],
+    "flow": [
+      "Mermaid-diagram",
+      "Beskriv noder och pilar i ett kodblock.",
+      "Källtext",
+      "Diagram"
+    ],
+    "math": [
+      "LaTeX-formler",
+      "Kontrollera enheter och index i LaTeX.",
+      "LaTeX",
+      "Formel"
+    ],
+    "code": [
+      "Syntaxmarkering",
+      "SQL och TypeScript får egen syntaxmarkering per block.",
+      "TypeScript",
+      "SQL"
+    ],
+    "split": [
+      "Delad vy",
+      "Dra en flik till kanten för att jämföra diagram och data.",
+      "Data",
+      "Diagram"
+    ],
+    "sheet": [
+      "CSV, TSV och Excel",
+      "Rulla i den skrivskyddade tabellen för att jämföra arbetspass.",
+      "Skillnad",
+      "Första kolumnen"
+    ],
+    "nodes": [
+      "JSON-träd",
+      "Jämför fälten i trädet med ursprunglig JSON.",
+      "JSON",
+      "Träd"
+    ],
+    "folder": [
+      "Lokala filer och bilder",
+      "Relativa bildlänkar fungerar även när hela mappen flyttas.",
+      "Bilder",
+      "Mapp"
+    ],
+    "styles": [
+      "Teman och typografi",
+      "Ändra typsnitt och radavstånd utan att ändra texten.",
+      "Mörkt",
+      "Ljust"
+    ],
+    "export": [
+      "Exportera och dela",
+      "Dela PDF, HTML, PNG eller Markdown med bilder.",
+      "Visa format",
+      "Fäll ihop"
+    ]
+  },
+  "extras": [
+    [
+      "Wikilänkar",
+      "Länka anteckningar med [[namn]]."
+    ],
+    [
+      "Block",
+      "Skriv / för att infoga en tabell. Dra stycken för att flytta dem."
+    ],
+    [
+      "Disposition",
+      "Klicka på rubriken för att gå dit."
+    ],
+    [
+      "Automatisk sparning",
+      "Texten sparas vid paus eller flikbyte."
+    ],
+    [
+      "Referenser",
+      "Läs PDF, Word och EPUB bredvid dina anteckningar."
+    ],
+    [
+      "Kortkommandon",
+      "Anpassa kommandon och formatering per projekt."
+    ]
+  ],
+  "scenes": [
+    "Dagbok",
+    "Delat",
+    "Kod",
+    "Sök",
+    "Ljud"
+  ],
+  "privacy": {
+    "eyebrow": "Integritet",
+    "title": "Anteckningarna stannar i dina mappar.",
+    "lead": "Plinth sparar ändringar i de ursprungliga Markdown-filerna. Inställningar och säkerhetskopior finns kvar på datorn. Användningsstatistik är avstängd som standard och kräver ditt samtycke. Kraschloggar skickas aldrig automatiskt.",
+    "networkSection": {
+      "title": "När ansluter Plinth till nätet?",
+      "bullets": [
+        {
+          "label": "Uppdateringar",
+          "detail": "Stäng av regelbundna kontroller i inställningarna.  config.json → \"update\": {\"autoCheck\": false}"
+        },
+        {
+          "label": "Externa bilder",
+          "detail": "Externa bilder blockeras som standard. Plinth behåller ditt tidigare val. Om du tillåter inläsning hämtar Markdown-förhandsvisningen bilderna från servern där de finns."
+        },
+        {
+          "label": "Externa tjänster",
+          "detail": "Länkar, importerade webbsidor och fjärrmappar via Git eller SSH kontaktar respektive tjänst."
+        }
+      ],
+      "paragraphs": [
+        "Plinth i webbläsaren · Ändringarna försvinner om du byter exempel, laddar om eller lämnar sidan."
+      ]
+    },
+    "storageTitle": "Lokal lagring",
+    "storageIntro": "Välj system. Behåll övriga inställningar i config.json.",
+    "storageHeaders": [
+      "Inställningar",
+      "Kopior och historik",
+      "Bildcache",
+      "Kraschloggar"
+    ],
+    "storageNotes": [
+      "Linux · ~/.config, ~/.local/state, ~/.cache. Typsnitt och taggar → $XDG_DATA_HOME/plinth/fonts (~/.local/share/plinth/fonts).",
+      "Den portabla Windows-versionen använder mappen data intill programfilen.",
+      "Kopior, utkast och historik kan innehålla anteckningstext."
+    ],
+    "feedbackTitle": "Rapportera problem",
+    "feedbackParagraphs": [
+      "Ange version, system och installationspaket med ett exempel som visar felet.",
+      "Ta bort privata uppgifter, sökvägar och lösenord innan du delar något."
+    ],
+    "issuesLabel": "GitHub Issues",
+    "securityLabel": "Rapportera sårbarhet privat"
+  },
+  "ui": {
+    "heading": "Markdown som formateras medan du skriver.",
+    "lead": "Skriv långa utkast och sök i lokala .md-filer med Plinth. Det fungerar offline och utan konto.",
+    "languagePrivacy": "Webbplatsen sparar ditt språkval och om du stängt språkförslaget i webbläsaren.",
+    "tour": "Visning",
+    "features": "Funktioner",
+    "cases": "Exempel",
+    "changelog": "Nyheter",
+    "faq": "Vanliga frågor",
+    "download": "Ladda ner",
+    "menu": "Meny",
+    "main": "Navigering",
+    "product": "Produkt",
+    "resources": "Resurser",
+    "technical": "Tekniskt skrivande",
+    "library": "Kunskapsbas",
+    "privacy": "Integritet",
+    "contact": "Kontakt",
+    "editor": "Lokal Markdown-redigerare",
+    "copy": "Kopiera mejladress",
+    "archive": "GitHub-arkiv",
+    "based": "Baserat på ",
+    "design": "Design inspirerad av ",
+    "write": "Skriv, sök och kontrollera siffrorna.",
+    "allFeatures": "Alla funktioner",
+    "meetings": "Från mötesanteckningar till forskningsrapporter.",
+    "allCases": "Alla 9 exempel",
+    "lake": "Xi vid sjön",
+    "suitcase": "Xis resväska",
+    "faqLong": "Vanliga frågor",
+    "resume": "Fortsätt där du slutade.",
+    "get": "Ladda ner Plinth",
+    "nine": "Nio sätt att använda Plinth.",
+    "casesIntro": "Granska en månadsrapport, kontrollera ett citat eller spåra ett exportfel. Välj ett steg eller redigera filerna i webbläsaren.",
+    "fiction": "Fiktiva uppgifter och kortkommandon för macOS.",
+    "allTools": "Alla funktioner",
+    "featuresLabel": "Funktioner",
+    "titleFeatures": "Från första raden till färdig PDF.",
+    "featuresIntro": "Klicka på en förhandsvisning för att se Markdown, prova fokusläget eller läsa koden bakom ett diagram.",
+    "keys": "Kortkommandon för macOS.",
+    "more": "Fler verktyg",
+    "editSample": "Redigera ett exempel i webbläsaren.",
+    "seeCases": "Visa exempel",
+    "pause": "Pausa",
+    "play": "Spela upp",
+    "live": "Prova direkt",
+    "tourTitle": "Plinth · Visning",
+    "shrink": "Zooma ut",
+    "zoom": "Zooma in och flytta",
+    "exitFull": "Avsluta helskärm",
+    "full": "Helskärm",
+    "activities": "Exempel",
+    "step": "Gå till ett steg",
+    "liveCase": "Prova direkt",
+    "getSample": "Hämta projekt",
+    "enlarge": "Förstora förhandsvisningen",
+    "close": "Stäng",
+    "groups": "Funktioner",
+    "liveTitle": "Plinth i webbläsaren",
+    "temporary": "Ändringarna försvinner om du byter exempel, laddar om eller lämnar sidan.",
+    "closeEditor": "Stäng",
+    "loading": "Laddar redigeraren…",
+    "apple": "Apple Silicon",
+    "intel": "Intel",
+    "installer": "Installationsprogram",
+    "msi": "MSI",
+    "portable": "Portabel",
+    "universal": "Universal",
+    "channel": "Släpp kanal",
+    "stable": "Stabil",
+    "betaInfo": "Prova nyheter och fortsätt få betauppdateringar.",
+    "downloadInfo": "Välj operativsystem och processor. Installera Plinth och öppna mappen med anteckningar.",
+    "new": "Nyheter",
+    "installers": "Installatörer",
+    "device": "Den här enheten",
+    "arch": " · CPU",
+    "checksums": "SHA-256",
+    "requested": "Hämtning påbörjad · ",
+    "retry": "Försök igen",
+    "release": "Visa version",
+    "feedback": "Ge feedback",
+    "discord": "Discord",
+    "subscribe": "Mejl om större uppdateringar",
+    "copied": "Mejladressen kopierades",
+    "success": "Prenumerationen har startat.",
+    "already": "Adressen är redan registrerad.",
+    "invalid": "Kontrollera mejladressen.",
+    "error": "Det gick inte att registrera adressen.",
+    "exampleEmail": "you@example.com",
+    "email": "Mejladress för uppdateringar",
+    "sending": "Skickar…",
+    "subscribed": "Registrerad",
+    "notify": "Prenumerera",
+    "only": "Endast vid större uppdateringar.",
+    "editorInput": "Plinth i webbläsaren",
+    "retryEditor": "Kunde inte ladda. Försök igen",
+    "greet": "Hälsa på Xi",
+    "privacyNav": "Integritet",
+    "docs": "Dokumentation",
+    "extensions": "Tillägg",
+    "software": "Programvara",
+    "ecosystem": "Ekosystem",
+    "community": "Community",
+    "footerLead": "Lokal först Markdown-redigerare med öppen källkod byggd i Rust. Redigera vanliga .md-filer offline.",
+    "openSource": "Öppen källkod",
+    "quickstart": "Snabbstart för tillägg",
+    "catalogSpec": "Katalogspecifikation",
+    "sourceCode": "Källkod på GitHub",
+    "releases": "Versioner",
+    "issues": "Ärenden",
+    "toggleTheme": "Växla mörkt läge",
+    "communityNav": "Community",
+    "macGuide": {
+      "toggle": "Blockerad av macOS vid första start? Se guiden i 3 steg",
+      "title": "Öppna Plinth på macOS",
+      "reason": "Plinth är öppen källkod och ännu inte notariserat av Apple, så macOS blockerar sådana appar som standard. Installationsfiler byggs publikt via GitHub Actions och kan verifieras med SHA-256 nedan.",
+      "hide": "Dölj",
+      "step1Title": "Dra till Program först",
+      "step1Body": "Öppna .dmg-filen och dra Plinth till Program. Starta inte appen direkt från skivavbilden.",
+      "step2Title": "Stäng den första varningen",
+      "step2Body": "Starta Plinth från Program. När macOS visar en säkerhetsvarning klickar du på Klar eller OK.",
+      "step3Title": "Klicka på Öppna ändå i Inställningar",
+      "step3Body": "Öppna Systeminställningar → Integritet och säkerhet, bläddra till Säkerhet, klicka på Öppna ändå bredvid Plinth och bekräfta (endast första gången).",
+      "damagedTitle": "Ser du ”skadad” eller saknas knappen Öppna ändå?",
+      "damagedBody": "Tryck på ⌘ + mellanslag för att öppna Terminal, klistra in kommandot och tryck Retur (tar bort karantänflaggan utan administratörslösenord):",
+      "copy": "Kopiera",
+      "copied": "Kopierat",
+      "fullDoc": "Läs hela guiden för macOS-installation och felsökning",
+      "figureAlt": "macOS Systeminställningar: Integritet och säkerhet med knappen Öppna ändå markerad för Plinth"
+    },
+    "fonts": "Typsnitt",
+    "latestVersion": "Senaste version",
+    "releasedOn": "Släppt",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "Gemenskap",
+      "fontsDesc": "138 SIL OFL 1.1-typsnitt",
+      "casesDesc": "Nio interaktiva exempel",
+      "changelogDesc": "Versionsnoter från GitHub",
+      "communityDesc": "GitHub, Discord, X och öppen källkod",
+      "privacyDesc": "Lokal lagring och nätverk",
+      "faqDesc": "Vanliga frågor"
+    },
+    "themeBuilder": "Temabyggare"
+  },
+  "performance": {
+    "label": "Prestanda",
+    "title": "{lines} rader Markdown",
+    "lead": "Hur lång tid tar det att rulla, skriva och öppna en fil på 5 MiB?",
+    "firstFrame": "Första vyn med 10 000 tecken",
+    "firstEdit": "Från start till första skrivna tecknet",
+    "search1k": "Första träffar i 1 000 anteckningar",
+    "search10k": "Första träffar i 10 000 anteckningar",
+    "typing": "Inmatning per bildruta · P95",
+    "scrolling": "Rullning per bildruta · P95",
+    "sample": "Testdokument",
+    "article": "10 000 kinesiska tecken",
+    "answer": "50 000 kinesiska tecken",
+    "math": "2 000 formler",
+    "method": "Så mätte vi",
+    "data": "Hämta mätdata · JSON",
+    "demo": "Lång text · Projektöverlämning",
+    "tryLong": "Prova ett långt utkast",
+    "frames": "Vi mätte 300 bildrutor per åtgärd. P95 anger den tid inom vilken appen bearbetade och ritade 95 % av bildrutorna. Dokumentet har 1 000 formler i löptext och 1 000 på egna rader.",
+    "runs": "Median efter uppvärmning. 20 starter till första vy eller synliga ändring, 5 inklistringar till visad text och 5 sökningar till första träffarna. Tiderna beror på enheten.",
+    "memory": "Minne i vila · 10 000 tecken",
+    "memoryNote": "Vi mätte det fysiska minnet i macOS i ett separat appfönster 13 sekunder efter start.",
+    "text": "Textbehandling",
+    "scrollTab": "Rulla",
+    "inputTab": "Skriv",
+    "openTab": "Öppna",
+    "toFrame": "Från start till första bild",
+    "replay": "Visa jämförelsen igen",
+    "compare": "Tillbaka till jämförelsen",
+    "app": "Appens prestanda",
+    "launch": "Starttid",
+    "blank": "Från start till ett tomt fönster",
+    "footprint": "Minne i vila",
+    "textFile": "Med en textfil på 100 MiB öppen",
+    "large": "Första vyn av en stor fil",
+    "rust": "4 miljoner rader Rust, 132 MiB",
+    "package": "Hämtning",
+    "paste": "Klistra in 400 Markdown-avsnitt",
+    "probe": "Starttiderna är medianer för 20 starter efter uppvärmning. Minnet i vila avser testprocessens fysiska minne i macOS 2,5 sekunder efter start.",
+    "measured": "Uppmätt",
+    "scenario": "Värdena för Plinth är uppmätta. WebView-värdena är justerbara exempel.",
+    "edit": "Ändra WebView-värde",
+    "apply": "Tillämpa",
+    "reset": "Återställ",
+    "slow": "Uppspelningen är proportionellt neddragen i hastighet.",
+    "timeSaved": "{value} kortare tid",
+    "memorySaved": "{value} mindre minne",
+    "downloadSaved": "{value} mindre att hämta",
+    "more": "{value} mer",
+    "equal": "Samma värde",
+    "bundled": "Installationsfilen i WebView-exemplet innehåller körmiljön."
+  },
+  "protection": {
+    "label": "Integritet och filskydd",
+    "title": "Spara lokalt. Hitta tillbaka till tidigare utkast.",
+    "lead": "Plinth redigerar filerna direkt i din mapp. Skriv och sök utan konto. Användningsstatistik är avstängd som standard och kräver ditt samtycke. Kraschloggar skickas aldrig automatiskt.",
+    "tryConflict": "Prova ”Behåll båda”",
+    "details": "Filskydd och nätverksåtkomst",
+    "conflict": {
+      "title": "Jämför innan du sparar",
+      "body": "När ändringar inte kan slås ihop pausar Plinth autosparandet för anteckningen. Jämför versionerna och spara dina ändringar i en separat fil."
+    },
+    "history": {
+      "title": "Återställ ett stycke",
+      "body": "Hämta ett tidigare utkast ur den lokala historiken. Upp till 30 versioner på högst 2 MiB vardera sparas per sökväg. Läget för stora filer sparar inga versioner."
+    },
+    "updates": {
+      "title": "Verifierade uppdateringar",
+      "body": "Vid uppdatering i appen kontrollerar Plinth paketets storlek och Ed25519-signatur före installationen. Om något inte stämmer avbryts installationen."
+    },
+    "boundary": "Lokala .md-filer lagras i klartext. Alla med läsbehörighet till mappen kan läsa anteckningarna. En molntjänst kan synka dem enligt dina inställningar. Säkerhetskopiera viktiga filer separat.",
+    "scenario": "När börjar presentationen?",
+    "story": "Du flyttade starten till 10:30. Molntjänsten synkade precis ett schema där det står 09:30. Behåll båda och se vilken tid som står kvar i originalfilen.",
+    "example": {
+      "demo": "Interaktivt exempel",
+      "event": "Produktlansering",
+      "time": "Starttid",
+      "titles": [
+        "Filen har ändrats på disken",
+        "Jämför ändringar",
+        "Båda versionerna sparade"
+      ],
+      "sides": [
+        "På disken",
+        "Osparade ändringar"
+      ],
+      "actions": [
+        "Jämför",
+        "Behåll båda",
+        "Försök igen"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "Ändringslogg",
+    "title": "Alla releaser, fixar och uppdateringar",
+    "lead": "Varje skrivbordsrelease för Plinth synkad från GitHub Releases.",
+    "latest": "Senaste",
+    "totalReleases": "Releaser",
+    "license": "Licens",
+    "viewOnGithub": "Visa på GitHub",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "Ladda ner senaste",
+    "showMore": "Visa allt",
+    "showLess": "Dölj",
+    "stable": "Stabil",
+    "beta": "Beta",
+    "empty": "Synkar versionsanteckningar. Se GitHub Releases."
+  },
+  "communityPage": {
+    "eyebrow": "Open source-community",
+    "title": "Byggt öppet med skribenter och utvecklare",
+    "lead": "Plinth är GPL-3.0 öppen källkod. Rapportera buggar eller bygg teman och tillägg utan Rust.",
+    "stats": {
+      "licenseLabel": "Licens",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "UI-språk",
+      "languagesValue": "14 (12 paket)",
+      "platformsLabel": "Desktop",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "Data",
+      "offlineValue": "Lokalt .md"
+    },
+    "channelsEyebrow": "Kanaler",
+    "channelsTitle": "Gå med i diskussionen",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "Granska Rust-koden, rapportera buggar eller skicka pull requests.",
+        "cta": "Öppna arkivet"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "Chatta med användare, dela teman och få snabb hjälp.",
+        "cta": "Gå med i Discord"
+      },
+      {
+        "id": "x",
+        "title": "X och e-post",
+        "desc": "Följ uppdateringar eller kontakta underhållaren direkt.",
+        "cta": "Följ på X"
+      }
+    ],
+    "ecosystemEyebrow": "Ekosystem",
+    "ecosystemTitle": "Teman, ikoner och tillägg",
+    "ecosystemLead": "Utöka Plinth med enkla JSON- och TOML-filer, utan Rust.",
+    "ecosystemCards": [
+      {
+        "title": "Officiell katalog",
+        "desc": "12 officiella språkpaket, startmallar och den granskade tilläggskatalogen från communityn.",
+        "cta": "Visa plinth-extensions"
+      },
+      {
+        "title": "Utvecklarguide",
+        "desc": "Lär dig plugin.json, theme.toml, iconThemes, språkpaket och lokal validering.",
+        "cta": "Läs docs"
+      },
+      {
+        "title": "Katalogspec",
+        "desc": "Checklista, JSON-scheman och granskningsregler.",
+        "cta": "Visa spec"
+      }
+    ],
+    "translateEyebrow": "Lokalisering",
+    "translateTitle": "14 gränssnittsspråk",
+    "translateLead": "14 språk stöds (engelska och förenklad kinesiska inbyggt; 12 paket i plinth-extensions).",
+    "translateCta": "Dokumentation för språkpaket",
+    "newsletterTitle": "Viktiga uppdateringar"
+  },
+  "fontsPage": {
+    "eyebrow": "Officiellt typsnittsbibliotek",
+    "title": "Utvald typografi, nedladdad vid behov",
+    "lead": "Plinth levereras med en granskad katalog med 138 typsnittsfamiljer i öppen källkod utan att göra installeraren tung. Varje nedladdning kontrolleras med SHA-256 i en privat mapp.",
+    "stats": {
+      "countLabel": "Familjer",
+      "countValue": "138 öppen källkod",
+      "scriptsLabel": "Skrifter",
+      "scriptsValue": "Latin · CJK · Grek. · Kyrill.",
+      "verifyLabel": "Integritet",
+      "verifyValue": "SHA-256 låst",
+      "localLabel": "System & lokalt",
+      "localValue": "Skanna + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "Så fungerar det",
+    "pillarsTitle": "Lätt installerare, full kontroll över typsnitt",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "Verifierad katalog vid behov",
+        "desc": "Endast metadata och lätta provbilder följer med. Vid nedladdning verifieras storlek, SHA-256 och originallicens."
+      },
+      {
+        "id": "scan",
+        "title": "Systemskanning och saknade tecken",
+        "desc": "Bläddra bland installerade typsnitt med samma filter och dölj familjer som saknar tecken i din provtext."
+      },
+      {
+        "id": "pairing",
+        "title": "Separat val för Latin och CJK",
+        "desc": "Kombinera latinska och CJK-typsnitt för UI, text och kod, eller importera lokala .ttf-, .otf- och .zip-paket."
+      }
+    ],
+    "catalogEyebrow": "Katalog",
+    "catalogTitle": "Alla 138 familjer i katalogen",
+    "catalogLead": "Proven kommer från samma verifierade källor som i Plinth. Filtrera efter skrift, form, användning eller stil.",
+    "searchPlaceholder": "Sök efter namn, alias eller källa…",
+    "clearSearch": "Rensa sökning",
+    "resetFilters": "Återställ filter",
+    "all": "Alla",
+    "showing": "{count} av {total} familjer",
+    "emptyTitle": "Inga matchande familjer",
+    "emptyDesc": "Ta bort ett filter eller prova ett annat sökord.",
+    "groups": {
+      "language": "Skrift",
+      "form": "Form",
+      "usage": "Användning",
+      "style": "Stil"
+    },
+    "filters": {
+      "latin": "Latin",
+      "french": "Franska",
+      "simplified": "Förenklad kinesiska",
+      "traditional": "Traditionell kinesiska",
+      "hongkong": "Hongkong TC",
+      "japanese": "Japanska",
+      "korean": "Koreanska",
+      "greek": "Grekiska",
+      "cyrillic": "Kyrilliska",
+      "sans": "Sans",
+      "serif": "Serif",
+      "monospace": "Monospace",
+      "proportional": "Proportionell",
+      "interface": "UI",
+      "reading": "Läsning",
+      "heading": "Rubrik",
+      "code": "Kod",
+      "terminal": "Terminal",
+      "book": "Bok",
+      "hand": "Handskrift",
+      "pixel": "Pixel",
+      "round": "Rundad",
+      "geometric": "Geometrisk",
+      "legible": "Hög läsbarhet"
+    },
+    "card": {
+      "source": "Källa",
+      "license": "Licens"
+    },
+    "ctaTitle": "Prova dessa typsnitt i Plinth",
+    "ctaDownload": "Ladda ner Plinth",
+    "ctaDocs": "Dokumentation för typsnitt"
+  },
+  "extensionsPage": {
+    "eyebrow": "Tillägg",
+    "title": "Tillägg och språkpaket",
+    "lead": "Bläddra bland officiella och communitypaket för Plinth. Alla verifieras med SHA-256 och byggs med JSON och TOML utan Rust.",
+    "createCta": "Skapa tillägg",
+    "submitCta": "Skicka in",
+    "stats": {
+      "totalLabel": "Paket",
+      "totalValue": "{count} verifierade",
+      "categoriesLabel": "Kategorier",
+      "categoriesValue": "3 typer",
+      "verifyLabel": "Integritet",
+      "verifyValue": "SHA-256 låst",
+      "authoringLabel": "Format",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "Sök på namn, ID eller repo…",
+    "clearSearch": "Rensa",
+    "all": "Alla",
+    "official": "Officiell",
+    "showing": "{count} av {total} tillägg",
+    "viewDetails": "Visa detaljer",
+    "emptyTitle": "Inga matchande tillägg",
+    "emptyDesc": "Rensa sökningen eller byt kategori.",
+    "categoryEmptyTitle": "Inga paket i denna kategori ännu",
+    "categoryEmptyDesc": "Paket som godkänns i plinth-extensions visas här.",
+    "categories": {
+      "languages": "Språk",
+      "themes": "Teman",
+      "icons": "Ikoner"
+    },
+    "detail": {
+      "back": "Tillbaka",
+      "version": "Version",
+      "id": "ID",
+      "minPlinth": "Min. Plinth",
+      "categories": "Kategorier",
+      "permissions": "Behörigheter",
+      "noPermissions": "Inga",
+      "sha256": "SHA-256",
+      "copySha": "Kopiera",
+      "copied": "Kopierat",
+      "installHeading": "Installera",
+      "installHint": "Öppna Inställningar → Tillägg i Plinth eller installera .zip-filen manuellt.",
+      "downloadZip": "Ladda ner .zip",
+      "visitRepo": "Besök repo",
+      "close": "Stäng"
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Frågor om tillägg",
+    "faqs": [
+      {
+        "question": "Vad är ett Plinth-tillägg?",
+        "answer": "Ett deklarativt JSON/TOML-paket som lägger till språkpaket, teman och filikoner."
+      },
+      {
+        "question": "Hur installerar jag?",
+        "answer": "Via Inställningar → Tillägg eller manuellt från en .zip-fil."
+      },
+      {
+        "question": "Är de säkra?",
+        "answer": "Varje paket låses till GitHub Releases och verifieras med SHA-256."
+      },
+      {
+        "question": "Behöver jag Rust?",
+        "answer": "Nej, mallarna och Python 3.11+ räcker."
+      }
+    ]
+  }
+}

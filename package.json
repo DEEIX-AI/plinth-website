@@ -1,0 +1,53 @@
+{
+  "name": "plinth-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0 <23",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "sync:fonts": "node scripts/sync-font-catalog.mjs",
+    "build": "astro build && node --experimental-strip-types scripts/generate-og.mjs && node scripts/prepare-site.mjs",
+    "generate:og": "node --experimental-strip-types scripts/generate-og.mjs",
+    "start": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "test:languages": "node --experimental-strip-types --test scripts/test-languages.mjs",
+    "test:export": "node --experimental-strip-types --test scripts/test-export.mjs",
+    "test:site": "node --experimental-strip-types --test scripts/test-font-catalog.mjs scripts/test-changelog.mjs scripts/test-docs.mjs scripts/test-wasm.mjs",
+    "check:all": "pnpm run test:site && pnpm run typecheck && pnpm run test:languages",
+    "verify": "env -u PLINTH_RELEASE_SOURCE pnpm run check:all && PLINTH_RELEASE_SOURCE=local pnpm run build && PLINTH_RELEASE_SOURCE=local pnpm run test:export"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.0.1",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@fortawesome/free-brands-svg-icons": "6.7.2",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "astro": "7.3.8",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "fumadocs-core": "^16.20.4",
+    "fumadocs-ui": "^16.20.4",
+    "lucide-react": "^1.83.0",
+    "marked": "^18.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
+    "skullet": "^0.0.3",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@napi-rs/canvas": "0.1.100",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.3"
+  }
+}

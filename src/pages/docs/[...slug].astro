@@ -1,0 +1,14 @@
+---
+import Document from "@/components/docs/Document.astro";
+import { getAllDocEntries } from "@/lib/docs/manifest";
+
+export function getStaticPaths() {
+  return getAllDocEntries().map(({ slug }) => ({
+    params: { slug: slug.join("/") || undefined },
+    props: { slug },
+  }));
+}
+
+interface Props { slug: string[] }
+---
+<Document locale="en" slug={Astro.props.slug} />

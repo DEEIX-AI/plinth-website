@@ -1,0 +1,11 @@
+Preset,Surface,Ink,Accent,Body Contrast,WCAG Grade,Best For
+Crisp Paper,#FFFFFF,#1F2329,#335CFF,15.8,AAA,General writing and demos
+Warm Ivory,#FBF7F0,#2A2622,#B45309,14.1,AAA,Long-form essays and books
+Cool Slate,#F5F7FA,#1B2430,#0F766E,14.6,AAA,Technical specs and reviews
+Archival Cream,#F3ECE0,#332B24,#8B4513,12.1,AAA,Reading notes and research
+Morning Mist,#F2F5F8,#24303D,#2563EB,12.5,AAA,Daily notes and knowledge bases
+Midnight Slate,#1B1F27,#E6E9EF,#7AA2F7,13.4,AAA,Night writing and long drafts
+Ink Terminal,#14161B,#D8DEE9,#88C0D0,13.1,AAA,Code blocks and JSON inspection
+Pine Low-Glare,#1C211E,#DCE3DD,#86B89A,12.3,AAA,Extended low-light sessions
+Amber Study,#1E1B18,#E8E0D5,#E0A458,12.6,AAA,Late-night journaling
+Soft Dusk,#222733,#D5DBE8,#8CA6F8,11.8,AAA,Split-pane editing and diffs

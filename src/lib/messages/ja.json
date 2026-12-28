@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Plinth は無料ですか？アカウントは必要ですか？",
+      "answer": "Plinth は GPL-3.0 の下で完全無料かつオープンソースのデスクトップアプリです。サブスクリプションや課金ロック、アカウント登録は不要で、オフラインでもローカルノートの執筆と検索ができます。"
+    },
+    "platforms": {
+      "question": "どの OS に対応していますか？スマホ版はありますか？",
+      "answer": "macOS、Windows、Linux に対応しています。iOS 版と Android 版はまだありません。スマホでは同じ同期フォルダを開ける Markdown エディタで続きを書けます。"
+    },
+    "archive": {
+      "question": "Plinth はオープンソースですか？",
+      "answer": "はい、完全なオープンソースです。Plinth の Rust ソースコード全体が GPL-3.0 ライセンスの下で GitHub に公開されており、監査・自作ビルド・Issue や PR での貢献が自由に行えます。テーマ、言語パック、拡張機能カタログは plinth-extensions で管理されています。"
+    },
+    "extensions": {
+      "question": "テーマ、言語パック、拡張機能に対応していますか？",
+      "answer": "はい。「設定 → 拡張機能」から公式およびコミュニティ製のテーマ、ファイルアイコン、UI 言語パックをインストールできます。Rust を書かずに独自の拡張機能を作成し、plinth-extensions に提出することもできます。"
+    },
+    "portable": {
+      "question": "別のエディタに戻すときに書き出しは必要ですか？",
+      "answer": "不要です。Plinth は元の .md ファイルを直接編集します。別の端末に移すときは、画像の相対パスが変わらないよう添付ファイルも一緒にコピーしてください。"
+    },
+    "privacy": {
+      "question": "ノートはサーバーに送信されますか？",
+      "answer": "端末内のノートは自動送信されません。指定したフォルダに平文で保存されます。外部画像を読み込むときは画像の配信元に接続します。"
+    },
+    "sync": {
+      "question": "複数のパソコンでノートを同期できますか？",
+      "answer": "Plinth 独自の同期サービスはありません。ノートと添付ファイルを iCloud Drive や OneDrive に置き、両方のパソコンで同じ同期フォルダを開いてください。"
+    },
+    "conflict": {
+      "question": "2 台の端末で同じノートを編集するとどうなりますか？",
+      "answer": "同期された内容と未保存の編集が競合すると、自動保存が一時停止します。差分を確認するか、両方を残して後からまとめられます。"
+    },
+    "history": {
+      "question": "段落を消して上書き保存した後でも復元できますか？",
+      "answer": "「ファイル」のローカル版履歴から以前のスナップショットを探してください。パスごとに最大 30 件、1 件あたり 2 MiB まで保存します。大容量ファイルモードでは記録されません。"
+    },
+    "long": {
+      "question": "長文では入力するたびに全文を組み直しますか？",
+      "answer": "通常は編集した段落だけです。デスクトップ版は WebView を使わず、Rust 製のネイティブエンジンで組版します。見出しを変えると目次も更新されることがあります。"
+    },
+    "search": {
+      "question": "1 万件のノートを全文検索すると何秒かかりますか？",
+      "answer": "テスト用ノート 1 万件で最初の結果が出るまで {ms} ミリ秒でした。{device} でウォームアップ後に 5 回測定した中央値です。"
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "長文",
+      "title": "あの引用はどこにあった？",
+      "context": "引用した記事はインタビューの後にありました。",
+      "steps": [
+        "図から読み始める",
+        "コードと表を通り過ぎる",
+        "記事まで戻る"
+      ],
+      "outcome": "次はアウトラインから記事の見出しに移動できます。"
+    },
+    "library": {
+      "category": "ナレッジベース",
+      "title": "800件のノートから0142を探す",
+      "context": "テスト 0142 が再び失敗。記録した場所が分かりません。",
+      "steps": [
+        "⌘ P で検索",
+        "0142 を入力",
+        "Enter で開く"
+      ],
+      "outcome": "多言語の表を検索するテストの記録に、今回の結果を追記します。"
+    },
+    "engineering": {
+      "category": "コード · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript · Mermaid, SQL, TypeScript",
+      "title": "一括エクスポートが99%で停止。再実行するジョブは？",
+      "context": "ログにはタイムアウトが480件。再試行のたびに記録が増えます。SQL でジョブ ID の重複を除いて件数を確認します。",
+      "steps": [
+        "図で処理の流れを追う",
+        "SQL で件数を確認",
+        "⌘ / でソースを確認"
+      ],
+      "outcome": "120件の処理をやり直し、87人に通知します。"
+    },
+    "config": {
+      "category": "JSON",
+      "title": "再試行は3回。ログが4件あるのはなぜ？",
+      "context": "maxRetries は 3 に設定されています。",
+      "steps": [
+        "設定を開く",
+        "retry を展開",
+        "JSON と照合"
+      ],
+      "outcome": "初回と再試行3回を合わせて4件です。"
+    },
+    "report": {
+      "category": "月報 · CSV · CSV · CSV · CSV",
+      "title": "1店舗で62件増えたのに、全体では48件？",
+      "context": "North 店の夜間の遅延は80件から142件に増加。",
+      "steps": [
+        "09 の CSV をドラッグ",
+        "右側にドロップ",
+        "North の PM 行を確認"
+      ],
+      "outcome": "他の時間帯では合計14件減少。全体の遅延率は4%から5%に上がりました。"
+    },
+    "meeting": {
+      "category": "議事録",
+      "title": "14時の交代は誰が担当？",
+      "context": "North 店では新しいシフトを試しています。",
+      "steps": [
+        "名簿の送付にチェック",
+        "要約に移動",
+        "送付時刻と確認日を記入"
+      ],
+      "outcome": "11:45 に送付済み。水曜に連絡し、金曜に効果を検証します。"
+    },
+    "clip": {
+      "category": "記事の保存",
+      "title": "引用？ それとも自分のメモ？",
+      "context": "記事とインタビューの両方でファイルの紛失に触れています。",
+      "steps": [
+        "著者と URL を確認",
+        "⌘ / で YAML を確認",
+        "末尾に P02 を追記"
+      ],
+      "outcome": "本文と一緒に URL を保存し、自分のメモはその下に書きます。"
+    },
+    "research": {
+      "category": "インタビュー",
+      "title": "3人が2回クリック。重複保存したのは誰？",
+      "context": "2回目のクリック後に P02 が何をしたか確認します。",
+      "steps": [
+        "⌘ F で P02 を検索",
+        "記録を読んで Esc",
+        "⌘ P で 06 を開く"
+      ],
+      "outcome": "誤って複製したのは P01 だけ。P02 はキャンセルし、P03 は意図的に2つ保存しました。"
+    },
+    "studio": {
+      "category": "数式",
+      "title": "キックの音が消えたのはなぜ？",
+      "context": "6 dB 下げるとヘッドホンでキックが聞こえません。マイクを35 cm前へ。",
+      "steps": [
+        "曲線を比較",
+        "49 Hz と66 Hz を確認",
+        "LaTeX の式を確認"
+      ],
+      "outcome": "49 Hz のピークは6.2 dB 低下。66 Hz の谷は0.3 dB しか改善しませんでした。"
+    }
+  },
+  "index": [
+    "長文",
+    "ナレッジベース",
+    "コード",
+    "JSON",
+    "月報",
+    "議事録",
+    "記事の保存",
+    "インタビュー",
+    "数式"
+  ],
+  "groups": {
+    "writing": "執筆と組版",
+    "library": "検索と整理",
+    "engineering": "技術文書",
+    "reference": "分割とプレビュー",
+    "export": "保存と共有"
+  },
+  "tools": {
+    "format": [
+      "リアルタイム整形",
+      "見出しやリンクを直接編集。⌘ / でソース表示に切り替えます。",
+      "ソースを表示",
+      "整形して表示"
+    ],
+    "focus": [
+      "集中モードとタイプライターモード",
+      "F8 で他の段落を薄くし、F9 で編集中の行を中央に保ちます。",
+      "集中する",
+      "解除する"
+    ],
+    "tasks": [
+      "タスクリスト",
+      "チェックすると取り消し線が付き、ファイルに [x] が入ります。",
+      "完了にする",
+      "元に戻す"
+    ],
+    "open": [
+      "クイックオープン",
+      "⌘ P を押し、ファイル名の一部を入力します。",
+      "0142 を検索",
+      "ファイル一覧"
+    ],
+    "quote": [
+      "文書内検索と全文検索",
+      "⌘ F で文書内を検索。フォルダ全体も検索できます。",
+      "P02 を検索",
+      "引用文"
+    ],
+    "props": [
+      "YAML プロパティ",
+      "著者、出典、タグをパネルか YAML で編集します。",
+      "YAML",
+      "プロパティ"
+    ],
+    "flow": [
+      "Mermaid フローチャート",
+      "コードブロックにノードと矢印を書くと図になります。",
+      "ソース",
+      "図"
+    ],
+    "math": [
+      "LaTeX 数式",
+      "変数を文中に入れ、添字を LaTeX で確認できます。",
+      "LaTeX",
+      "数式"
+    ],
+    "code": [
+      "シンタックスハイライト",
+      "SQL と TypeScript はブロックごとに色分けされます。",
+      "TypeScript",
+      "SQL"
+    ],
+    "split": [
+      "分割表示",
+      "タブを端にドラッグして、グラフと数値を見比べます。",
+      "データ",
+      "グラフ"
+    ],
+    "sheet": [
+      "CSV、TSV、Excel",
+      "読み取り専用の表を横にスクロールして差分を確認します。",
+      "差分",
+      "先頭列"
+    ],
+    "nodes": [
+      "JSON ツリー",
+      "階層をたどり、元の JSON と並べて比較します。",
+      "JSON",
+      "ツリー"
+    ],
+    "folder": [
+      "ローカルファイルと画像",
+      "相対パスならフォルダごと移動しても画像を表示できます。",
+      "画像",
+      "フォルダ"
+    ],
+    "styles": [
+      "テーマと組版",
+      "本文を変えずにフォント、行間、幅を調整します。",
+      "ダーク",
+      "ライト"
+    ],
+    "export": [
+      "書き出しと共有",
+      "PDF、HTML、PNG または画像付きの Markdown を共有します。",
+      "形式を見る",
+      "閉じる"
+    ]
+  },
+  "extras": [
+    [
+      "Wiki リンク",
+      "[[名前]] で他のノートにリンクします。"
+    ],
+    [
+      "ブロック編集",
+      "/ で表を挿入し、ドラッグで段落を移動できます。"
+    ],
+    [
+      "アウトライン",
+      "見出しをクリックして移動します。"
+    ],
+    [
+      "自動保存",
+      "入力の中断時やタブの切り替え時に保存します。"
+    ],
+    [
+      "参考資料",
+      "PDF、Word、EPUB を読み取り専用で開けます。"
+    ],
+    [
+      "ショートカット",
+      "キー操作やプロジェクトごとの書式を設定できます。"
+    ]
+  ],
+  "scenes": [
+    "日記",
+    "分割",
+    "コード",
+    "検索",
+    "音響"
+  ],
+  "privacy": {
+    "eyebrow": "プライバシー",
+    "title": "ノートは元のフォルダに。",
+    "lead": "Plinth は元の Markdown ファイルに変更を保存します。設定と復元用コピーは端末内に残ります。利用統計の共有は初期設定でオフです。同意した場合のみ共有されます。クラッシュログは自動送信されません。",
+    "networkSection": {
+      "title": "いつ通信しますか？",
+      "bullets": [
+        {
+          "label": "更新確認",
+          "detail": "定期的な更新確認は設定で無効にできます。  config.json → \"update\": {\"autoCheck\": false}"
+        },
+        {
+          "label": "外部画像",
+          "detail": "外部画像は初期設定では読み込まれません。以前に指定した設定は引き継がれます。読み込みを有効にすると、Markdown プレビューが画像の配信元に接続します。"
+        },
+        {
+          "label": "外部サービス",
+          "detail": "リンクを開くとき、Web ページの取り込み時、リモートの Git や SSH の利用時に接続します。"
+        }
+      ],
+      "paragraphs": [
+        "Plinth オンラインエディタ · サンプルの切り替え、再読み込み、ページ移動で編集内容は消えます。"
+      ]
+    },
+    "storageTitle": "保存先",
+    "storageIntro": "OS を選択してください。config.json の他の設定は残してください。",
+    "storageHeaders": [
+      "設定",
+      "復元用コピーと履歴",
+      "画像キャッシュ",
+      "クラッシュログ"
+    ],
+    "storageNotes": [
+      "Linux · ~/.config, ~/.local/state, ~/.cache. フォントとタグ → $XDG_DATA_HOME/plinth/fonts (~/.local/share/plinth/fonts).",
+      "Windows ポータブル版は実行ファイルと同じ場所の data フォルダを使います。",
+      "復元用コピーや下書き、履歴に本文が残る場合があります。"
+    ],
+    "feedbackTitle": "問題を報告する",
+    "feedbackParagraphs": [
+      "バージョン、OS、インストール方法と再現手順を添えてください。",
+      "画像やログから個人情報、パス、認証情報を削除してください。"
+    ],
+    "issuesLabel": "GitHub Issues",
+    "securityLabel": "脆弱性を非公開で報告"
+  },
+  "ui": {
+    "heading": "書くそばから整う Markdown。",
+    "lead": "長い原稿もメモの検索も Plinth で。アカウントなしでローカルの .md ファイルをオフライン編集できます。",
+    "languagePrivacy": "このサイトは、選択した言語と言語の提案を閉じたことをブラウザに記録します。",
+    "tour": "デモ",
+    "features": "機能",
+    "cases": "活用例",
+    "changelog": "更新履歴",
+    "faq": "よくある質問",
+    "download": "ダウンロード",
+    "menu": "メニュー",
+    "main": "メインナビゲーション",
+    "product": "製品",
+    "resources": "リソース",
+    "technical": "技術文書",
+    "library": "ナレッジベース",
+    "privacy": "プライバシー",
+    "contact": "お問い合わせ",
+    "editor": "ローカルで使える Markdown エディタ",
+    "copy": "メールアドレスをコピー",
+    "archive": "GitHub リポジトリ",
+    "based": "開発の原点 ",
+    "design": "デザイン参考 ",
+    "write": "書いて、探して、数字を確かめる。",
+    "allFeatures": "すべての機能",
+    "meetings": "議事録から調査報告まで。",
+    "allCases": "9つの活用例を見る",
+    "lake": "湖畔の Xi",
+    "suitcase": "Xi の旅行かばん",
+    "faqLong": "よくある質問",
+    "resume": "続きを書きましょう。",
+    "get": "Plinth をダウンロード",
+    "nine": "Plinth の9つの活用例。",
+    "casesIntro": "月報の照合、引用元の確認、書き出しエラーの調査。手順を選んでデモを見るか、サンプルを直接編集できます。",
+    "fiction": "架空のデータと macOS のショートカットを使用しています。",
+    "allTools": "すべての機能",
+    "featuresLabel": "機能",
+    "titleFeatures": "最初の一行から PDF まで。",
+    "featuresIntro": "プレビューをクリックして、Markdown のソースや集中モード、図のコードを確認できます。",
+    "keys": "macOS のショートカットを使用しています。",
+    "more": "その他の編集機能",
+    "editSample": "サンプルをブラウザで編集。",
+    "seeCases": "活用例を見る",
+    "pause": "一時停止",
+    "play": "再生",
+    "live": "ブラウザで試す",
+    "tourTitle": "Plinth · デモ",
+    "shrink": "縮小",
+    "zoom": "拡大して移動",
+    "exitFull": "全画面表示を終了",
+    "full": "全画面表示",
+    "activities": "活用例",
+    "step": "手順に移動",
+    "liveCase": "ブラウザで試す",
+    "getSample": "サンプルを入手",
+    "enlarge": "プレビューを拡大",
+    "close": "閉じる",
+    "groups": "機能",
+    "liveTitle": "Plinth オンラインエディタ",
+    "temporary": "サンプルの切り替え、再読み込み、ページ移動で編集内容は消えます。",
+    "closeEditor": "閉じる",
+    "loading": "エディタを読み込み中…",
+    "apple": "Apple Silicon",
+    "intel": "Intel",
+    "installer": "インストーラ",
+    "msi": "MSI",
+    "portable": "ポータブル版",
+    "universal": "共通版",
+    "channel": "リリースチャンネル",
+    "stable": "安定版",
+    "betaInfo": "新機能を先行体験できます。以降もベータ版の更新が届きます。",
+    "downloadInfo": "OS とプロセッサを選んでインストールしたら、ノートのフォルダを開きましょう。",
+    "new": "更新履歴",
+    "installers": "インストーラ",
+    "device": "この端末",
+    "arch": " · CPU",
+    "checksums": "SHA-256",
+    "requested": "ダウンロードを開始しました · ",
+    "retry": "再試行",
+    "release": "リリース詳細",
+    "feedback": "フィードバック",
+    "discord": "Discord",
+    "subscribe": "主要な更新をメールで受け取る",
+    "copied": "コピーしました",
+    "success": "登録しました。",
+    "already": "登録済みのアドレスです。",
+    "invalid": "メールアドレスをご確認ください。",
+    "error": "登録できませんでした。もう一度お試しください。",
+    "exampleEmail": "you@example.com",
+    "email": "更新通知用のメールアドレス",
+    "sending": "登録中…",
+    "subscribed": "登録済み",
+    "notify": "登録する",
+    "only": "主な更新のみお知らせします。",
+    "editorInput": "Plinth オンラインエディタ",
+    "retryEditor": "読み込みに失敗しました。再試行",
+    "greet": "Xi にあいさつ",
+    "privacyNav": "プライバシー",
+    "docs": "ドキュメント",
+    "extensions": "拡張機能",
+    "software": "ソフトウェア",
+    "ecosystem": "エコシステム",
+    "community": "コミュニティ",
+    "footerLead": "Rust 製のローカルファーストなオープンソース Markdown エディタ。.md ファイルをオフラインで編集できます。",
+    "openSource": "オープンソース",
+    "quickstart": "拡張機能クイックスタート",
+    "catalogSpec": "カタログ仕様",
+    "sourceCode": "GitHub ソース",
+    "releases": "リリース",
+    "issues": "Issue / フィードバック",
+    "toggleTheme": "ダークモードを切り替え",
+    "communityNav": "コミュニティ",
+    "macGuide": {
+      "toggle": "初回起動時に macOS にブロックされましたか？3 ステップの手順を見る",
+      "title": "macOS で Plinth を開く",
+      "reason": "Plinth はオープンソースで Apple の公証をまだ取得していないため、macOS が既定でブロックします。インストーラーは GitHub Actions でソースから公開ビルドされており、下の SHA-256 で検証できます。",
+      "hide": "閉じる",
+      "step1Title": "最初に「アプリケーション」へ移動",
+      "step1Body": ".dmg を開き、Plinth を「アプリケーション」フォルダへドラッグしてください。ディスクイメージから直接起動しないでください。",
+      "step2Title": "最初の警告を閉じる",
+      "step2Body": "「アプリケーション」から Plinth を起動し、セキュリティ警告が出たら「完了」または「OK」をクリックします。",
+      "step3Title": "システム設定で「このまま開く」",
+      "step3Body": "「システム設定 → プライバシーとセキュリティ」を開き、下部の「セキュリティ」で Plinth の「このまま開く」をクリックして認証します（初回のみ）。",
+      "damagedTitle": "「壊れているため開けません」と表示される・ボタンが出ない場合",
+      "damagedBody": "⌘ + Space でターミナルを開き、次のコマンドを貼り付けて Return を押します（検疫属性を削除します。管理者パスワード不要）：",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "fullDoc": "macOS インストールとトラブルシューティングを見る",
+      "figureAlt": "macOS システム設定の図解：「プライバシーとセキュリティ」下部の「セキュリティ」で Plinth の「このまま開く」をクリック"
+    },
+    "fonts": "フォント",
+    "latestVersion": "最新バージョン",
+    "releasedOn": "公開日",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "コミュニティと規約",
+      "fontsDesc": "SIL OFL 1.1 の厳選 138 書体",
+      "casesDesc": "ブラウザで試せる 9 つの実例",
+      "changelogDesc": "GitHub から同期した更新履歴",
+      "communityDesc": "GitHub・Discord・X への導線",
+      "privacyDesc": "保存場所と通信ポリシー",
+      "faqDesc": "よくある質問"
+    },
+    "themeBuilder": "テーマビルダー"
+  },
+  "performance": {
+    "label": "パフォーマンス",
+    "title": "{lines} 行の Markdown",
+    "lead": "5 MiB の文書で、スクロール、入力、初回表示にかかる時間を比較できます。",
+    "firstFrame": "1 万字の初回表示",
+    "firstEdit": "起動から入力した最初の文字の表示まで",
+    "search1k": "メモ 1,000 件の初回検索結果",
+    "search10k": "メモ 1 万件の初回検索結果",
+    "typing": "入力時のフレーム処理時間 P95",
+    "scrolling": "スクロール時のフレーム処理時間 P95",
+    "sample": "テスト文書",
+    "article": "中国語 1 万字",
+    "answer": "中国語 5 万字",
+    "math": "数式 2,000 個",
+    "method": "測定方法と結果を見る",
+    "data": "測定データをダウンロード · JSON",
+    "demo": "長文デモ · 引き継ぎ資料",
+    "tryLong": "長文を試し書き",
+    "frames": "各操作で 300 フレームを測定。P95 は 95% のフレームでアプリ内の処理と描画が終わった時間です。数式はインラインと独立行が各 1,000 個です。",
+    "runs": "予備測定後の中央値。起動から初回表示または最初の入力の表示までを 20 回、貼り付けから描画までと検索から最初の結果までを各 5 回測定しました。端末により異なります。",
+    "memory": "1 万字の待機時メモリ",
+    "memoryNote": "別のデスクトップウインドウで起動から 13 秒後の macOS の物理メモリ使用量を測定しました。",
+    "text": "テキスト処理",
+    "scrollTab": "スクロール",
+    "inputTab": "入力",
+    "openTab": "開く",
+    "toFrame": "起動から初回表示まで",
+    "replay": "比較を再生",
+    "compare": "比較に戻る",
+    "app": "アプリの性能",
+    "launch": "起動",
+    "blank": "空のウインドウが表示されるまで",
+    "footprint": "待機時メモリ",
+    "textFile": "100 MiB のテキストを開いた状態",
+    "large": "大容量ファイルの初回表示",
+    "rust": "約 400 万行の Rust コード、132 MiB",
+    "package": "インストーラ",
+    "paste": "Markdown 400 セクションを貼り付け",
+    "probe": "起動時間は予備測定後 20 回の中央値です。 待機時メモリは、起動 2.5 秒後に macOS で測ったベンチマークプロセスの物理メモリ使用量です。",
+    "measured": "実測",
+    "scenario": "Plinth は実測値、WebView は変更できる参考例です。",
+    "edit": "WebView の値を変更",
+    "apply": "適用",
+    "reset": "初期値に戻す",
+    "slow": "所要時間の比率を保ってスロー再生します。",
+    "timeSaved": "{value} 短縮",
+    "memorySaved": "メモリを {value} 節約",
+    "downloadSaved": "ダウンロード量が {value} 減少",
+    "more": "{value} 増加",
+    "equal": "同じ値",
+    "bundled": "WebView の例ではランタイムを同梱しています。"
+  },
+  "protection": {
+    "label": "プライバシーとファイル保護",
+    "title": "手元で書く。前の原稿にも戻れる。",
+    "lead": "選んだフォルダのファイルを直接編集できます。編集や検索に登録は不要です。利用統計の共有は初期設定でオフです。同意した場合のみ共有されます。クラッシュログは自動送信されません。",
+    "tryConflict": "「両方を保持」を試す",
+    "details": "ファイル保護と通信について",
+    "conflict": {
+      "title": "保存前に変更を比較",
+      "body": "自動で統合できない競合が起きると、そのメモの自動保存が止まります。両方を比較し、自分の変更を別ファイルに保存できます。"
+    },
+    "history": {
+      "title": "削除した段落を復元",
+      "body": "ローカル履歴から以前の原稿に戻せます。パスごとに最大 30 件、各 2 MiB までのスナップショットを保存します。大容量ファイルモードは対象外です。"
+    },
+    "updates": {
+      "title": "更新時の署名検証",
+      "body": "アプリ内更新では、インストール前にパッケージのサイズと Ed25519 署名を確認します。どちらかが一致しない場合は更新を中止します。"
+    },
+    "boundary": "ローカルの .md はプレーンテキストです。フォルダの読み取り権限があればメモを読めます。クラウドドライブでは設定に従って同期されます。重要なファイルは別途バックアップしてください。",
+    "scenario": "発表会は何時から？",
+    "story": "開始を 10:30 に変更した直後に、クラウドから 09:30 の予定表が届きました。両方を保持して、元のファイルにどちらが残るか確認してみましょう。",
+    "example": {
+      "demo": "操作例",
+      "event": "新製品発表会",
+      "time": "開始時刻",
+      "titles": [
+        "ディスク上で変更されました",
+        "変更を比較",
+        "両方を保存しました"
+      ],
+      "sides": [
+        "ディスク上の内容",
+        "未保存の編集"
+      ],
+      "actions": [
+        "比較",
+        "両方を保持",
+        "もう一度"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "更新履歴",
+    "title": "すべてのリリース、修正、改善",
+    "lead": "GitHub Releases と同期された Plinth デスクトップ版のリリース履歴です。",
+    "latest": "最新",
+    "totalReleases": "リリース数",
+    "license": "ライセンス",
+    "viewOnGithub": "GitHub で見る",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "最新版をダウンロード",
+    "showMore": "詳細を表示",
+    "showLess": "折りたたむ",
+    "stable": "安定版",
+    "beta": "ベータ版",
+    "empty": "リリースノートを同期中です。最新ビルドは GitHub Releases をご確認ください。"
+  },
+  "communityPage": {
+    "eyebrow": "オープンソースコミュニティ",
+    "title": "書き手と開発者とともに開かれた場で構築",
+    "lead": "Plinth は GPL-3.0 の完全オープンソースです。Issue や PR の送信、Rust 不要のテーマ・拡張機能開発に参加できます。",
+    "stats": {
+      "licenseLabel": "ライセンス",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "UI 言語",
+      "languagesValue": "14 言語（12 パック）",
+      "platformsLabel": "対応環境",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "データ形式",
+      "offlineValue": "ローカル .md"
+    },
+    "channelsEyebrow": "チャンネル",
+    "channelsTitle": "ディスカッションに参加",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "Rust ソースコードの確認、バグ報告、機能提案、Pull Request の送信。",
+        "cta": "リポジトリを開く"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "他のユーザーや貢献者と交流し、テーマや設定を共有できます。",
+        "cta": "Discord に参加"
+      },
+      {
+        "id": "x",
+        "title": "X・メール",
+        "desc": "リリースの最新情報をフォローするか、メンテナーへ直接連絡できます。",
+        "cta": "X でフォロー"
+      }
+    ],
+    "ecosystemEyebrow": "エコシステム",
+    "ecosystemTitle": "テーマ、アイコン、拡張機能",
+    "ecosystemLead": "JSON と TOML のマニフェストだけで拡張を作成できます。Rust は不要です。",
+    "ecosystemCards": [
+      {
+        "title": "公式拡張カタログ",
+        "desc": "12 の公式 UI 言語パック、開発テンプレート、審査済みのコミュニティ拡張カタログを収録。",
+        "cta": "plinth-extensions を見る"
+      },
+      {
+        "title": "開発ガイド",
+        "desc": "plugin.json、theme.toml、iconThemes、言語パック、ローカル検証をすぐに学べます。",
+        "cta": "開発ドキュメント"
+      },
+      {
+        "title": "カタログ審査規約",
+        "desc": "提出チェックリスト、JSON Schema、セキュリティ審査ルールを確認できます。",
+        "cta": "規約を見る"
+      }
+    ],
+    "translateEyebrow": "ローカライズ",
+    "translateTitle": "14 の公式 UI 言語",
+    "translateLead": "公式サイトとアプリは 14 言語に対応しています（英語・簡体字中国語は内蔵、他 12 言語パックは plinth-extensions で管理）。",
+    "translateCta": "言語パックのドキュメント",
+    "newsletterTitle": "メジャー更新の通知"
+  },
+  "fontsPage": {
+    "eyebrow": "公式フォントライブラリ",
+    "title": "厳選オープンソース書体を、必要なときに",
+    "lead": "Plinth は 138 書体の厳選カタログと軽量見本のみを同梱し、大容量のフォントファイルは同梱しません。選択時のみ固定バージョンを取得し、SHA-256 検証のうえ専用フォルダに保存します。",
+    "stats": {
+      "countLabel": "収録書体",
+      "countValue": "138 書体",
+      "scriptsLabel": "対応文字",
+      "scriptsValue": "ラテン · CJK · ギリシャ · キリル",
+      "verifyLabel": "検証",
+      "verifyValue": "SHA-256 固定版",
+      "localLabel": "ローカル",
+      "localValue": "スキャン + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "仕組み",
+    "pillarsTitle": "軽量インストーラー、自由なタイポグラフィ",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "検証済みオンデマンド取得",
+        "desc": "メタデータと見本だけを同梱。ダウンロード時にサイズと SHA-256 を検証し、ライセンスも一緒に保存します。"
+      },
+      {
+        "id": "scan",
+        "title": "システム書体スキャンと欠字チェック",
+        "desc": "PC 内の書体を同じ 6 軸で絞り込み、任意の例文で欠字のない書体だけを素早く探せます。"
+      },
+      {
+        "id": "pairing",
+        "title": "欧文と CJK の個別指定",
+        "desc": "UI・本文・コードごとに欧文と CJK を組み合わせ可能。ローカルの .ttf / .otf / .zip もシステムを汚さず取り込めます。"
+      }
+    ],
+    "catalogEyebrow": "カタログ",
+    "catalogTitle": "公式収録 138 書体一覧",
+    "catalogLead": "見本はアプリと同じ検証済みソースから生成しています。文字種・書体・用途・スタイルで絞り込めます。",
+    "searchPlaceholder": "書体名・別名・配布元で検索…",
+    "clearSearch": "検索をクリア",
+    "resetFilters": "絞り込みを解除",
+    "all": "すべて",
+    "showing": "{total} 件中 {count} 件表示",
+    "emptyTitle": "一致する書体がありません",
+    "emptyDesc": "絞り込みを減らすか、別のキーワードで検索してください。",
+    "groups": {
+      "language": "文字種",
+      "form": "字形",
+      "usage": "用途",
+      "style": "スタイル"
+    },
+    "filters": {
+      "latin": "ラテン",
+      "french": "フランス語",
+      "simplified": "簡体字",
+      "traditional": "繁体字",
+      "hongkong": "香港繁体",
+      "japanese": "日本語",
+      "korean": "韓国語",
+      "greek": "ギリシャ語",
+      "cyrillic": "キリル文字",
+      "sans": "サンセリフ",
+      "serif": "セリフ",
+      "monospace": "等幅",
+      "proportional": "プロポーショナル",
+      "interface": "UI",
+      "reading": "本文",
+      "heading": "見出し",
+      "code": "コード",
+      "terminal": "ターミナル",
+      "book": "書籍",
+      "hand": "手書き",
+      "pixel": "ピクセル",
+      "round": "丸ゴシック",
+      "geometric": "ジオメトリック",
+      "legible": "高可読性"
+    },
+    "card": {
+      "source": "配布元",
+      "license": "ライセンス"
+    },
+    "ctaTitle": "Plinth で試してみる",
+    "ctaDownload": "Plinth をダウンロード",
+    "ctaDocs": "書体とテーマのドキュメント"
+  },
+  "extensionsPage": {
+    "eyebrow": "拡張機能",
+    "title": "拡張機能と言語パック",
+    "lead": "Plinth 向けの公式・コミュニティ拡張を閲覧できます。すべてのパッケージは SHA-256 検証済みで、JSON と TOML だけで作成できます。",
+    "createCta": "拡張を作成",
+    "submitCta": "カタログに投稿",
+    "stats": {
+      "totalLabel": "公開パッケージ",
+      "totalValue": "{count} 件検証済",
+      "categoriesLabel": "カテゴリ",
+      "categoriesValue": "3 種類",
+      "verifyLabel": "検証",
+      "verifyValue": "SHA-256 固定版",
+      "authoringLabel": "作成方法",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "名前・ID・リポジトリで検索…",
+    "clearSearch": "検索をクリア",
+    "all": "すべて",
+    "official": "公式",
+    "showing": "{total} 件中 {count} 件表示",
+    "viewDetails": "詳細を見る",
+    "emptyTitle": "一致する拡張がありません",
+    "emptyDesc": "検索語を消すか別のカテゴリを試してください。",
+    "categoryEmptyTitle": "このカテゴリにはまだありません",
+    "categoryEmptyDesc": "plinth-extensions にマージされたパッケージがここに追加されます。まずは作成ガイドをご覧ください。",
+    "categories": {
+      "languages": "言語パック",
+      "themes": "テーマ",
+      "icons": "アイコン"
+    },
+    "detail": {
+      "back": "一覧に戻る",
+      "version": "バージョン",
+      "id": "パッケージ ID",
+      "minPlinth": "必要 Plinth",
+      "categories": "カテゴリ",
+      "permissions": "権限",
+      "noPermissions": "不要",
+      "sha256": "SHA-256",
+      "copySha": "コピー",
+      "copied": "コピー済み",
+      "installHeading": "インストール方法",
+      "installHint": "デスクトップ版の「設定 → 拡張機能」から直接インストールするか、.zip をダウンロードして手動で読み込めます。",
+      "downloadZip": ".zip をダウンロード",
+      "visitRepo": "リポジトリを開く",
+      "close": "閉じる"
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "拡張機能について",
+    "faqs": [
+      {
+        "question": "Plinth の拡張機能とは？",
+        "answer": "JSON と TOML で構成され、言語パック、テーマ、スタイルオーバーレイ、ファイルアイコンを追加できる宣言的リソースパッケージです。"
+      },
+      {
+        "question": "インストール方法は？",
+        "answer": "「設定 → 拡張機能」からワンクリックで導入するか、.zip を手動インストールできます。"
+      },
+      {
+        "question": "安全性は？",
+        "answer": "すべて GitHub Release に固定され SHA-256 で検証されます。言語パックやテーマに権限は不要です。"
+      },
+      {
+        "question": "Rust は必要ですか？",
+        "answer": "いいえ。テンプレートと Python 3.11+ で検証・パッケージ化して投稿できます。"
+      }
+    ]
+  }
+}

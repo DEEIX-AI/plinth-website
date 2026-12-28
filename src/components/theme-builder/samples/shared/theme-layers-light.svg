@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Morning Paper and Cobalt Horizon">
+  <defs>
+    <clipPath id="frame-light">
+      <rect x="0.5" y="0.5" width="639" height="239" rx="12"/>
+    </clipPath>
+    <linearGradient id="sky-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF3F9"/>
+      <stop offset="52%" stop-color="#F6F7FA"/>
+      <stop offset="100%" stop-color="#FBF3E8"/>
+    </linearGradient>
+    <radialGradient id="sun-glow-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#FDE3B8" stop-opacity="0.48"/>
+      <stop offset="72%" stop-color="#F9D5A7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FBF3E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun-disc-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F6DFB8"/>
+    </linearGradient>
+    <linearGradient id="mtn-far-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8D6E8"/>
+      <stop offset="100%" stop-color="#E2EAF3"/>
+    </linearGradient>
+    <linearGradient id="mtn-mid-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FA8C8"/>
+      <stop offset="100%" stop-color="#C2D1E3"/>
+    </linearGradient>
+    <linearGradient id="mtn-near-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B6991"/>
+      <stop offset="100%" stop-color="#7690B2"/>
+    </linearGradient>
+    <linearGradient id="lake-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDE6F2"/>
+      <stop offset="45%" stop-color="#CBD8E9"/>
+      <stop offset="100%" stop-color="#AEBFD6"/>
+    </linearGradient>
+    <linearGradient id="sun-reflect-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF5E0" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mist-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pavilion-refl-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E4463" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2E4463" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame-light)">
+    <!-- Dawn sky -->
+    <rect x="0" y="0" width="640" height="240" fill="url(#sky-light)"/>
+
+    <!-- Subtle editorial sky clouds -->
+    <path d="M56 64 C92 52, 140 54, 174 63 C140 65, 92 66, 56 64 Z" fill="#FFFFFF" opacity="0.65"/>
+    <path d="M468 48 C504 39, 558 40, 594 49 C558 51, 504 52, 468 48 Z" fill="#FFFFFF" opacity="0.58"/>
+    <path d="M232 42 C254 37, 286 38, 308 43 C286 44, 254 45, 232 42 Z" fill="#FFFFFF" opacity="0.46"/>
+
+    <!-- Sun halo and disc -->
+    <circle cx="426" cy="98" r="96" fill="url(#sun-glow-light)"/>
+    <circle cx="426" cy="98" r="24" fill="url(#sun-disc-light)" opacity="0.96"/>
+
+    <!-- Distant misty ridgeline -->
+    <path d="M0 156 L0 124 C44 106, 86 92, 134 102 C182 112, 220 128, 272 110 C324 92, 376 116, 428 122 C486 128, 534 90, 592 98 C614 101, 628 106, 640 112 L640 156 Z" fill="url(#mtn-far-light)"/>
+
+    <!-- Mid slate-indigo ridgeline -->
+    <path d="M0 156 L0 116 C36 126, 78 134, 128 122 C178 110, 214 96, 266 118 C318 140, 356 144, 412 134 C468 124, 514 106, 566 118 C598 125, 622 132, 640 128 L640 156 Z" fill="url(#mtn-mid-light)"/>
+    <!-- Delicate ridge highlight -->
+    <path d="M128 122 C178 110, 214 96, 266 118" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.45"/>
+    <path d="M492 117 C518 108, 542 112, 566 118" fill="none" stroke="#FFF9EE" stroke-width="1" opacity="0.42"/>
+
+    <!-- Atmospheric morning mist band -->
+    <rect x="0" y="132" width="640" height="32" fill="url(#mist-light)"/>
+
+    <!-- Near cobalt shoreline slope -->
+    <path d="M0 158 L0 132 C42 136, 84 148, 138 151 C188 154, 218 147, 256 153 L268 158 Z" fill="url(#mtn-near-light)"/>
+    <path d="M452 158 C496 148, 548 136, 640 128 L640 158 Z" fill="#5D799E" opacity="0.88"/>
+
+    <!-- Calm reflective lake -->
+    <rect x="0" y="156" width="640" height="84" fill="url(#lake-light)"/>
+    <line x1="0" y1="156.5" x2="640" y2="156.5" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+
+    <!-- Soft mountain reflection silhouette in water -->
+    <path d="M0 157 L268 157 L256 164 C218 171, 188 179, 138 175 C84 171, 42 184, 0 190 Z" fill="#5C789E" opacity="0.16"/>
+    <path d="M452 157 L640 157 L640 184 C548 178, 496 167, 452 157 Z" fill="#4B6991" opacity="0.14"/>
+
+    <!-- Warm sun shimmer path on water -->
+    <ellipse cx="426" cy="176" rx="54" ry="22" fill="url(#sun-reflect-light)"/>
+    <rect x="392" y="162" width="68" height="2" rx="1" fill="#FFFFFF" opacity="0.72"/>
+    <rect x="380" y="169" width="92" height="2" rx="1" fill="#FFF7E6" opacity="0.58"/>
+    <rect x="398" y="177" width="56" height="2" rx="1" fill="#FFFFFF" opacity="0.46"/>
+    <rect x="408" y="186" width="38" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.34"/>
+    <rect x="416" y="196" width="24" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.24"/>
+
+    <!-- Minimal geometric lakeside plinth pavilion -->
+    <g>
+      <!-- Dock platform -->
+      <rect x="132" y="153" width="66" height="4" rx="1.5" fill="#334E73"/>
+      <line x1="142" y1="157" x2="142" y2="164" stroke="#334E73" stroke-width="1.5"/>
+      <line x1="188" y1="157" x2="188" y2="164" stroke="#334E73" stroke-width="1.5"/>
+      <!-- Pavilion columns and roof -->
+      <rect x="148" y="137" width="3" height="16" fill="#3F5C83"/>
+      <rect x="177" y="137" width="3" height="16" fill="#3F5C83"/>
+      <rect x="155" y="142" width="18" height="11" rx="1" fill="#F8FAFC" opacity="0.85"/>
+      <path d="M140 137 L164 128 L188 137 Z" fill="#2A4263"/>
+      <!-- Soft pavilion reflection -->
+      <rect x="134" y="160" width="62" height="18" rx="2" fill="url(#pavilion-refl-light)"/>
+      <rect x="144" y="166" width="42" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.32"/>
+      <rect x="150" y="173" width="30" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.22"/>
+    </g>
+
+    <!-- Distant minimal shoreline boat -->
+    <path d="M312 174 L334 174 L329 178 L316 178 Z" fill="#3D5980" opacity="0.72"/>
+    <path d="M322 174 L322 162 L330 172 Z" fill="#FFFFFF" opacity="0.9"/>
+    <line x1="310" y1="180" x2="336" y2="180" stroke="#FFFFFF" stroke-width="1" opacity="0.45"/>
+
+    <!-- Fine horizontal water ripples -->
+    <rect x="44" y="178" width="48" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="218" y="192" width="64" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.28"/>
+    <rect x="498" y="206" width="76" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.22"/>
+    <rect x="86" y="212" width="54" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="330" y="218" width="90" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.18"/>
+
+    <!-- Subtle editorial corner registration ticks -->
+    <g stroke="#334E73" stroke-width="1" opacity="0.22">
+      <path d="M16 24 L16 16 L24 16" fill="none"/>
+      <path d="M616 16 L624 16 L624 24" fill="none"/>
+      <path d="M16 216 L16 224 L24 224" fill="none"/>
+      <path d="M616 224 L624 224 L624 216" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Crisp hairline print border -->
+  <rect x="0.5" y="0.5" width="639" height="239" rx="12" fill="none" stroke="#D5DFEC" stroke-width="1"/>
+</svg>

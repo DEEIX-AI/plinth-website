@@ -1,0 +1,805 @@
+{
+  "faq": {
+    "price": {
+      "question": "Is Plinth free? Do I need an account?",
+      "answer": "Plinth is completely free and open source under GPL-3.0—no subscriptions, paywalls, or account required. You can write and search local notes offline."
+    },
+    "platforms": {
+      "question": "Which platforms does Plinth support? Is there a mobile app?",
+      "answer": "Plinth runs on macOS, Windows and Linux. There’s no iOS or Android app yet. On your phone, use a Markdown editor that can open the same synced folder."
+    },
+    "archive": {
+      "question": "Is Plinth open source?",
+      "answer": "Yes, completely open source. Plinth’s full Rust codebase is published under GPL-3.0 on GitHub—you can audit the source, build it yourself, or contribute via issues and pull requests. Themes, language packs, and extensions are maintained in plinth-extensions."
+    },
+    "extensions": {
+      "question": "Does Plinth support themes, language packs, and extensions?",
+      "answer": "Yes. Open Settings → Extensions to install official and community themes, file icons, and UI language packs. You can also build your own extensions without writing Rust and submit them to plinth-extensions."
+    },
+    "portable": {
+      "question": "Will I have to export my notes if I switch back?",
+      "answer": "No. Plinth edits the original .md files. When moving to a new computer, copy the notes and attachments together so relative image links still work."
+    },
+    "privacy": {
+      "question": "Does Plinth upload my notes?",
+      "answer": "Plinth doesn’t automatically upload local notes. They’re plain text files in the folder you choose. Loading a remote image sends a request to the site hosting it."
+    },
+    "sync": {
+      "question": "How do I sync notes between computers?",
+      "answer": "Plinth has no built-in cloud sync service. Put your notes and attachments in iCloud Drive or OneDrive and open the same synced folder on both computers."
+    },
+    "conflict": {
+      "question": "What if I edit the same note on two computers?",
+      "answer": "If a synced version conflicts with unsaved edits, Plinth pauses autosave. You can compare the changes or keep both copies and merge them later."
+    },
+    "history": {
+      "question": "Can I recover a paragraph after saving over it?",
+      "answer": "Check File → Local Version History for an earlier snapshot. Plinth keeps up to 30 snapshots per file path, each up to 2 MiB. Large file mode skips snapshots."
+    },
+    "long": {
+      "question": "Does Plinth lay out the entire document with every keystroke?",
+      "answer": "Usually only the paragraph you edit needs a new layout. The native Rust desktop editor runs without a WebView. Changes to headings can also affect the table of contents."
+    },
+    "search": {
+      "question": "How fast is full-text search across 10,000 notes?",
+      "answer": "The first results appeared in {ms} ms across 10,000 test notes. That’s the median of five searches after warm-up on {device}."
+    }
+  },
+  "studies": {
+    "scroll": {
+      "category": "Long documents · Scrolling",
+      "title": "Where was that quote?",
+      "context": "You’ve reached the last chart when someone asks for the original quote. You remember the article came after the interviews.",
+      "steps": [
+        "Start at the incident diagram",
+        "Scroll past code, interviews and tables",
+        "Scroll back up to the article"
+      ],
+      "outcome": "The article is called “Where did the file go?” Next time, select that heading in the outline."
+    },
+    "library": {
+      "category": "Knowledge base · Quick open",
+      "title": "Find 0142 among 800 notes",
+      "context": "A tester reports that 0142 is back. You have the number, but the original test could be in any of eight folders.",
+      "steps": [
+        "Press ⌘ P to search by filename",
+        "Type 0142 to narrow the list to one test",
+        "Press Return to open the test steps"
+      ],
+      "outcome": "The test covers search in a table with CJK text. Record the new result in the same Markdown file."
+    },
+    "engineering": {
+      "category": "Incident review · Mermaid, SQL & TypeScript",
+      "title": "Export stuck at 99%. Which jobs need another run?",
+      "context": "The log lists 480 timeouts. Every retry adds a row. Follow the diagram and check how the SQL counts each job once.",
+      "steps": [
+        "Trace the retry loop in the diagram",
+        "Check how the SQL counts jobs and accounts",
+        "Press ⌘ / to inspect the source and switch back"
+      ],
+      "outcome": "Each job failed four times. Engineering needs to rerun 120 jobs. Support needs to notify 87 accounts."
+    },
+    "config": {
+      "category": "Debugging · JSON",
+      "title": "Three retries. Why four log entries?",
+      "context": "The log shows four reads per job. The worker sets maxRetries to 3. Check what counts as a retry before changing the limit.",
+      "steps": [
+        "Preview the worker configuration",
+        "Find the retry limit and its triggers",
+        "Compare the tree with the original JSON"
+      ],
+      "outcome": "One initial read plus three retries explains all four entries. The limit can stay at 3."
+    },
+    "report": {
+      "category": "Monthly reports · Split view & CSV",
+      "title": "Up 62 at one store, but only 48 overall?",
+      "context": "Late orders on North’s evening shift rose from 80 to 142. Check the monthly report against the original store data before the meeting.",
+      "steps": [
+        "Drag 09 Store data.csv from the sidebar",
+        "Drop it on the right to split the view",
+        "Check North’s PM row in the table"
+      ],
+      "outcome": "The other five shifts had 14 fewer late orders in total. Excluding cancellations, the regional late rate rose from 4% to 5%."
+    },
+    "meeting": {
+      "category": "Meeting notes · Tasks",
+      "title": "Who covers the 2 p.m. shift?",
+      "context": "North is testing a new schedule. Replace “add support as needed” with a roster, a follow-up call and a deadline for reviewing the results.",
+      "steps": [
+        "Check off the roster in the task list",
+        "Jump to the summary for store leads",
+        "Add the time sent and the follow-up date"
+      ],
+      "outcome": "Roster sent at 11:45. Call North on Wednesday, then compare all three stores on Friday before changing the schedule."
+    },
+    "clip": {
+      "category": "Saved articles · YAML",
+      "title": "Did I write that or quote it?",
+      "context": "A blog post and an interview both describe a missing export. Before quoting either one, check the source and your own annotations.",
+      "steps": [
+        "Check the author, URL and tags",
+        "Press ⌘ / to see the YAML and quote markers",
+        "Add interview P02 to your notes at the end"
+      ],
+      "outcome": "We wrote this article for the example. On desktop, paste rich text from a webpage, save the URL in properties and add your notes below."
+    },
+    "research": {
+      "category": "User research · Find & quick open",
+      "title": "Three people clicked twice. Who saved a duplicate?",
+      "context": "The draft says all three people exported a duplicate. P02 remembers looking for the file. Check what happened after the second click.",
+      "steps": [
+        "Press ⌘ F to find P02",
+        "Check the observation and press Escape",
+        "Press ⌘ P to open 06 Research brief"
+      ],
+      "outcome": "Only P01 made an accidental copy. P02 checked the folder and canceled. P03 deliberately kept two versions."
+    },
+    "studio": {
+      "category": "Acoustics · Charts & LaTeX",
+      "title": "Where did the kick drum go?",
+      "context": "A 6 dB cut sounded right at the mixing desk. On headphones the kick nearly vanished. Move the mic 35 cm forward to test how much the room matters.",
+      "steps": [
+        "Compare the two response curves",
+        "Check the readings at 49 Hz and 66 Hz",
+        "Inspect the LaTeX and return to the equation"
+      ],
+      "outcome": "The 49 Hz peak drops by 6.2 dB. The 66 Hz dip improves by just 0.3 dB. Next, measure each channel separately."
+    }
+  },
+  "index": [
+    "Long reads",
+    "Knowledge base",
+    "Code",
+    "JSON",
+    "Reports",
+    "Meetings",
+    "Clippings",
+    "Interviews",
+    "Equations"
+  ],
+  "groups": {
+    "writing": "Writing & typography",
+    "library": "Find & organize",
+    "engineering": "Technical writing",
+    "reference": "Split view & previews",
+    "export": "Save & share"
+  },
+  "tools": {
+    "format": [
+      "Live Markdown",
+      "Edit headings, links and quotes in place. Press ⌘ / to switch to Markdown source.",
+      "Show source",
+      "Show formatting"
+    ],
+    "focus": [
+      "Focus & typewriter modes",
+      "F8 dims surrounding paragraphs. F9 keeps the line you’re writing near the center of the screen.",
+      "Try focus",
+      "Exit focus"
+    ],
+    "tasks": [
+      "Task lists",
+      "Check a task to cross it out. Plinth marks it with [x] in the Markdown file.",
+      "Check task",
+      "Uncheck task"
+    ],
+    "open": [
+      "Quick open",
+      "Press ⌘ P and type part of a filename to find notes across nested folders.",
+      "Find 0142",
+      "Show files"
+    ],
+    "quote": [
+      "Find & search",
+      "Press ⌘ F to find a phrase in a note. Search the workspace to see which other files quote it.",
+      "Find P02",
+      "Read quote"
+    ],
+    "props": [
+      "YAML properties",
+      "Keep the author, source and tags at the top of a note. Edit them in the panel or in YAML.",
+      "Show YAML",
+      "Show properties"
+    ],
+    "flow": [
+      "Mermaid diagrams",
+      "Define nodes and arrows in a code block to draw a flowchart right in your note.",
+      "Show source",
+      "Show diagram"
+    ],
+    "math": [
+      "LaTeX equations",
+      "Write variables inline or give a derivation its own line. Check units and subscripts in the LaTeX source.",
+      "Show LaTeX",
+      "Show equation"
+    ],
+    "code": [
+      "Syntax highlighting",
+      "Keep a SQL query and its TypeScript test in one note. Each code block uses its own language for highlighting.",
+      "TypeScript",
+      "SQL"
+    ],
+    "split": [
+      "Split view",
+      "Drag a tab or file to the edge of the editor to compare a chart with its source data.",
+      "Show data",
+      "Show chart"
+    ],
+    "sheet": [
+      "CSV, TSV & Excel",
+      "Preview spreadsheets in a read-only grid. Scroll across to check the change for each shift.",
+      "Show change",
+      "First column"
+    ],
+    "nodes": [
+      "JSON tree",
+      "Follow a branch to a nested field. Compare the tree and the original JSON side by side.",
+      "Show JSON",
+      "Show tree"
+    ],
+    "folder": [
+      "Local files & images",
+      "Open an existing folder. Relative image links still work when you move the whole folder.",
+      "Show images",
+      "Show folder"
+    ],
+    "styles": [
+      "Themes & typography",
+      "Switch themes and adjust the font, line height, paragraph spacing and column width. The text stays intact.",
+      "Dark theme",
+      "Light theme"
+    ],
+    "export": [
+      "Export & share",
+      "Share a PDF for review, an HTML page for reading or a PNG in chat. Send Markdown and images for editing.",
+      "See formats",
+      "Stack files"
+    ]
+  },
+  "extras": [
+    [
+      "Wiki links",
+      "Type [[file name]] to link a note. Click the link to open it."
+    ],
+    [
+      "Insert and move blocks",
+      "Type / to insert a table or code block. Drag a paragraph by its handle to move it."
+    ],
+    [
+      "Document outline",
+      "Select a heading to jump between the main text, appendix and references."
+    ],
+    [
+      "Autosave & recovery",
+      "Save when you pause, switch tabs or leave the window. Turn on hot exit to reopen unsaved drafts."
+    ],
+    [
+      "Reference documents",
+      "Open PDF, Word and EPUB files in read-only tabs alongside your notes."
+    ],
+    [
+      "Shortcuts & preferences",
+      "Assign shortcuts to common commands and set formatting preferences for each project."
+    ]
+  ],
+  "scenes": [
+    "Journal",
+    "Split view",
+    "Code",
+    "Search",
+    "Acoustics"
+  ],
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Your notes stay on your computer.",
+    "lead": "Plinth for desktop saves changes to your original Markdown files. Settings, recent files and recovery copies stay on your computer. Usage statistics are off by default and require your consent. Crash logs are never uploaded automatically. If you opt in under Settings → General → Privacy, Plinth sends a random installation ID, OS family, app version, UTC week, counts of active and editing days and a first-edit-week flag to our Cloudflare service. Reports exclude your files and location. Linkable labels expire after about ten weeks. Only aggregate counts are kept longer. Turning sharing off clears the local ID and pending reports.",
+    "networkSection": {
+      "title": "When does Plinth go online?",
+      "bullets": [
+        {
+          "label": "Update checks",
+          "detail": "Builds with an update channel check periodically for new versions. Turn off automatic checks in Settings or set \"update\": {\"autoCheck\": false} in config.json."
+        },
+        {
+          "label": "Remote images",
+          "detail": "Remote images are blocked by default. Plinth keeps your existing preference. If you enable loading, Markdown previews contact the image host."
+        },
+        {
+          "label": "External services",
+          "detail": "Opening a link, importing a webpage or connecting to a remote Git or SSH folder contacts that service. You can read release notes offline in the app."
+        }
+      ],
+      "paragraphs": [
+        "The live editor on this site uses temporary files in your browser. Switching examples, reloading or leaving the page clears your edits."
+      ]
+    },
+    "storageTitle": "Local storage",
+    "storageIntro": "Select your operating system to see file locations. Keep existing preferences when editing config.json.",
+    "storageHeaders": [
+      "Settings",
+      "Recovery copies & local history",
+      "Image cache",
+      "Crash logs"
+    ],
+    "storageNotes": [
+      "Linux defaults to ~/.config, ~/.local/state and ~/.cache. Fonts and custom tags are in $XDG_DATA_HOME/plinth/fonts, usually ~/.local/share/plinth/fonts.",
+      "The portable Windows ZIP stores settings, recovery copies, caches and logs in the data folder next to the executable.",
+      "Recovery copies, discarded drafts and local history may contain note text. Workspace locks use the system runtime or temporary directory. Upgrades preserve existing files."
+    ],
+    "feedbackTitle": "Report a problem or vulnerability",
+    "feedbackParagraphs": [
+      "Include your Plinth version from Settings → About, operating system, installer type and a small example that reproduces the issue.",
+      "Before posting screenshots or logs, remove usernames, paths, hostnames, credentials, private notes and sensitive terminal output. Report security issues privately."
+    ],
+    "issuesLabel": "Open a GitHub issue",
+    "securityLabel": "Report a vulnerability privately"
+  },
+  "ui": {
+    "heading": "Markdown,\ntypeset as you type.",
+    "lead": "Write long drafts and search local .md files in Plinth. No account or connection needed.",
+    "languagePrivacy": "This website saves your language choice and dismissed language prompts in this browser.",
+    "tour": "Product tour",
+    "features": "Features",
+    "cases": "Use cases",
+    "changelog": "Changelog",
+    "faq": "FAQ",
+    "download": "Download",
+    "menu": "Navigation menu",
+    "main": "Main",
+    "product": "Product",
+    "resources": "Resources",
+    "technical": "Technical writing",
+    "library": "Knowledge base",
+    "privacy": "Privacy",
+    "contact": "Connect",
+    "editor": "A local Markdown editor.",
+    "copy": "Copy email address",
+    "archive": "GitHub repository",
+    "based": "Based on ",
+    "design": "Design inspired by ",
+    "write": "Write, search and check your numbers.",
+    "allFeatures": "See all features",
+    "meetings": "From meeting notes to research briefs.",
+    "allCases": "See all 9 cases",
+    "lake": "Xi by the lake",
+    "suitcase": "Xi’s suitcase",
+    "faqLong": "Frequently asked questions",
+    "resume": "Pick up where you left off.",
+    "get": "Download Plinth",
+    "nine": "Nine ways to use Plinth.",
+    "casesIntro": "Check a monthly report, verify a quote or trace a failed export. Select a step to watch it, or edit the same files in your browser.",
+    "fiction": "Examples use fictional data and macOS shortcuts.",
+    "allTools": "All features",
+    "featuresLabel": "Features",
+    "titleFeatures": "From first line to final PDF.",
+    "featuresIntro": "Click a preview to reveal Markdown, try focus mode or see the code behind a diagram.",
+    "keys": "Shortcuts shown are for macOS.",
+    "more": "More editing tools",
+    "editSample": "Edit a sample in your browser.",
+    "seeCases": "See use cases",
+    "pause": "Pause tour",
+    "play": "Play tour",
+    "live": "Open live editor",
+    "tourTitle": "Plinth product tour",
+    "shrink": "Zoom out",
+    "zoom": "Zoom in and pan",
+    "exitFull": "Exit full screen",
+    "full": "Full screen",
+    "activities": "Browse by activity",
+    "step": "Jump to a step",
+    "liveCase": "Open in live editor",
+    "getSample": "Download sample project",
+    "enlarge": "Enlarge preview",
+    "close": "Close",
+    "groups": "Feature groups",
+    "liveTitle": "Plinth live editor",
+    "temporary": "Edits reset when you switch examples, reload or leave the page.",
+    "closeEditor": "Close live editor",
+    "loading": "Loading editor…",
+    "apple": "Apple Silicon",
+    "intel": "Intel",
+    "installer": "Installer",
+    "msi": "MSI package",
+    "portable": "Portable",
+    "universal": "Universal",
+    "channel": "Release channel",
+    "stable": "Stable",
+    "betaInfo": "Try new features early. You’ll keep receiving Beta updates.",
+    "downloadInfo": "Choose your operating system and processor. Install Plinth, then open your notes folder.",
+    "new": "What’s new",
+    "installers": "Installers",
+    "device": "This device",
+    "arch": " architecture",
+    "checksums": "SHA-256 checksums",
+    "requested": "Download requested for ",
+    "retry": "Try again",
+    "release": "View release",
+    "feedback": "Share feedback",
+    "discord": "Join us on Discord",
+    "subscribe": "Get major release emails",
+    "copied": "Email address copied",
+    "success": "Subscribed. We’ll email you about major releases.",
+    "already": "This email is already subscribed.",
+    "invalid": "Please enter a valid email address.",
+    "error": "Couldn’t subscribe. Please try again.",
+    "exampleEmail": "you@example.com",
+    "email": "Email for release updates",
+    "sending": "Subscribing…",
+    "subscribed": "Subscribed",
+    "notify": "Notify me",
+    "only": "Only for major releases.",
+    "editorInput": "Plinth editor input",
+    "retryEditor": "Couldn’t load the editor. Retry",
+    "greet": "Say hello to Xi",
+    "privacyNav": "Privacy contents",
+    "docs": "Docs",
+    "extensions": "Extensions",
+    "software": "Software",
+    "ecosystem": "Ecosystem",
+    "community": "Community",
+    "footerLead": "Open-source, local-first Markdown editor built in Rust. Edit plain .md files offline.",
+    "openSource": "Open source",
+    "quickstart": "Extension quickstart",
+    "catalogSpec": "Catalog spec",
+    "sourceCode": "GitHub",
+    "releases": "Releases",
+    "issues": "Issues",
+    "toggleTheme": "Toggle dark mode",
+    "communityNav": "Community",
+    "macGuide": {
+      "toggle": "Blocked by macOS on first launch? See the 3-step guide",
+      "title": "Opening Plinth on macOS",
+      "reason": "Plinth is open source and not yet Apple-notarized, so macOS blocks unnotarized apps by default. Installers are built publicly from source via GitHub Actions and verifiable with the SHA-256 checksums below.",
+      "hide": "Hide",
+      "step1Title": "Drag to Applications first",
+      "step1Body": "Open the .dmg and drag Plinth into Applications. Do not launch it directly from the disk image.",
+      "step2Title": "Dismiss the first warning",
+      "step2Body": "Launch Plinth from Applications. When macOS shows a security alert, click Done or OK.",
+      "step3Title": "Click Open Anyway in Settings",
+      "step3Body": "Open System Settings → Privacy & Security, scroll to Security, click Open Anyway next to Plinth, and confirm with Touch ID or password (first launch only).",
+      "damagedTitle": "Seeing “App is damaged” or no Open Anyway button?",
+      "damagedBody": "Press ⌘ + Space to open Terminal, paste this command, and press Return (clears the browser quarantine flag; no admin password needed):",
+      "copy": "Copy",
+      "copied": "Copied",
+      "fullDoc": "Read full macOS install & troubleshooting guide",
+      "figureAlt": "macOS System Settings showing Privacy & Security with the Open Anyway button highlighted for Plinth"
+    },
+    "fonts": "Fonts",
+    "latestVersion": "Latest version",
+    "releasedOn": "Released",
+    "resourcesMenu": {
+      "productGroup": "Plinth",
+      "communityGroup": "Connect & Trust",
+      "fontsDesc": "138 curated SIL OFL 1.1 fonts on demand",
+      "casesDesc": "Nine interactive Markdown sample projects",
+      "changelogDesc": "Release notes synced from GitHub",
+      "communityDesc": "GitHub, Discord, X and open-source info",
+      "privacyDesc": "Local storage paths and network policy",
+      "faqDesc": "Common questions about Plinth"
+    },
+    "themeBuilder": "Theme Builder"
+  },
+  "performance": {
+    "label": "Performance",
+    "title": "{lines} lines of Markdown",
+    "lead": "How long does it take to scroll, type or open a 5 MiB file?",
+    "firstFrame": "First view of 10K characters",
+    "firstEdit": "Launch to first typed character",
+    "search1k": "First results in 1K notes",
+    "search10k": "First results in 10K notes",
+    "typing": "Typing per frame · P95",
+    "scrolling": "Scrolling per frame · P95",
+    "sample": "Test document",
+    "article": "10K Chinese characters",
+    "answer": "50K Chinese characters",
+    "math": "2,000 formulas",
+    "method": "See how we tested",
+    "data": "Download Plinth measurements · JSON",
+    "demo": "Long draft · Project handoff",
+    "tryLong": "Try the long draft",
+    "frames": "We sampled 300 frames per action. P95 is the time within which Plinth processed and drew 95% of those frames. The math document has 1,000 inline and 1,000 display formulas.",
+    "runs": "Medians after warm-up. We timed 20 launches to first view or first visible edit, 5 pastes to rendered text and 5 searches to first results. Times vary by device.",
+    "memory": "Idle memory · 10K article",
+    "memoryNote": "We measured the macOS memory footprint of a separate desktop window 13 seconds after launch.",
+    "text": "Text processing",
+    "scrollTab": "Scroll",
+    "inputTab": "Type",
+    "openTab": "Open",
+    "toFrame": "Launch to first frame",
+    "replay": "Replay comparison",
+    "compare": "Back to comparison",
+    "app": "App performance",
+    "launch": "Launch",
+    "blank": "From launch to a blank window",
+    "footprint": "Idle memory",
+    "textFile": "With a 100 MiB text file open",
+    "large": "Large file to first frame",
+    "rust": "4 million lines of Rust, 132 MiB",
+    "package": "Installer",
+    "paste": "Paste 400 Markdown sections",
+    "probe": "Launch times are medians of 20 runs after warm-up. Idle memory is the macOS physical footprint of the benchmark process 2.5 seconds after launch.",
+    "measured": "Measured",
+    "scenario": "Plinth values are measured. WebView values are editable examples.",
+    "edit": "Edit WebView value",
+    "apply": "Apply",
+    "reset": "Reset to default",
+    "slow": "Playback is slowed proportionally.",
+    "timeSaved": "{value} less time",
+    "memorySaved": "{value} less memory",
+    "downloadSaved": "{value} less to download",
+    "more": "{value} more",
+    "equal": "Same value",
+    "bundled": "The WebView installer example includes a bundled runtime."
+  },
+  "protection": {
+    "label": "Privacy & file safety",
+    "title": "Your files stay local. Earlier drafts stay within reach.",
+    "lead": "Plinth edits files in your folder. Write and search without an account. Usage statistics are off by default and require your consent. Crash logs are never uploaded automatically.",
+    "tryConflict": "Try “Keep both”",
+    "details": "How Plinth protects files and uses the network",
+    "conflict": {
+      "title": "Compare before saving",
+      "body": "When edits conflict and can’t be merged, Plinth pauses autosave for that note. Compare the two versions and save your edits as a separate file."
+    },
+    "history": {
+      "title": "Bring back a paragraph",
+      "body": "Restore an earlier draft from local history. Plinth keeps up to 30 snapshots per path, each up to 2 MiB. Large file mode skips snapshots."
+    },
+    "updates": {
+      "title": "Verified updates",
+      "body": "The in-app updater checks the package size and Ed25519 signature before installation. If either check fails, the update stops."
+    },
+    "boundary": "Local .md files are plain text. Anyone with read access to your folder can read your notes. A cloud drive may sync them according to your settings. Back up important files separately.",
+    "scenario": "When does the launch start?",
+    "story": "You changed the start time to 10:30. Your cloud drive just synced a schedule that says 09:30. Keep both and see which version stays in the original file.",
+    "example": {
+      "demo": "Interactive example",
+      "event": "Product launch",
+      "time": "Start time",
+      "titles": [
+        "File changed on disk",
+        "Compare changes",
+        "Both versions saved"
+      ],
+      "sides": [
+        "On disk",
+        "Unsaved edits"
+      ],
+      "actions": [
+        "Compare",
+        "Keep both",
+        "Try again"
+      ]
+    }
+  },
+  "changelogPage": {
+    "eyebrow": "Changelog",
+    "title": "All releases, fixes, and updates",
+    "lead": "Every desktop release shipped to Plinth, synced from GitHub Releases.",
+    "latest": "Latest",
+    "totalReleases": "Releases",
+    "license": "License",
+    "viewOnGithub": "View on GitHub",
+    "allReleases": "GitHub Releases",
+    "downloadLatest": "Download latest",
+    "showMore": "Show full notes",
+    "showLess": "Collapse notes",
+    "stable": "Stable",
+    "beta": "Beta",
+    "empty": "Release notes are being synced. Check GitHub Releases for the latest builds."
+  },
+  "communityPage": {
+    "eyebrow": "Open Source Community",
+    "title": "Built in the open with writers and builders",
+    "lead": "Plinth is GPL-3.0 open source. Report issues, propose features, or build themes and extensions without Rust.",
+    "stats": {
+      "licenseLabel": "License",
+      "licenseValue": "GPL-3.0",
+      "languagesLabel": "UI Languages",
+      "languagesValue": "14 / 12 packs",
+      "platformsLabel": "Desktop",
+      "platformsValue": "macOS · Win · Linux",
+      "offlineLabel": "Data Model",
+      "offlineValue": "Local .md"
+    },
+    "channelsEyebrow": "Channels",
+    "channelsTitle": "Join the conversation",
+    "channels": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "desc": "Inspect the full Rust codebase, report bugs, suggest features, or submit pull requests.",
+        "cta": "Open repository"
+      },
+      {
+        "id": "discord",
+        "title": "Discord",
+        "desc": "Chat with other writers and contributors, share themes, and get quick setup help.",
+        "cta": "Join Discord"
+      },
+      {
+        "id": "x",
+        "title": "X & Email",
+        "desc": "Follow release highlights or reach the maintainer directly for security and feedback.",
+        "cta": "Follow on X"
+      }
+    ],
+    "ecosystemEyebrow": "Ecosystem",
+    "ecosystemTitle": "Themes, icons, and extensions",
+    "ecosystemLead": "Extend Plinth using plain JSON and TOML manifests—no Rust toolchain required.",
+    "ecosystemCards": [
+      {
+        "title": "Official Extensions Catalog",
+        "desc": "Browse the 12 official UI language packs, starter templates, and the reviewed community catalog.",
+        "cta": "Browse plinth-extensions"
+      },
+      {
+        "title": "Authoring Guide",
+        "desc": "Learn plugin.json, theme.toml tokens, iconThemes, language packs, and local validation in minutes.",
+        "cta": "Read dev docs"
+      },
+      {
+        "title": "Catalog & Review Spec",
+        "desc": "Follow the submission checklist, JSON schemas, and security review rules to list your extension.",
+        "cta": "View catalog spec"
+      }
+    ],
+    "translateEyebrow": "Localization",
+    "translateTitle": "14 interface languages",
+    "translateLead": "The website and desktop app cover 14 languages (English and Simplified Chinese built in, plus 12 official language packs maintained in plinth-extensions).",
+    "translateCta": "Language pack docs",
+    "newsletterTitle": "Major release updates"
+  },
+  "fontsPage": {
+    "eyebrow": "Official Font Library",
+    "title": "Curated typography, downloaded on demand",
+    "lead": "Plinth ships a vetted catalog of 138 open-source font families—never hundreds of megabytes of bundled binaries. Every download is pinned to a verified upstream release with SHA-256 checks and kept inside Plinth’s private folder.",
+    "stats": {
+      "countLabel": "Curated Families",
+      "countValue": "138 open-source",
+      "scriptsLabel": "Scripts Covered",
+      "scriptsValue": "Latin · CJK · Greek · Cyrillic",
+      "verifyLabel": "Integrity",
+      "verifyValue": "SHA-256 pinned",
+      "localLabel": "System & Local",
+      "localValue": "Scan + .ttf / .otf / .zip"
+    },
+    "pillarsEyebrow": "How it works",
+    "pillarsTitle": "Small installer, full control over your type",
+    "pillars": [
+      {
+        "id": "ondemand",
+        "title": "On-demand, verified catalog",
+        "desc": "Only the catalog metadata and lightweight specimen preview ship with Plinth. When you pick a font, it downloads from a pinned upstream release, checks size and SHA-256, and saves its license alongside the file."
+      },
+      {
+        "id": "scan",
+        "title": "System scan & missing-glyph check",
+        "desc": "Browse every font already installed on your computer with the same six filter facets. Type any custom sample text and hide families missing a single character or punctuation mark."
+      },
+      {
+        "id": "pairing",
+        "title": "Separate Latin & CJK pairing",
+        "desc": "Mix independent Latin and CJK typefaces across UI, body text, and code. You can also import local .ttf, .otf, or .zip packages into Plinth without modifying your system font library."
+      }
+    ],
+    "catalogEyebrow": "Catalog",
+    "catalogTitle": "All 138 built-in catalog families",
+    "catalogLead": "Specimens are rendered from the same verified upstream releases used inside Plinth. Filter by script, form, reading role, or style.",
+    "searchPlaceholder": "Search by family name, alias, or source…",
+    "clearSearch": "Clear search",
+    "resetFilters": "Reset filters",
+    "all": "All",
+    "showing": "{count} of {total} families",
+    "emptyTitle": "No matching font families",
+    "emptyDesc": "Try removing a filter or searching by a different name or source.",
+    "groups": {
+      "language": "Script",
+      "form": "Form",
+      "usage": "Use",
+      "style": "Style"
+    },
+    "filters": {
+      "latin": "Latin",
+      "french": "French",
+      "simplified": "Simplified Chinese",
+      "traditional": "Traditional Chinese",
+      "hongkong": "Hong Kong TC",
+      "japanese": "Japanese",
+      "korean": "Korean",
+      "greek": "Greek",
+      "cyrillic": "Cyrillic",
+      "sans": "Sans",
+      "serif": "Serif",
+      "monospace": "Monospace",
+      "proportional": "Proportional",
+      "interface": "UI",
+      "reading": "Reading",
+      "heading": "Heading",
+      "code": "Code",
+      "terminal": "Terminal",
+      "book": "Book",
+      "hand": "Handwritten",
+      "pixel": "Pixel",
+      "round": "Rounded",
+      "geometric": "Geometric",
+      "legible": "High legibility"
+    },
+    "card": {
+      "source": "Upstream",
+      "license": "License"
+    },
+    "ctaTitle": "Try these fonts in Plinth",
+    "ctaDownload": "Download Plinth",
+    "ctaDocs": "Typography & theme docs"
+  },
+  "extensionsPage": {
+    "eyebrow": "Extensions",
+    "title": "Extensions & language packs",
+    "lead": "Browse official and community packages built for Plinth. Every extension is pinned to a GitHub release, SHA-256 verified, and authored with plain JSON and TOML—no Rust required.",
+    "createCta": "Create Extension",
+    "submitCta": "Submit to Catalog",
+    "stats": {
+      "totalLabel": "Published Packages",
+      "totalValue": "{count} verified",
+      "categoriesLabel": "Categories",
+      "categoriesValue": "3 types",
+      "verifyLabel": "Integrity",
+      "verifyValue": "SHA-256 pinned",
+      "authoringLabel": "Authoring",
+      "authoringValue": "JSON / TOML"
+    },
+    "searchPlaceholder": "Search extensions by name, ID, or repository…",
+    "clearSearch": "Clear search",
+    "all": "All",
+    "official": "Official",
+    "showing": "{count} of {total} extensions",
+    "viewDetails": "View details",
+    "emptyTitle": "No matching extensions",
+    "emptyDesc": "Try clearing your search or switching to another category.",
+    "categoryEmptyTitle": "No published packages in this category yet",
+    "categoryEmptyDesc": "Community and official packages appear here once merged into plinth-extensions. Start from our authoring guide and starter templates.",
+    "categories": {
+      "languages": "Languages",
+      "themes": "Themes",
+      "icons": "Icon Themes"
+    },
+    "detail": {
+      "back": "Back to extensions",
+      "version": "Version",
+      "id": "Package ID",
+      "minPlinth": "Min Plinth",
+      "categories": "Categories",
+      "permissions": "Permissions",
+      "noPermissions": "None required",
+      "sha256": "SHA-256",
+      "copySha": "Copy",
+      "copied": "Copied",
+      "installHeading": "How to install",
+      "installHint": "In Plinth desktop, open Settings → Extensions to browse and install directly, or download the .zip below and choose Install Manually.",
+      "downloadZip": "Download .zip",
+      "visitRepo": "Visit Repository",
+      "close": "Close details"
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Questions about extensions",
+    "faqs": [
+      {
+        "question": "What is a Plinth extension?",
+        "answer": "An extension is a declarative resource bundle of JSON and TOML manifests (plus assets like SVG icons or Fluent translations) that adds language packs, color themes, style overlays, or file icons to Plinth."
+      },
+      {
+        "question": "How do I install an extension?",
+        "answer": "Open Settings → Extensions in the Plinth desktop app to browse and install verified catalog packages with one click, or click Install Manually to load a downloaded .zip file."
+      },
+      {
+        "question": "Are extensions safe to run?",
+        "answer": "Every catalog package is reviewed in plinth-extensions, pinned to a specific GitHub Release tag, and checked against its SHA-256 hash before installation. Language packs, themes, and icon packs require zero permissions."
+      },
+      {
+        "question": "Do I need Rust to build an extension?",
+        "answer": "No. Start from the starter templates in plinth-extensions, validate and pack locally with Python 3.11+, publish the .zip on GitHub Releases, and open a pull request to add your registry entry."
+      }
+    ]
+  }
+}

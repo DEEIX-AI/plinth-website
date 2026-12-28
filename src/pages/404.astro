@@ -1,0 +1,26 @@
+---
+import Site from "@/layouts/Site.astro";
+import { buildMetadata } from "@/lib/seo";
+import { Mascot } from "@/components/Mascot";
+---
+<Site locale="en" meta={buildMetadata("en")} missing>
+  <main class="website wrap missing">
+    <Mascot pose="sad" />
+    <p class="eyebrow">
+      Plinth <i /> 404
+    </p>
+    <h1 class="page-title">
+      Page not found
+      <br />
+      找不到这个页面
+    </h1>
+    <div class="actions">
+      <a href="/" class="pill solid">
+        Back to home
+      </a>
+      <a href="/zh" class="pill">
+        返回中文首页
+      </a>
+    </div>
+  </main>
+</Site>

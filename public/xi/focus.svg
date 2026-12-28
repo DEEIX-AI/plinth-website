@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Plinth · 小隙</title>
+<defs>
+<linearGradient id="up" x1="0" y1="0" x2="0.36" y2="0.92">
+<stop offset="0" stop-color="#66A4FF" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#415CFE" stop-opacity="1"/>
+<stop offset="1" stop-color="#432AF6" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="lo" x1="0" y1="0" x2="0.2" y2="0.92">
+<stop offset="0" stop-color="#556FFF" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#3941F4" stop-opacity="1"/>
+<stop offset="1" stop-color="#3213DF" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0.22" y2="0.75">
+<stop offset="0" stop-color="#08091A" stop-opacity="1"/>
+<stop offset="1" stop-color="#171630" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-3 520 720)">
+<path fill="url(#deep)" d="M241 411 L739 297 Q777 366 778 510 L729 629 L257 666Z" />
+<path transform="translate(0 0)" fill="url(#up)" d="M175 485 C159 387 234 324 370 305 C524 283 591 177 724 227 C826 265 871 427 726 418 C524 396 436 550 256 545 Q187 543 175 485Z" />
+<g transform="translate(545 484) rotate(-11) scale(1.13 1.12)" >
+<g transform="translate(-62 0) rotate(6)" >
+<ellipse fill="#FFFBEB" cx="0" cy="0" rx="57" ry="85" />
+<ellipse fill="#170E20" cx="0" cy="-14" rx="32" ry="54" />
+<circle fill="#fffdf8" cx="-7" cy="-43" r="10" />
+</g>
+<g transform="translate(62 0) rotate(6)" >
+<ellipse fill="#FFFBEB" cx="0" cy="0" rx="57" ry="85" />
+<ellipse fill="#170E20" cx="0" cy="-14" rx="32" ry="54" />
+<circle fill="#fffdf8" cx="-7" cy="-43" r="10" />
+</g>
+</g>
+<path fill="url(#lo)" d="M203 686 Q166 551 310 562 C567 590 662 424 793 465 C882 493 872 638 777 708 Q703 763 572 762 C456 761 276 843 203 686Z" />
+<path transform="translate(0 0)" fill="#FF7631" d="M285 251 C227 242 224 162 284 158 C330 156 374 224 350 244 Q342 254 285 251Z" />
+</g>
+</svg>
