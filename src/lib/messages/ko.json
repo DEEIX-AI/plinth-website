@@ -10,11 +10,11 @@
     },
     "archive": {
       "question": "Plinth는 오픈 소스인가요?",
-      "answer": "예, 완전 오픈소스입니다. Plinth의 전체 Rust 소스 코드는 GPL-3.0 라이선스로 GitHub에 공개되어 있어 누구나 코드를 감사하고 직접 빌드하거나 이슈와 PR로 기여할 수 있습니다. 테마, 언어 팩 및 확장 카탈로그는 plinth-extensions에서 관리됩니다."
+      "answer": "예, 완전 오픈소스입니다. Plinth의 전체 Rust 소스 코드는 GPL-3.0 라이선스로 GitHub에 공개되어 있어 누구나 코드를 감사하고 직접 빌드하거나 이슈와 PR로 기여할 수 있습니다. 공식 확장과 언어 팩은 plinth-extensions에서 관리됩니다."
     },
     "extensions": {
       "question": "테마, 언어 팩 및 확장을 지원하나요?",
-      "answer": "예. ‘설정 → 확장’에서 공식 및 커뮤니티 테마, 파일 아이콘, UI 언어 팩을 설치할 수 있습니다. Rust 코드를 작성하지 않고도 직접 확장을 만들어 plinth-extensions에 제출할 수 있습니다."
+      "answer": "예. ‘설정 → 확장’에서 공식 및 커뮤니티 테마, 파일 아이콘, UI 언어 팩을 설치할 수 있습니다. Rust 코드를 작성하지 않고도 직접 확장을 만들어 plinth-registry에 제출할 수 있습니다."
     },
     "portable": {
       "question": "다른 편집기로 돌아갈 때 노트를 내보내야 하나요?",
@@ -758,7 +758,7 @@
     "emptyTitle": "일치하는 확장이 없습니다",
     "emptyDesc": "검색어를 지우거나 다른 분류를 선택해 보세요.",
     "categoryEmptyTitle": "아직 등록된 패키지가 없습니다",
-    "categoryEmptyDesc": "plinth-extensions에 병합된 패키지가 이곳에 표시됩니다. 작성 가이드를 먼저 확인해 보세요.",
+    "categoryEmptyDesc": "plinth-registry에 병합된 패키지가 이곳에 표시됩니다. 작성 가이드를 먼저 확인해 보세요.",
     "categories": {
       "languages": "언어 팩",
       "themes": "테마",

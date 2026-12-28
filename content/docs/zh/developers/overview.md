@@ -1,16 +1,16 @@
 # 扩展总览
 
-Plinth 的扩展系统支持你**无需克隆主仓库、无需安装 Rust 工具链**，就能制作**配色与排版主题**、**样式覆盖层**、**文件图标主题**与**界面语言包**，并通过 [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) 目录分发给所有用户。
+在 [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) 校验和打包扩展。将 ZIP 发布到作者自己的 GitHub Release，再向 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交登记文件。官方语言包和官方扩展仍由扩展仓库维护。
 
 > [!NOTE]
-> 所有扩展 JSON Schema、可直接复制的开发模板以及免编译校验打包脚本都维护在 [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions)：
+> 0.1.3 沿用官方目录。计划在 0.1.4 提供的写作模板和原生面板目前只能在兼容的桌面开发版试装。按用途选择规范。
 > - [plugin.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/plugin.schema.json) — 扩展清单 Schema
 > - [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json) — 主题清单 v1 Schema
-> - [registration.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/registration.schema.json) — 商店登记文件 Schema
+> - [registration.schema.json](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json) — 商店登记文件 Schema
 
 ## 纯资源架构
 
-Plinth 扩展统一为**声明式纯资源包**——只包含 JSON、TOML、SVG/PNG 和 Fluent `.ftl` 等静态声明与素材，**不包含可执行代码，也不申请进程权限**。桌面端默认启用资源扩展，用户可直接从 **设置 → 通用 → 显示语言**、**设置 → 外观** 与 **设置 → 扩展** 浏览并应用语言、主题与图标。
+扩展用清单声明资源和操作，由 Plinth 负责界面与编辑。扩展不能运行代码、申请进程权限或任意修改笔记。
 
 | 贡献点 | 用途 | 指南 |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ Plinth 扩展统一为**声明式纯资源包**——只包含 JSON、TOML、SVG
 | `styleOverlays` | 叠加在当前主题之上的声明式样式覆盖层 TOML | [主题扩展（themes）](./contributes/themes.md) |
 | `iconThemes` | 侧栏文件树的自定义 SVG / PNG 文件图标 | [文件图标主题（iconThemes）](./contributes/icon-themes.md) |
 | `localizations` | 独立单语 Fluent `.ftl` 界面语言包 | [界面语言包（localizations）](./contributes/language-packs.md) |
+| `templates` | 每个 Markdown 模板生成一条插入命令（0.1.4 预览） | [写作模板](./contributes/templates.md) |
+| `panels` | 可选的原生右侧栏面板，引用同包模板（0.1.4 预览） | [右侧栏](./contributes/templates.md) |
 
 完整准入规则参见[安全与纯资源模型](./permissions-and-security.md)。
 

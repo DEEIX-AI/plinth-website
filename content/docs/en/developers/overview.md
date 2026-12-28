@@ -1,16 +1,16 @@
 # Overview
 
-Plinth's extension system lets you add **color and typography themes**, **style overlays**, **file icon themes**, and **UI language packs** **without cloning the main repository or installing a Rust toolchain**, and distribute them to everyone through the [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) catalog.
+Use [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) to check and pack your extension. Host the ZIP in your own GitHub Release and submit its registration to [plinth-registry](https://github.com/DEEIX-AI/plinth-registry). Official packages and translations remain in the extensions repository.
 
 > [!NOTE]
-> All extension JSON Schemas, copy-ready templates, and zero-compile validation and packaging scripts live in [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions):
+> Version 0.1.3 uses the official catalog. Writing templates and native panels are planned for 0.1.4 and currently require a compatible desktop development build. Choose the schema for the file you are editing.
 > - [plugin.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/plugin.schema.json) — Extension manifest schema
 > - [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json) — Theme manifest v1 schema
-> - [registration.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/registration.schema.json) — Catalog registration schema
+> - [registration.schema.json](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json) — Catalog registration schema
 
 ## Resource-Only Architecture
 
-Plinth extensions are strictly **declarative resource packages**—they ship JSON, TOML, SVG/PNG, and Fluent `.ftl` assets with **no executable code and no process permissions**. Resource extensions are enabled by default in Plinth desktop so users can browse and apply languages, themes, and file icons straight from **Settings → General → Display Language**, **Settings → Appearance**, and **Settings → Extensions**.
+The manifest declares resources and actions. Plinth draws the controls and performs the edits. Extensions cannot execute code, request process permissions or edit notes independently.
 
 | Contribution Point | Purpose | Guide |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ Plinth extensions are strictly **declarative resource packages**—they ship JSO
 | `styleOverlays` | Declarative style overlay TOML files layered on top of the active theme | [Theme Extensions](./contributes/themes.md) |
 | `iconThemes` | Custom SVG / PNG file icons for the file tree | [Icon Themes](./contributes/icon-themes.md) |
 | `localizations` | Standalone single-locale Fluent `.ftl` UI language pack | [Language Packs](./contributes/language-packs.md) |
+| `templates` | One insertion command per Markdown template (0.1.4 preview) | [Writing templates](./contributes/templates.md) |
+| `panels` | Optional native right sidebar panel for this package's templates (0.1.4 preview) | [Right sidebar](./contributes/templates.md) |
 
 See [Security & Resource Model](./permissions-and-security.md) for full admission rules.
 

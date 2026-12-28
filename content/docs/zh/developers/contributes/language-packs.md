@@ -73,7 +73,7 @@ python3 -m venv .venv
 
 `zh-TW`、`ja-JP`、`ko-KR`、`de-DE`、`fr-FR`、`es-ES`、`pt-BR`、`it-IT`、`nl-NL`、`pl-PL`、`sv-SE`、`hi-IN`
 
-每次修改官方语言包都必须递增 `plugin.json` 中的 `version`。PR 合入 `main` 后，CI 会自动打包发布新的 Release ZIP 并刷新 `index.json`。
+按[维护与发布流程](../maintenance.md)准备语言包版本和翻译基准。官方包随核验通过的稳定版流程发布，普通文档合并不会发布 ZIP。
 
 ## 5. 切换与回退行为
 

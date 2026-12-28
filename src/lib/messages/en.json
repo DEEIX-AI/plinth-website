@@ -10,11 +10,11 @@
     },
     "archive": {
       "question": "Is Plinth open source?",
-      "answer": "Yes, completely open source. Plinth’s full Rust codebase is published under GPL-3.0 on GitHub—you can audit the source, build it yourself, or contribute via issues and pull requests. Themes, language packs, and extensions are maintained in plinth-extensions."
+      "answer": "Yes, completely open source. Plinth’s full Rust codebase is published under GPL-3.0 on GitHub—you can audit the source, build it yourself, or contribute via issues and pull requests. Official extensions live in plinth-extensions. Community listings live in plinth-registry."
     },
     "extensions": {
       "question": "Does Plinth support themes, language packs, and extensions?",
-      "answer": "Yes. Open Settings → Extensions to install official and community themes, file icons, and UI language packs. You can also build your own extensions without writing Rust and submit them to plinth-extensions."
+      "answer": "Yes. Open Settings → Extensions to install available packages such as UI language packs. You can also build your own extensions without writing Rust and submit them to plinth-registry."
     },
     "portable": {
       "question": "Will I have to export my notes if I switch back?",
@@ -630,7 +630,7 @@
     "ecosystemCards": [
       {
         "title": "Official Extensions Catalog",
-        "desc": "Browse the 12 official UI language packs, starter templates, and the reviewed community catalog.",
+        "desc": "Browse the 12 official UI language packs, examples, and packaging tools.",
         "cta": "Browse plinth-extensions"
       },
       {
@@ -758,7 +758,7 @@
     "emptyTitle": "No matching extensions",
     "emptyDesc": "Try clearing your search or switching to another category.",
     "categoryEmptyTitle": "No published packages in this category yet",
-    "categoryEmptyDesc": "Community and official packages appear here once merged into plinth-extensions. Start from our authoring guide and starter templates.",
+    "categoryEmptyDesc": "There are no listings in this category yet. You can build a package and submit a listing to plinth-registry.",
     "categories": {
       "languages": "Languages",
       "themes": "Themes",
@@ -794,11 +794,11 @@
       },
       {
         "question": "Are extensions safe to run?",
-        "answer": "Every catalog package is reviewed in plinth-extensions, pinned to a specific GitHub Release tag, and checked against its SHA-256 hash before installation. Language packs, themes, and icon packs require zero permissions."
+        "answer": "The catalog pins each ZIP to a GitHub Release and a SHA-256 digest. Plinth checks the digest before installation. Language packs, themes, and icon packs require zero permissions."
       },
       {
         "question": "Do I need Rust to build an extension?",
-        "answer": "No. Start from the starter templates in plinth-extensions, validate and pack locally with Python 3.11+, publish the .zip on GitHub Releases, and open a pull request to add your registry entry."
+        "answer": "No. Start from the starter templates in plinth-extensions, validate and pack locally with Python 3.11+, publish the .zip on GitHub Releases, and submit the listing in a pull request to plinth-registry."
       }
     ]
   }

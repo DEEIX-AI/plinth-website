@@ -1,13 +1,13 @@
 # Validation & Publishing
 
-With just **Python 3.11+**, you can validate extensions and build reproducible archives in [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions), then publish them to the official Plinth extension catalog via a GitHub Release and pull request.
+Build the ZIP with Python 3.11 or later and the tools in [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions). Attach it to your own GitHub Release and submit a listing to [plinth-registry](https://github.com/DEEIX-AI/plinth-registry).
 
 ## 1. Local Validation & Packaging
 
 From the root of the `plinth-extensions` repository, run:
 
 ```sh
-python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
+python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 ```
 
 The command prints:
@@ -15,11 +15,13 @@ The command prints:
 - Pass/fail results for every check
 - The path to the reproducible ZIP archive
 - The 64-character lowercase hex **SHA-256 digest**
-- A ready-to-save `registry/<id>.json` registration template
+- Eligible community packages also get a `registry/<id>.json` draft. Fill in the repository, bilingual summary and minimum tested desktop version.
+
+Reserve `example.*` for local tests and `plinth.*` for official packages. Templates and panels are planned for 0.1.4. Version 0.1.3 cannot load them. Test locally in a development build until a compatible stable release ships. After testing that release, add `--min-plinth VERSION` to the packing command, replacing `VERSION` with the earliest compatible version you tested. Without this option a template package produces a ZIP and digest only.
 
 ## 2. ZIP Archive & Package Limits
 
-All official and community release ZIPs are strictly validated by `scripts/catalog.py`:
+Check the archive before uploading it. The registry checks the published asset and its manifest again.
 
 | Constraint | Limit |
 | --- | --- |
@@ -42,6 +44,7 @@ You do not specify a catalog category manually — the catalog builder derives i
 - `themes` / `styleOverlays` → `themes`
 - `iconThemes` → `icons`
 - `localizations` → `languages`
+- `templates` / `panels` → [`templates`](./contributes/templates.md) (0.1.4 preview)
 
 ## 4. Catalog Review Standards & Red Lines
 
@@ -49,7 +52,7 @@ Every package submitted to the official catalog undergoes both automated validat
 
 ### General Rules
 
-- **Resource-only packages**: Only `themes`, `styleOverlays`, `iconThemes`, and `localizations` are accepted; non-empty `permissions` are rejected.
+- Use only the [supported declarations](./manifest.md). Exclude nonempty `permissions`, nested manifests, other ZIPs, `examples/` and `testdata/`.
 - **Offline-ready, no external asset URLs**: All fonts, icons, covers, and resources must be bundled inside the package. Do not fetch remote assets at runtime.
 - **No hidden files or symlinks**: Exclude `.DS_Store`, `.git`, hidden config files, symlinks, and special files.
 - **License and documentation required**: Non-language-pack extensions must ship clear `README.md` and `LICENSE` files (retaining upstream licenses and attribution for adapted palettes, fonts, or icons).
@@ -64,8 +67,8 @@ Every package submitted to the official catalog undergoes both automated validat
 ## 5. Submit a Catalog Pull Request
 
 1. Push your extension source to your own **public GitHub repository**.
-2. Create a GitHub Release matching `version` in `plugin.json` (for example, tag `v1.0.0`) and attach `my-ext.zip`.
-3. Fork `DEEIX-AI/plinth-extensions` and **only add** `registry/<id>.json` (conforming to [registration.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/registration.schema.json)):
+2. Create a GitHub Release matching `version` in `plugin.json` (for example, tag `v1.0.0`) and attach `warm-paper.zip`.
+3. Fork [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) and add only `registry/<id>.json`. Follow the [registration schema](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json) and replace the sample values below, including the actual SHA-256 of the asset.
 
 ```json
 {
@@ -75,7 +78,7 @@ Every package submitted to the official catalog undergoes both automated validat
   "tag": "v1.0.0",
   "asset": "warm-paper.zip",
   "sha256": "<64-char lowercase hex SHA-256>",
-  "minPlinth": "0.1.0-beta.5",
+  "minPlinth": "0.1.3",
   "summary": {
     "en": "Warm paper-inspired reading theme with light and dark palettes.",
     "zh": "温暖纸张风格的读写主题，内置浅色与深色两套配色。"
@@ -83,17 +86,17 @@ Every package submitted to the official catalog undergoes both automated validat
 }
 ```
 
-4. Open a pull request and confirm each checklist item in the PR template.
-5. **Never edit `index.json` by hand** — after the PR merges into `main`, GitHub Actions validates and commits the refreshed catalog index automatically.
+4. Follow the [submission checklist](https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md) and open a PR. Keep the source and ZIP in your repository.
+5. Leave `index.json` and `official.rev` to the workflow. Version 0.1.3 reads only the official catalog and cannot discover new community listings in the store.
 
 ## 6. Common Validation Failures & Rejection Reasons
 
 | Error / Rejection Reason | Cause & Fix |
 | --- | --- |
 | `strict JSON` / duplicate key | `plugin.json` contains comments, trailing commas, or duplicate keys — convert it to strict standard JSON |
-| `SHA-256 mismatch` | The uploaded Release ZIP differs from the archive validated locally — re-upload and refresh the digest from `check.py` |
+| `SHA-256 mismatch` | Compare the downloaded ZIP with the validated original. Correct a transcription error in the listing. If the ZIP must change, publish a new version and keep the original asset |
 | `Missing README.md / LICENSE` | Required docs are missing from a non-language-pack extension — add them, bump the version, and repack |
-| `index.json modified` | `index.json` was accidentally committed in the PR — restore it with `git checkout origin/main -- index.json` |
+| Generated files changed | Exclude changes to `index.json` and `official.rev` from the PR and keep the registration file |
 | `repository changed` | Changing `repository` on an already-listed extension is blocked by default; legitimate moves require confirmation from the original maintainer and manual review (see [Maintenance & Releases](./maintenance.md)) |
 | `id already exists` / `plinth.*` | ID collision or unauthorized use of the reserved `plinth.*` prefix |
 | Overwriting a published Release asset | Any byte change requires incrementing the SemVer version and publishing a new Release; never overwrite old assets |

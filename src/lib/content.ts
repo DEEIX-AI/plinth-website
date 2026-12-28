@@ -7,14 +7,13 @@ export const RELEASES_URL = "https://github.com/DEEIX-AI/plinth/releases";
 export const LATEST_RELEASE_URL = "https://github.com/DEEIX-AI/plinth/releases/latest";
 export const ISSUES_URL = "https://github.com/DEEIX-AI/plinth/issues";
 export const LICENSE_URL = "https://github.com/DEEIX-AI/plinth/blob/dev/LICENSE";
-export const EXTENSIONS_REPO_URL = "https://github.com/DEEIX-AI/plinth-extensions";
 export const EXTENSIONS_QUICKSTART_URLS: Record<Locale, string> = {
   "zh-CN": "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/zh-CN/quickstart.md",
   en: "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/quickstart.md",
 };
-export const EXTENSIONS_CATALOG_URLS: Record<Locale, string> = {
-  "zh-CN": "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/zh-CN/catalog.md",
-  en: "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/catalog.md",
+export const EXTENSIONS_SUBMISSION_URLS: Record<Locale, string> = {
+  "zh-CN": "https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md#社区投稿",
+  en: "https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md",
 };
 export const X_URL = "https://x.com/Loosand12345";
 export const X_HANDLE = "@Loosand12345";

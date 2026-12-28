@@ -1,13 +1,13 @@
 # Maintenance & Releases
 
-This guide covers long-term lifecycle rules for listed community extensions (version bumps, deprecation, removal, and repository moves), plus the release and baseline-sync workflow for official extensions and the 12 official language packs.
+Use [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) for community listings, updates and withdrawals. Maintain official packages, translations and tools in [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions).
 
 ## Community Extension Lifecycle
 
 | Scenario | Required Action |
 | --- | --- |
-| **Publishing a new version** | Any byte change to package contents **requires incrementing the SemVer version** (`MAJOR.MINOR.PATCH`). Create a new GitHub Release and upload the new archive (**never overwrite existing Release assets** and never downgrade versions), then open a PR updating `version`, `tag`, `asset`, and `sha256` in `registry/<id>.json`. |
-| **Voluntary removal** | Open a PR deleting `registry/<id>.json` and state the reason in the PR description. Removal stops discovery and update prompts for new users, but **does not uninstall copies already installed locally**. |
+| Publish an update | If bytes or location change, bump the version and publish a new asset. Update the version, tag, filename and SHA-256 in the existing `registry/<id>.json`. Keep the repository and older assets intact. |
+| Withdraw a listing | In the same PR, delete `registry/<id>.json` and append the ID to `withdrawn.json`. Explain why and confirm ownership. Withdrawn IDs stay reserved. Installed copies remain in place. |
 | **Deprecation & replacement** | Before or alongside removal, mark the extension as deprecated in your repository's `README.md` and latest Release notes and link to the recommended replacement. |
 | **Repository rename or ownership transfer** | `scripts/catalog.py` blocks changes to an existing extension's `repository` field by default. Legitimate moves or transfers must be publicly confirmed by the original maintainer and manually approved by catalog maintainers. |
 | **Emergency security takedown** | If malicious behavior, severe vulnerabilities, infringement, or host safety risks are found, maintainers may remove the listing immediately and record the reason in the corresponding Issue or PR. |
@@ -30,15 +30,12 @@ Official extensions live under `DEEIX-AI/plinth-extensions/official/<dir>/`. Eac
 ```
 
 4. Confirm that the generated `dist/index.json` looks right, and **do not commit `index.json` to your PR**.
-5. After the PR merges into `main`, `.github/workflows/catalog.yml` runs `validate` followed by an idempotent `publish` job:
-   - Creates GitHub Releases for new versions and uploads reproducible ZIP archives.
-   - Verifies the SHA-256 digest of every published asset.
-   - Commits the refreshed `index.json` automatically.
-6. If verifying a freshly uploaded asset hits a transient GitHub Release CDN 404, simply rerun the failed Actions job (`publish()` is idempotent).
+5. An ordinary merge keeps the last verified official index. The release workflow verifies the public stable desktop tag, language baseline and packages before publishing eligible assets and updating the official `index.json`.
+6. Check the next [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) sync. It runs hourly, on main updates or on demand. After verification, `official.rev` records the official catalog revision and `index.json` combines official and community entries.
 
 ## Syncing Official Language Packs & Translation Baseline
 
-Plinth builds in `en-US` and `zh-CN`. All 12 additional official UI language packs are distributed solely through the online catalog in `DEEIX-AI/plinth-extensions`—the main repository no longer bundles offline snapshots. `official/language-<tag>/ui/main.ftl` is the single source of truth.
+Simplified Chinese and English are built in. Edit the 12 additional official language packs in `plinth-extensions/official/language-<tag>/ui/main.ftl`.
 
 Whenever built-in Fluent strings or variables are added, edited, or removed in the main Plinth repository, sync them as follows:
 
@@ -56,7 +53,7 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 ```
 
 3. Review **variable additions/removals** closely (for example, a message gaining or dropping `{ $platform }`) as well as changes to host-reserved keys. Update affected official language packs and bump their versions.
-4. Run `.venv/bin/python scripts/translations.py --coverage`, `.venv/bin/python -m unittest discover -s scripts`, and `.venv/bin/python scripts/catalog.py` in `plinth-extensions`. After merging to `main`, CI automatically publishes the new ZIPs and refreshes `index.json`.
+4. Run the validation and packaging steps above in `plinth-extensions`. Verify that the stable release workflow compared the messages exported from the matching tag, then check both indexes. See the [official release guide](https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/catalog.md).
 
 ## See Also
 

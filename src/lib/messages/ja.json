@@ -10,11 +10,11 @@
     },
     "archive": {
       "question": "Plinth はオープンソースですか？",
-      "answer": "はい、完全なオープンソースです。Plinth の Rust ソースコード全体が GPL-3.0 ライセンスの下で GitHub に公開されており、監査・自作ビルド・Issue や PR での貢献が自由に行えます。テーマ、言語パック、拡張機能カタログは plinth-extensions で管理されています。"
+      "answer": "はい、完全なオープンソースです。Plinth の Rust ソースコード全体が GPL-3.0 ライセンスの下で GitHub に公開されており、監査・自作ビルド・Issue や PR での貢献が自由に行えます。公式拡張機能と言語パックは plinth-extensions で管理されています。"
     },
     "extensions": {
       "question": "テーマ、言語パック、拡張機能に対応していますか？",
-      "answer": "はい。「設定 → 拡張機能」から公式およびコミュニティ製のテーマ、ファイルアイコン、UI 言語パックをインストールできます。Rust を書かずに独自の拡張機能を作成し、plinth-extensions に提出することもできます。"
+      "answer": "はい。「設定 → 拡張機能」から公式およびコミュニティ製のテーマ、ファイルアイコン、UI 言語パックをインストールできます。Rust を書かずに独自の拡張機能を作成し、plinth-registry に提出することもできます。"
     },
     "portable": {
       "question": "別のエディタに戻すときに書き出しは必要ですか？",
@@ -758,7 +758,7 @@
     "emptyTitle": "一致する拡張がありません",
     "emptyDesc": "検索語を消すか別のカテゴリを試してください。",
     "categoryEmptyTitle": "このカテゴリにはまだありません",
-    "categoryEmptyDesc": "plinth-extensions にマージされたパッケージがここに追加されます。まずは作成ガイドをご覧ください。",
+    "categoryEmptyDesc": "plinth-registry にマージされたパッケージがここに追加されます。まずは作成ガイドをご覧ください。",
     "categories": {
       "languages": "言語パック",
       "themes": "テーマ",

@@ -153,7 +153,7 @@ In older configurations, `editor.autoSave` set to `"onFocusChange"` or `true` di
 | `terminal.enabled` / `position` / `scrollback` | boolean / `"bottom"`\|`"right"` / `0–1000000` | `false` / `"bottom"` / `10000` | Built-in Terminal toggle, dock side, and scrollback lines |
 | `format.onSave` / `format.fixOnSave` / `format.commands` | boolean / boolean / object map | `false` / `false` / none | Format/fix on save and custom command mappings |
 | `keyboard.shortcuts` | command → key array map | none | Custom shortcut overrides (empty array unbinds) |
-| `experimental.extensions` | boolean | `true` | Enable declarative resource extensions (themes, style overlays, file icons, and language packs) |
+| `experimental.extensions` | boolean | `true` | [Extension switch](./extensions.md) for themes, style overlays, file icons and language packs. The 0.1.4 preview adds writing templates and panels. |
 
 ## Further Reading
 

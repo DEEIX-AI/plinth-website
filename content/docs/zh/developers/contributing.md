@@ -4,6 +4,7 @@ Plinth 以 **GPL-3.0** 协议开源。无论你想修复一个 Bug、改进中�
 
 - **主程序仓库**：[DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth)
 - **扩展与多语言仓库**：[DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions)
+- 社区扩展登记、更新与撤回见 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry)
 - **问题追踪与需求讨论**：[GitHub Issues](https://github.com/DEEIX-AI/plinth/issues)
 - **社区交流**：[Discord](https://discord.gg/NMf4zrCscg)
 

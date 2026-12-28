@@ -9,7 +9,7 @@
 
 ## 顶层字段（严格 Schema）
 
-以下约束来自 `plugin.schema.json` 与目录校验脚本 `scripts/catalog.py`：
+包内的 `plugin.json` 描述功能。商店的最低版本 `minPlinth`、下载地址和校验值属于[登记文件](./publishing.md)，与包内清单分开。
 
 | 字段 | 必填 | 类型 / 精确约束 | 说明 |
 | --- | :---: | --- | --- |
@@ -37,13 +37,16 @@
 | `styleOverlays` | 将声明式样式覆盖层 TOML 叠加在当前主题之上 | [主题扩展（themes）](./contributes/themes.md) |
 | `iconThemes` | 为侧栏文件树提供自定义 SVG / PNG 文件图标 | [文件图标主题（iconThemes）](./contributes/icon-themes.md) |
 | `localizations` | 向「设置 → 通用 → 显示语言」添加单个 BCP 47 Fluent `.ftl` 界面语言包（须为包内唯一贡献） | [界面语言包（localizations）](./contributes/language-packs.md) |
+| `templates` | 每个 Markdown 模板生成一条插入命令（0.1.4 预览） | [写作模板](./contributes/templates.md) |
+| `panels` | 可选的原生右侧栏面板，引用同包模板（0.1.4 预览） | [右侧栏](./contributes/templates.md) |
 
 ## 本地化扩展元信息（`locales/*.json`）
 
 如果想让扩展自身的名称、简介和图标主题标签随 Plinth 界面语言切换，可在清单中使用 `%key%` 占位符，并在包内附带 `locales/<BCP47>.json`：
 
+`plugin.json` 片段
+
 ```json
-// plugin.json 片段
 {
   "name": "%name%",
   "contributes": {
@@ -54,8 +57,9 @@
 }
 ```
 
+`locales/zh-CN.json`
+
 ```json
-// locales/zh-CN.json
 {
   "name": "纸墨图标",
   "iconLabel": "纸墨"
@@ -63,9 +67,9 @@
 ```
 
 > [!NOTE]
-> `locales/*.json` 只翻译扩展自身的名称、说明和图标标签，**不会覆盖 Plinth 主程序界面文案**。翻译主程序界面请通过 `contributes.localizations` 提供 Fluent `.ftl` 语言包。
+> `locales/*.json` 提供扩展名称、说明、图标标签和模板、面板标题的译文。界面语言包使用单独的 `localizations` 贡献和 Fluent 文件。
 
-## 核心诊断字段（`cargo xtask plugin check --json`）
+## 核心诊断字段（`cargo xtask plugin check <zip>`）
 
 在源码仓库中运行校验时，报告包含以下字段：
 
@@ -73,6 +77,7 @@
 - `canActivate`：整包是否满足纯资源准入且包含可加载资源。
 - `resourceIssue`：为 `null` 表示符合纯资源准入规则，否则给出拒绝原因。
 - `themes` / `styleOverlays` / `iconThemes` / `localizations`：已加载资源与语言覆盖率统计。
+- 开发版还会列出 `templates`、`panels` 和本地示例标志 `developmentOnly`。
 
 ## 延伸阅读
 

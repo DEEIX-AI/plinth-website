@@ -132,7 +132,7 @@ const PAGE_ICONS: Record<string, LucideIcon> = {
   "developers/maintenance": Wrench,
   "developers/contributing": GitBranch,
   "developers/contributes/icon-themes": Boxes,
-  "developers/contributes/snippets": FileCode2,
+  "developers/contributes/templates": FileCode2,
   "developers/contributes/language-packs": Languages,
   "developers/contributes/themes": Palette,
   "developers/contributes/commands-and-ui": Blocks,

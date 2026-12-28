@@ -4,6 +4,7 @@ Plinth is open source under **GPL-3.0**. Whether you want to fix a bug, improve 
 
 - **Main repository**: [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth)
 - **Extensions & localization repository**: [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions)
+- Submit, update and withdraw community listings in [plinth-registry](https://github.com/DEEIX-AI/plinth-registry)
 - **Issues & feature discussions**: [GitHub Issues](https://github.com/DEEIX-AI/plinth/issues)
 - **Community chat**: [Discord](https://discord.gg/NMf4zrCscg)
 

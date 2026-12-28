@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { SiteFrame, type FrameProps } from "./SiteFrame";
-import { EXTENSIONS_REPO_URL, docsSiteHref, sitePaths } from "@/lib/content";
+import { EXTENSIONS_SUBMISSION_URLS, docsSiteHref, sitePaths } from "@/lib/content";
 import { sourceLocale } from "@/lib/languages";
 import {
   EXTENSION_CATEGORIES,
@@ -177,7 +177,7 @@ export function ExtensionsPage({
             </a>
             <a
               className="pill"
-              href={EXTENSIONS_REPO_URL}
+              href={EXTENSIONS_SUBMISSION_URLS[base]}
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -328,6 +328,11 @@ export const DOCS_SECTIONS: DocSection[] = [
         },
         items: [
           {
+            slug: ["developers", "contributes", "templates"],
+            sourcePath: "developers/contributes/templates.md",
+            title: { "zh-CN": "写作模板与右侧栏", en: "Writing Templates & Right Sidebar" },
+          },
+          {
             slug: ["developers", "contributes", "icon-themes"],
             sourcePath: "developers/contributes/icon-themes.md",
             title: { "zh-CN": "文件图标主题（iconThemes）", en: "Icon Themes" },

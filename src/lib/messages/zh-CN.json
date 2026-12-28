@@ -10,11 +10,11 @@
     },
     "archive": {
       "question": "Plinth 是开源的吗？",
-      "answer": "是的，完全开源。Plinth 的全部 Rust 源码均采用 GPL-3.0 协议在 GitHub 公开，你可以自由审计代码、自行编译或提交 Issue 与 PR；主题、语言包和社区扩展目录维护在 plinth-extensions。"
+      "answer": "是的，完全开源。Plinth 的全部 Rust 源码均采用 GPL-3.0 协议在 GitHub 公开，你可以自由审计代码、自行编译或提交 Issue 与 PR；官方扩展源码在 plinth-extensions，社区扩展登记在 plinth-registry。"
     },
     "extensions": {
       "question": "支持主题、语言包和自定义扩展吗？",
-      "answer": "支持。在「设置 → 扩展」中可直接浏览并安装官方和社区的主题、文件图标与界面语言包；你也可以零 Rust 编写自己的扩展并提交到 plinth-extensions 目录。"
+      "answer": "支持。打开「设置 → 扩展」即可浏览和安装扩展。制作主题、文件图标和界面语言包都不需要写 Rust。社区扩展可向 plinth-registry 投稿。"
     },
     "portable": {
       "question": "换回其他编辑器，需要导出笔记吗？",
@@ -630,7 +630,7 @@
     "ecosystemCards": [
       {
         "title": "官方扩展目录",
-        "desc": "浏览 12 个官方界面语言包、开发模板以及经过审核的社区扩展目录。",
+        "desc": "浏览 12 个官方界面语言包、开发示例和打包工具。",
         "cta": "浏览 plinth-extensions"
       },
       {
@@ -758,7 +758,7 @@
     "emptyTitle": "没有匹配的扩展",
     "emptyDesc": "试试清空搜索关键词或切换到其他分类。",
     "categoryEmptyTitle": "该分类暂无已上架扩展",
-    "categoryEmptyDesc": "官方与社区扩展审核合并进 plinth-extensions 后会同步出现在这里。你可以先查看开发文档与示例模板。",
+    "categoryEmptyDesc": "该分类暂无扩展。你可以参考开发文档制作扩展，向 plinth-registry 提交登记信息。",
     "categories": {
       "languages": "语言包",
       "themes": "主题",
@@ -794,11 +794,11 @@
       },
       {
         "question": "安装扩展安全吗？",
-        "answer": "所有收录到官方目录的扩展均在 plinth-extensions 经过人工审核，固定到具体 GitHub Release 标签，并在安装前核对 SHA-256 哈希。语言包、主题和图标包不声明任何权限。"
+        "answer": "目录会记录每个 ZIP 对应的 GitHub Release 和 SHA-256 校验值。Plinth 在安装前会核对校验值。语言包、主题和图标包不声明任何权限。"
       },
       {
         "question": "编写扩展需要 Rust 环境吗？",
-        "answer": "不需要。直接从 plinth-extensions 里的模板目录起步，使用 Python 3.11+ 本地校验并打包为 .zip，发布到 GitHub Release 后提 PR 添加目录项即可。"
+        "answer": "不需要。直接从 plinth-extensions 里的模板目录起步，使用 Python 3.11+ 本地校验并打包为 .zip，发布到 GitHub Release 后向 plinth-registry 提交登记文件即可。"
       }
     ]
   }

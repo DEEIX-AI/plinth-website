@@ -10,11 +10,11 @@
     },
     "archive": {
       "question": "Plinth 是開放原始碼的嗎？",
-      "answer": "是的，完全開放原始碼。Plinth 的全部 Rust 原始碼皆採用 GPL-3.0 授權在 GitHub 公開，你可以自由稽核程式碼、自行編譯或提交 Issue 與 PR；佈景主題、語言包與社群擴充功能目錄維護於 plinth-extensions。"
+      "answer": "是的，完全開放原始碼。Plinth 的全部 Rust 原始碼皆採用 GPL-3.0 授權在 GitHub 公開，你可以自由稽核程式碼、自行編譯或提交 Issue 與 PR；官方擴充功能的原始碼位於 plinth-extensions，社群擴充功能則登記在 plinth-registry。"
     },
     "extensions": {
       "question": "支援佈景主題、語言包與自訂擴充功能嗎？",
-      "answer": "支援。在「設定 → 擴充功能」中即可瀏覽並安裝官方與社群的佈景主題、檔案圖示與介面語言包；你也可以零 Rust 撰寫自己的擴充功能並提交到 plinth-extensions 目錄。"
+      "answer": "支援。在「設定 → 擴充功能」中即可瀏覽並安裝官方與社群的佈景主題、檔案圖示與介面語言包；你也可以零 Rust 撰寫自己的擴充功能並提交到 plinth-registry 目錄。"
     },
     "portable": {
       "question": "以後換回其他編輯器，需要匯出筆記嗎？",
@@ -630,7 +630,7 @@
     "ecosystemCards": [
       {
         "title": "官方擴充目錄",
-        "desc": "瀏覽 12 個官方介面語言包、開發範本與經過審核的社群擴充功能目錄。",
+        "desc": "瀏覽 12 個官方介面語言包、開發範例與打包工具。",
         "cta": "瀏覽 plinth-extensions"
       },
       {
@@ -758,7 +758,7 @@
     "emptyTitle": "沒有符合的擴充",
     "emptyDesc": "請嘗試清除搜尋關鍵字或切換至其他分類。",
     "categoryEmptyTitle": "此分類暫無已上架擴充",
-    "categoryEmptyDesc": "官方與社群擴充合併至 plinth-extensions 後會同步顯示於此。歡迎先閱讀開發文件與範例模板。",
+    "categoryEmptyDesc": "官方與社群擴充合併至 plinth-registry 後會同步顯示於此。歡迎先閱讀開發文件與範例模板。",
     "categories": {
       "languages": "語言包",
       "themes": "主題",
@@ -798,7 +798,7 @@
       },
       {
         "question": "開發擴充需要 Rust 嗎？",
-        "answer": "不需要。使用範本與 Python 3.11+ 本地驗證打包即可提交至 plinth-extensions。"
+        "answer": "不需要。使用 Python 3.11+ 在本機驗證並打包，將 ZIP 發布至 GitHub Release，再向 plinth-registry 提交登記檔。"
       }
     ]
   }
