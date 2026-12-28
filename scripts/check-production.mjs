@@ -1,12 +1,23 @@
 // Read-only checks for the latest stable release. Run with Node, gh and curl.
 import { execFile } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const run = promisify(execFile);
-const github = async path => JSON.parse((await run("gh", ["api", "repos/DEEIX-AI/" + path])).stdout);
+async function github(path) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const { stdout } = await run("gh", ["api", "repos/DEEIX-AI/" + path], { timeout: 30000 });
+      return JSON.parse(stdout);
+    } catch (error) {
+      if (attempt >= 2 || !/EOF|timed out|connection reset|HTTP 50[234]/i.test(error.message)) throw error;
+      await delay(1000 * (attempt + 1));
+    }
+  }
+}
 const get = async (url, args = ["-L"]) => (await run("curl", [
   "-fsS", "--retry", "3", "--retry-all-errors", "--max-time", "35", "--proto", "=https", ...args, url,
 ], { encoding: "buffer", maxBuffer: 8 * 1024 * 1024 })).stdout;
@@ -38,31 +49,52 @@ const release = await github("plinth/releases/latest");
 const tag = release.tag_name;
 assert.match(tag, /^v\d+\.\d+\.\d+$/);
 assert.ok(!release.draft && !release.prerelease);
-report("## Production checks for " + tag);
+const githubOnly = process.argv.includes("--github");
+report((githubOnly ? "## GitHub distribution checks for " : "## Production checks for ") + tag);
 const files = release.assets.filter(a => !a.name.endsWith(".xml"));
 const feeds = release.assets.filter(a => a.name.endsWith(".xml"));
-await check("Website", async () => {
-  for (const path of ["downloads", "zh/downloads"]) {
-    const html = (await get("https://plinthwrite.com/" + path)).toString();
-    assert.ok(html.includes(tag + "/"), path + " is behind " + tag);
-  }
-  for (const path of ["docs", "zh/docs"]) {
-    const html = (await get("https://docs.plinthwrite.com/" + path)).toString();
-    assert.match(html, /<title>[^<]*Plinth/i);
-  }
-  return "English and Chinese downloads and docs";
-});
-await check("R2", async () => {
-  assert.equal(files.length, 17);
-  await each(files, async asset => {
-    const url = "https://dl.plinthwrite.com/" + tag + "/" + encodeURIComponent(asset.name);
-    const head = (await get(url, ["-I", "-o", "/dev/null", "-w", "%{http_code} %{header_json}"])).toString();
-    assert.equal(head.slice(0, 3), "200", asset.name + " is missing or redirected");
-    assert.equal(Number(JSON.parse(head.slice(4))["content-length"]?.[0]), asset.size, asset.name);
-    if (asset.name === "SHA256SUMS") assert.equal("sha256:" + digest(await get(url, [])), asset.digest);
+if (githubOnly) {
+  report("Not checked from hosted CI: live website and R2. Run node scripts/check-production.mjs from the release workstation.");
+  await check("Committed website version", async () => {
+    const source = readFileSync("src/lib/releases.ts", "utf8");
+    assert.ok(source.includes('const FALLBACK_VERSION = "' + tag.slice(1) + '";'));
+    return tag;
   });
-  return files.length + " direct responses, sizes and checksum manifest";
-});
+  await check("Release manifest", async () => {
+    const sums = files.find(a => a.name === "SHA256SUMS");
+    const bytes = await get("https://github.com/DEEIX-AI/plinth/releases/download/" + tag + "/SHA256SUMS");
+    assert.equal("sha256:" + digest(bytes), sums.digest);
+    assert.equal(files.length, 17);
+    for (const asset of files.filter(a => a !== sums)) {
+      assert.ok(bytes.toString().split("\n").some(line =>
+        line.startsWith(asset.digest.slice(7) + " ") && line.trimEnd().endsWith(" " + asset.name)), asset.name);
+    }
+    return "16 installer digests in SHA256SUMS";
+  });
+} else {
+  await check("Website", async () => {
+    for (const path of ["downloads", "zh/downloads"]) {
+      const html = (await get("https://plinthwrite.com/" + path)).toString();
+      assert.ok(html.includes(tag + "/"), path + " is behind " + tag);
+    }
+    for (const path of ["docs", "zh/docs"]) {
+      const html = (await get("https://docs.plinthwrite.com/" + path)).toString();
+      assert.match(html, /<title>[^<]*Plinth/i);
+    }
+    return "English and Chinese downloads and docs";
+  });
+  await check("R2", async () => {
+    assert.equal(files.length, 17);
+    await each(files, async asset => {
+      const url = "https://dl.plinthwrite.com/" + tag + "/" + encodeURIComponent(asset.name);
+      const head = (await get(url, ["-I", "-o", "/dev/null", "-w", "%{http_code} %{header_json}"])).toString();
+      assert.equal(head.slice(0, 3), "200", asset.name + " is missing or redirected");
+      assert.equal(Number(JSON.parse(head.slice(4))["content-length"]?.[0]), asset.size, asset.name);
+      if (asset.name === "SHA256SUMS") assert.equal("sha256:" + digest(await get(url, [])), asset.digest);
+    });
+    return files.length + " direct responses, sizes and checksum manifest";
+  });
+}
 await check("Update feeds", async () => {
   assert.equal(feeds.length, 12);
   await each(feeds, async asset => {
