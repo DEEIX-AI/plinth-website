@@ -17,3 +17,7 @@ The static export goes to `out/`. The release workflow verifies the active deskt
 ## Copyright
 
 Publication does not grant an additional license to the website, documentation, artwork or trademarks. Third-party terms remain in effect. The browser editor is GPL-3.0-or-later. See [source and build instructions](public/wasm/SOURCE.txt), [license](public/wasm/LICENSE), [notices](public/wasm/NOTICE) and the bundled font and flag licenses.
+
+## Production checks
+
+Run **Verify stable distribution** on main or run `node scripts/check-production.mjs` with authenticated GitHub CLI and curl. The daily read-only check reports website, mirror, update feed and language package results separately. It reads the checksum manifest and checks direct mirror responses and sizes without downloading the installers. Native package signature verification stays in the desktop release workflow. The expected platform and locale counts track the current stable release policy.
