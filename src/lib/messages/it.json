@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Le note restano nelle tue cartelle.",
-    "lead": "Plinth salva le modifiche nei file Markdown originali. Impostazioni e copie di ripristino restano sul computer. Le statistiche di utilizzo sono disattivate per impostazione predefinita e richiedono il tuo consenso. I registri degli arresti anomali non vengono inviati automaticamente.",
+    "lead": "Plinth salva le modifiche nei file Markdown originali. Impostazioni e copie di ripristino restano sul computer. Per impostazione predefinita, la versione desktop invia statistiche di utilizzo una volta al giorno, senza il contenuto delle note. Puoi disattivare l’invio in Impostazioni → Informazioni → Privacy. I registri degli arresti anomali non vengono inviati automaticamente. Plinth v0.1.3 e le versioni precedenti non inviano statistiche di utilizzo.",
     "networkSection": {
       "title": "Quando si connette Plinth?",
       "bullets": [
+        {
+          "label": "Statistiche giornaliere",
+          "detail": "Viene accettato un solo rapporto al giorno (UTC). Se l’invio non riesce, Plinth può riprovare. Il rapporto include versione del protocollo, ID di installazione casuale, versione e canale dell’app, sistema operativo, architettura del processore, tipo di installazione, lingua dell’interfaccia e intervallo di durata dell’avvio. Sono esclusi percorsi dei file, attività di modifica, testo digitato e dati dell’account."
+        },
+        {
+          "label": "Conservazione e disattivazione",
+          "detail": "Il server trasforma l’ID in un codice per contare le installazioni attive e gli utilizzi in giorni diversi. I dati associati al codice vengono eliminati a gruppi dopo 35 giorni. I totali possono essere conservati a lungo. Disattivando l’invio si elimina l’ID locale e si annullano gli invii in attesa. Quelli in corso possono terminare e i rapporti già inviati non vengono cancellati dalla disattivazione."
+        },
         {
           "label": "Aggiornamenti",
           "detail": "Puoi disattivare i controlli periodici nelle impostazioni.  config.json → \"update\": {\"autoCheck\": false}"
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Privacy e sicurezza",
     "title": "File sul tuo computer. Bozze a portata di mano.",
-    "lead": "Plinth modifica i file nella tua cartella. Scrivi e cerca senza account. Le statistiche di utilizzo sono disattivate per impostazione predefinita e richiedono il tuo consenso. I registri degli arresti anomali non vengono inviati automaticamente.",
+    "lead": "Plinth modifica i file nella tua cartella. Scrivi e cerca senza account.",
     "tryConflict": "Prova “Conserva entrambi”",
     "details": "Protezione dei file e uso della rete",
     "conflict": {

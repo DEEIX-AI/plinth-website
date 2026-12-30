@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Privacidade",
     "title": "Suas notas ficam nas suas pastas.",
-    "lead": "O Plinth salva as alterações nos arquivos Markdown originais. As configurações e cópias ficam no computador. As estatísticas de uso ficam desativadas por padrão e exigem seu consentimento. Os registros de falhas não são enviados automaticamente.",
+    "lead": "O Plinth salva as alterações nos arquivos Markdown originais. As configurações e cópias ficam no computador. Por padrão, a versão para computador envia estatísticas de uso uma vez por dia, sem o conteúdo das notas. Você pode desativar o envio em Configurações → Sobre → Privacidade. Os registros de falhas não são enviados automaticamente. O Plinth v0.1.3 e as versões anteriores não enviam estatísticas de uso.",
     "networkSection": {
       "title": "Quando o Plinth acessa a internet?",
       "bullets": [
+        {
+          "label": "Estatísticas diárias",
+          "detail": "O servidor aceita no máximo um relatório por dia (UTC). Se o envio falhar, o Plinth pode tentar novamente. O relatório inclui a versão do protocolo, um ID de instalação aleatório, a versão e o canal do aplicativo, o sistema operacional, a arquitetura do processador, o tipo de instalação, o idioma da interface e uma faixa de tempo de inicialização. Não inclui caminhos de arquivos, atividades de edição, texto digitado nem dados da conta."
+        },
+        {
+          "label": "Retenção e desativação",
+          "detail": "O servidor converte o ID em uma etiqueta para contar instalações ativas e retornos em dias diferentes. Os registros com etiqueta são excluídos em lotes após 35 dias. Os totais podem ser mantidos por mais tempo. Desativar o envio apaga o ID local e cancela os relatórios pendentes. Envios em andamento podem ser concluídos e os relatórios já enviados não são apagados pela desativação."
+        },
         {
           "label": "Atualizações",
           "detail": "Desative a busca periódica nas configurações.  config.json → \"update\": {\"autoCheck\": false}"
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Privacidade e segurança",
     "title": "Seus arquivos ficam com você. Seus rascunhos também.",
-    "lead": "O Plinth edita os arquivos da sua pasta. Escreva e pesquise sem conta. As estatísticas de uso ficam desativadas por padrão e exigem seu consentimento. Os registros de falhas não são enviados automaticamente.",
+    "lead": "O Plinth edita os arquivos da sua pasta. Escreva e pesquise sem conta.",
     "tryConflict": "Testar “Manter ambos”",
     "details": "Proteção de arquivos e uso da rede",
     "conflict": {

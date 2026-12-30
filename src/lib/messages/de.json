@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Datenschutz",
     "title": "Ihre Notizen bleiben in Ihren Ordnern.",
-    "lead": "Plinth speichert Änderungen in den ursprünglichen Markdown-Dateien. Einstellungen und Sicherungen bleiben lokal. Nutzungsstatistiken sind standardmäßig deaktiviert und erfordern deine Zustimmung. Absturzberichte werden nicht automatisch gesendet.",
+    "lead": "Plinth speichert Änderungen in den ursprünglichen Markdown-Dateien. Einstellungen und Sicherungen bleiben lokal. Die Desktop-Version sendet standardmäßig einmal täglich Nutzungsstatistiken ohne Notizinhalte. Unter Einstellungen → Über Plinth → Datenschutz kannst du das deaktivieren. Absturzberichte werden nicht automatisch gesendet. Bis einschließlich v0.1.3 sendet Plinth keine Nutzungsstatistiken.",
     "networkSection": {
       "title": "Wann geht Plinth online?",
       "bullets": [
+        {
+          "label": "Tägliche Nutzungsstatistiken",
+          "detail": "Pro UTC-Tag wird höchstens ein Bericht erfolgreich übermittelt. Fehlgeschlagene Versuche können wiederholt werden. Der Bericht enthält Protokollversion, zufällige Installations-ID, App-Version und Veröffentlichungskanal, Betriebssystem, CPU-Architektur, Installationsart, Oberflächensprache und einen Zeitbereich für die Startdauer. Dateipfade, Bearbeitungsschritte, Eingaben und Kontodaten bleiben außen vor."
+        },
+        {
+          "label": "Speicherdauer und Deaktivierung",
+          "detail": "Der Server wandelt die ID in eine Kennung um, um aktive Installationen und erneute Nutzung über mehrere Tage zu zählen. Einträge mit Kennung werden nach 35 Tagen schrittweise gelöscht. Summen können langfristig gespeichert werden. Beim Deaktivieren löscht Plinth die lokale ID und verwirft ausstehende Berichte. Laufende Übertragungen können noch abgeschlossen werden. Bereits gesendete Berichte werden dadurch nicht gelöscht."
+        },
         {
           "label": "Updates",
           "detail": "Die regelmäßige Suche lässt sich in den Einstellungen deaktivieren.  config.json → \"update\": {\"autoCheck\": false}"
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Datenschutz & Dateisicherheit",
     "title": "Lokal schreiben. Alte Entwürfe wiederfinden.",
-    "lead": "Plinth bearbeitet die Dateien in deinem Ordner. Schreiben und Suchen geht ohne Konto. Nutzungsstatistiken sind standardmäßig deaktiviert und erfordern deine Zustimmung. Absturzberichte werden nicht automatisch gesendet.",
+    "lead": "Plinth bearbeitet die Dateien in deinem Ordner. Schreiben und Suchen geht ohne Konto.",
     "tryConflict": "„Beide behalten“ testen",
     "details": "Dateischutz und Netzwerkzugriffe",
     "conflict": {

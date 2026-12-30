@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Je notities blijven in je eigen mappen.",
-    "lead": "Plinth schrijft naar de oorspronkelijke Markdown-bestanden. Instellingen en herstelkopieën blijven op je apparaat. Gebruiksstatistieken staan standaard uit en vereisen je toestemming. Crashrapporten worden nooit automatisch verzonden.",
+    "lead": "Plinth schrijft naar de oorspronkelijke Markdown-bestanden. Instellingen en herstelkopieën blijven op je apparaat. De desktopversie verstuurt standaard één keer per dag gebruiksstatistieken zonder de inhoud van je notities. Je kunt dit uitzetten via Instellingen → Over → Privacy. Crashrapporten worden nooit automatisch verzonden. Plinth v0.1.3 en eerdere versies versturen geen gebruiksstatistieken.",
     "networkSection": {
       "title": "Wanneer gaat Plinth online?",
       "bullets": [
+        {
+          "label": "Dagelijkse gebruiksstatistieken",
+          "detail": "Per UTC-dag wordt maximaal één rapport geaccepteerd. Als het versturen mislukt, kan Plinth het opnieuw proberen. Het rapport bevat de protocolversie, een willekeurige installatie-ID, de appversie en het distributiekanaal, het besturingssysteem, de processorarchitectuur, het installatietype, de interfacetaal en een tijdsinterval voor de opstartduur. Bestandspaden, bewerkingen, ingevoerde tekst en accountgegevens ontbreken."
+        },
+        {
+          "label": "Bewaartermijn en uitschakelen",
+          "detail": "De server zet de ID om in een label om actieve installaties en terugkerend gebruik op verschillende dagen te tellen. Gegevens met een label worden na 35 dagen in groepen verwijderd. Totalen kunnen langer bewaard blijven. Als je dit uitzet, verwijdert Plinth de lokale ID en annuleert het rapporten in de wachtrij. Lopende verzendingen kunnen nog worden voltooid. Eerder verstuurde rapporten worden hierdoor niet gewist."
+        },
         {
           "label": "Updates",
           "detail": "Zet periodieke controles uit in de instellingen.  config.json → \"update\": {\"autoCheck\": false}"
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Privacy en bestandsveiligheid",
     "title": "Bewaar je bestanden lokaal. Haal oude versies terug.",
-    "lead": "Plinth bewerkt de bestanden in je map. Je kunt schrijven en zoeken zonder account. Gebruiksstatistieken staan standaard uit en vereisen je toestemming. Crashrapporten worden nooit automatisch verzonden.",
+    "lead": "Plinth bewerkt de bestanden in je map. Je kunt schrijven en zoeken zonder account.",
     "tryConflict": "Probeer ‘Beide bewaren’",
     "details": "Bestandsbeveiliging en netwerkgebruik",
     "conflict": {

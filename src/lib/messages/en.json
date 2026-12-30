@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Your notes stay on your computer.",
-    "lead": "Plinth for desktop saves changes to your original Markdown files. Settings, recent files and recovery copies stay on your computer. Usage statistics are off by default and require your consent. Crash logs are never uploaded automatically. If you opt in under Settings → General → Privacy, Plinth sends a random installation ID, OS family, app version, UTC week, counts of active and editing days and a first-edit-week flag to our Cloudflare service. Reports exclude your files and location. Linkable labels expire after about ten weeks. Only aggregate counts are kept longer. Turning sharing off clears the local ID and pending reports.",
+    "lead": "Plinth for desktop saves changes to your original Markdown files. Settings, recent files and recovery copies stay on your computer. By default, desktop releases send usage statistics once a day, without any note content. Turn this off in Settings → About → Privacy. Crash logs are never uploaded automatically. Plinth v0.1.3 and earlier send no usage statistics.",
     "networkSection": {
       "title": "When does Plinth go online?",
       "bullets": [
+        {
+          "label": "Daily usage reports",
+          "detail": "Plinth sends at most one successful report per UTC day and may retry after a failure. Reports include the protocol version, a random installation ID, app version and channel, operating system, CPU architecture, installation type, interface language and a startup time range. They exclude file paths, editing activity, typed text and account details."
+        },
+        {
+          "label": "Retention and controls",
+          "detail": "The server converts the ID into a tag to count active installations and return visits across days. It deletes tagged records in batches after 35 days and may keep aggregate counts indefinitely. Cloudflare processes connection data such as IP addresses. The statistics database stores neither IP addresses nor raw IDs. Turning off Help Improve Plinth clears the local ID and cancels pending reports. Requests already in progress may finish, and previously submitted reports remain subject to the same retention period."
+        },
         {
           "label": "Update checks",
           "detail": "Builds with an update channel check periodically for new versions. Turn off automatic checks in Settings or set \"update\": {\"autoCheck\": false} in config.json."
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Privacy & file safety",
     "title": "Your files stay local. Earlier drafts stay within reach.",
-    "lead": "Plinth edits files in your folder. Write and search without an account. Usage statistics are off by default and require your consent. Crash logs are never uploaded automatically.",
+    "lead": "Plinth edits files in your folder. Write and search without an account.",
     "tryConflict": "Try “Keep both”",
     "details": "How Plinth protects files and uses the network",
     "conflict": {

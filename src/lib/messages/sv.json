@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Integritet",
     "title": "Anteckningarna stannar i dina mappar.",
-    "lead": "Plinth sparar ändringar i de ursprungliga Markdown-filerna. Inställningar och säkerhetskopior finns kvar på datorn. Användningsstatistik är avstängd som standard och kräver ditt samtycke. Kraschloggar skickas aldrig automatiskt.",
+    "lead": "Plinth sparar ändringar i de ursprungliga Markdown-filerna. Inställningar och säkerhetskopior finns kvar på datorn. Som standard skickar skrivbordsversionen användningsstatistik en gång om dagen utan innehållet i dina anteckningar. Du kan stänga av detta under Inställningar → Om → Integritet. Kraschloggar skickas aldrig automatiskt. Plinth v0.1.3 och tidigare versioner skickar ingen användningsstatistik.",
     "networkSection": {
       "title": "När ansluter Plinth till nätet?",
       "bullets": [
+        {
+          "label": "Daglig användningsstatistik",
+          "detail": "Högst en rapport per UTC-dygn tas emot. Om överföringen misslyckas kan Plinth försöka igen. Rapporten innehåller protokollversion, ett slumpmässigt installations-ID, appversion och distributionskanal, operativsystem, processorarkitektur, installationstyp, gränssnittsspråk och ett intervall för starttiden. Filsökvägar, redigeringar, inmatad text och kontouppgifter ingår inte."
+        },
+        {
+          "label": "Lagringstid och avstängning",
+          "detail": "Servern omvandlar ID:t till en etikett för att räkna aktiva installationer och återbesök över flera dagar. Poster med etikett raderas i omgångar efter 35 dagar. Summor kan sparas längre. När du stänger av statistiken tas det lokala ID:t bort och väntande rapporter avbryts. Pågående överföringar kan slutföras och redan skickade rapporter raderas inte av avstängningen."
+        },
         {
           "label": "Uppdateringar",
           "detail": "Stäng av regelbundna kontroller i inställningarna.  config.json → \"update\": {\"autoCheck\": false}"
@@ -534,7 +542,7 @@
   "protection": {
     "label": "Integritet och filskydd",
     "title": "Spara lokalt. Hitta tillbaka till tidigare utkast.",
-    "lead": "Plinth redigerar filerna direkt i din mapp. Skriv och sök utan konto. Användningsstatistik är avstängd som standard och kräver ditt samtycke. Kraschloggar skickas aldrig automatiskt.",
+    "lead": "Plinth redigerar filerna direkt i din mapp. Skriv och sök utan konto.",
     "tryConflict": "Prova ”Behåll båda”",
     "details": "Filskydd och nätverksåtkomst",
     "conflict": {
