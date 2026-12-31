@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Privacidad",
     "title": "Tus notas se quedan en tus carpetas.",
-    "lead": "Plinth guarda los cambios en los archivos Markdown originales. Los ajustes y las copias de recuperación se quedan en tu equipo. Las estadísticas de uso están desactivadas por defecto y requieren tu consentimiento. Los informes de fallos no se envían automáticamente.",
+    "lead": "Plinth guarda los cambios en los archivos Markdown originales. Los ajustes y las copias de recuperación se quedan en tu equipo. De forma predeterminada, la versión de escritorio envía estadísticas de uso una vez al día sin incluir el contenido de tus notas. Puedes desactivar el envío en Configuración → Acerca de → Privacidad. Los informes de fallos no se envían automáticamente. Plinth v0.1.3 y las versiones anteriores no envían estadísticas de uso.",
     "networkSection": {
       "title": "¿Cuándo se conecta Plinth?",
       "bullets": [
+        {
+          "label": "Estadísticas diarias",
+          "detail": "Se acepta un solo informe por día UTC. Si el envío falla, Plinth puede volver a intentarlo. El informe incluye la versión del protocolo, un identificador aleatorio de instalación, la versión y el canal de la aplicación, el sistema operativo, la arquitectura del procesador, el tipo de instalación, el idioma de la interfaz y un intervalo de tiempo de inicio. No incluye rutas de archivos, actividad de edición, texto introducido ni datos de la cuenta."
+        },
+        {
+          "label": "Conservación y desactivación",
+          "detail": "El servidor convierte el identificador en una etiqueta para contar las instalaciones activas y las visitas recurrentes en distintos días. Los registros con etiqueta se eliminan por lotes después de 35 días. Los totales pueden conservarse a largo plazo. Al desactivar el envío se borra el identificador local y se cancelan los informes pendientes. Los envíos en curso pueden completarse y los informes ya enviados no se eliminan al desactivar la opción."
+        },
         {
           "label": "Actualizaciones",
           "detail": "Desactiva la búsqueda periódica en los ajustes o en el archivo de configuración.  config.json → \"update\": {\"autoCheck\": false}"
@@ -628,7 +636,7 @@
   "protection": {
     "label": "Privacidad y seguridad",
     "title": "Tus archivos en tu equipo. Tus borradores a mano.",
-    "lead": "Plinth edita los archivos de tu carpeta. Puedes escribir y buscar sin cuenta. Las estadísticas de uso están desactivadas por defecto y requieren tu consentimiento. Los informes de fallos no se envían automáticamente.",
+    "lead": "Plinth edita los archivos de tu carpeta. Puedes escribir y buscar sin cuenta.",
     "tryConflict": "Probar «Conservar ambos»",
     "details": "Protección de archivos y uso de la red",
     "conflict": {

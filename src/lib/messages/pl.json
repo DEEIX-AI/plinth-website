@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Prywatność",
     "title": "Notatki zostają w Twoich folderach.",
-    "lead": "Plinth zapisuje zmiany w oryginalnych plikach Markdown. Ustawienia i kopie pozostają na komputerze. Statystyki użytkowania są domyślnie wyłączone i wymagają Twojej zgody. Raporty o awariach nie są wysyłane automatycznie.",
+    "lead": "Plinth zapisuje zmiany w oryginalnych plikach Markdown. Ustawienia i kopie pozostają na komputerze. Wersja komputerowa domyślnie wysyła statystyki użytkowania raz dziennie, bez treści notatek. Możesz to wyłączyć w sekcji Ustawienia → O aplikacji → Prywatność. Raporty o awariach nie są wysyłane automatycznie. Plinth w wersji v0.1.3 i wcześniejszych nie wysyła statystyk użytkowania.",
     "networkSection": {
       "title": "Kiedy Plinth łączy się z siecią?",
       "bullets": [
+        {
+          "label": "Dzienne statystyki użytkowania",
+          "detail": "Serwer przyjmuje najwyżej jeden raport na dobę według UTC. Po nieudanej próbie Plinth może ponowić wysyłkę. Raport zawiera wersję protokołu, losowy identyfikator instalacji, wersję i kanał dystrybucji aplikacji, system operacyjny, architekturę procesora, typ instalacji, język interfejsu i przedział czasu uruchamiania. Nie zawiera ścieżek plików, informacji o edycji, wpisanego tekstu ani danych konta."
+        },
+        {
+          "label": "Przechowywanie danych i wyłączanie statystyk",
+          "detail": "Serwer zamienia identyfikator na znacznik, aby zliczać aktywne instalacje i powroty w kolejnych dniach. Rekordy ze znacznikiem są usuwane partiami po 35 dniach. Dane zbiorcze mogą być przechowywane dłużej. Wyłączenie statystyk usuwa lokalny identyfikator i anuluje oczekujące raporty. Wysyłka w toku może się zakończyć, a wcześniej wysłane raporty nie są wtedy usuwane."
+        },
         {
           "label": "Aktualizacje",
           "detail": "Okresowe sprawdzanie aktualizacji można wyłączyć w ustawieniach.  config.json → \"update\": {\"autoCheck\": false}"
@@ -628,7 +636,7 @@
   "protection": {
     "label": "Prywatność i ochrona plików",
     "title": "Pisz lokalnie. Wracaj do wcześniejszych wersji.",
-    "lead": "Plinth edytuje pliki w Twoim folderze. Do pisania i wyszukiwania nie potrzeba konta. Statystyki użytkowania są domyślnie wyłączone i wymagają Twojej zgody. Raporty o awariach nie są wysyłane automatycznie.",
+    "lead": "Plinth edytuje pliki w Twoim folderze. Do pisania i wyszukiwania nie potrzeba konta.",
     "tryConflict": "Wypróbuj „Zachowaj obie”",
     "details": "Ochrona plików i połączenia sieciowe",
     "conflict": {

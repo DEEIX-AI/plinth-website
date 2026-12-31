@@ -292,10 +292,18 @@
   "privacy": {
     "eyebrow": "Confidentialité",
     "title": "Vos notes restent dans vos dossiers.",
-    "lead": "Plinth écrit dans les fichiers Markdown d’origine. Les réglages et copies de secours restent sur votre appareil. Les statistiques d’utilisation sont désactivées par défaut et nécessitent votre accord. Les rapports de plantage ne sont jamais envoyés automatiquement.",
+    "lead": "Plinth écrit dans les fichiers Markdown d’origine. Les réglages et copies de secours restent sur votre appareil. Par défaut, la version de bureau envoie des statistiques d’utilisation une fois par jour, sans le contenu de vos notes. Vous pouvez désactiver cet envoi dans Réglages → À propos → Confidentialité. Les rapports de plantage ne sont jamais envoyés automatiquement. Plinth v0.1.3 et les versions antérieures n’envoient aucune statistique d’utilisation.",
     "networkSection": {
       "title": "Quand Plinth se connecte-t-il ?",
       "bullets": [
+        {
+          "label": "Statistiques quotidiennes",
+          "detail": "Un seul rapport est accepté par jour UTC. En cas d’échec, Plinth peut réessayer. Le rapport contient la version du protocole, un identifiant d’installation aléatoire, la version et le canal de diffusion de l’application, le système, l’architecture du processeur, le type d’installation, la langue de l’interface et une plage de durées de démarrage. Il exclut les chemins de fichiers, les modifications, le texte saisi et les données de compte."
+        },
+        {
+          "label": "Conservation et désactivation",
+          "detail": "Le serveur transforme l’identifiant en une étiquette pour compter les installations actives et les retours d’un jour à l’autre. Les données associées à cette étiquette sont supprimées par lots après 35 jours. Les totaux peuvent être conservés à long terme. La désactivation efface l’identifiant local et annule les envois en attente. Les envois en cours peuvent aboutir et les rapports déjà transmis ne sont pas effacés par cette action."
+        },
         {
           "label": "Mises à jour",
           "detail": "Désactivez les vérifications périodiques dans les réglages ou dans le fichier de configuration.  config.json → \"update\": {\"autoCheck\": false}"
@@ -628,7 +636,7 @@
   "protection": {
     "label": "Confidentialité et sécurité",
     "title": "Gardez vos fichiers chez vous. Retrouvez vos brouillons.",
-    "lead": "Plinth modifie les fichiers de votre dossier. Vous pouvez écrire et chercher sans compte. Les statistiques d’utilisation sont désactivées par défaut et nécessitent votre accord. Les rapports de plantage ne sont jamais envoyés automatiquement.",
+    "lead": "Plinth modifie les fichiers de votre dossier. Vous pouvez écrire et chercher sans compte.",
     "tryConflict": "Essayer « Garder les deux »",
     "details": "Protection des fichiers et accès au réseau",
     "conflict": {

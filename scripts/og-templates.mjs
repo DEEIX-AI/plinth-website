@@ -401,8 +401,8 @@ export function renderSectionHtml(section, lang, { logoSvg }, { version }) {
       eyebrow: isZh ? "隐私与本机存储" : "PRIVACY & STORAGE",
       title: isZh ? `你的笔记，<br/>只留在本地。` : `Your notes stay<br/><em>on your disk.</em>`,
       lead: isZh
-        ? "明文 .md 文件保存在你选择的文件夹里。零遥测、无需账号、断网也能完整写作。"
-        : "Plain .md files in your own folder. Zero telemetry, no account, and fully offline.",
+        ? "无需账号，断网也能写作。每日使用统计不包含笔记内容，可在设置中关闭。"
+        : "Write offline without an account. Daily usage reports exclude note content. Turn them off in Settings.",
       foot: isZh ? "plinthwrite.com/zh/privacy" : "plinthwrite.com/privacy",
       assetKey: isZh ? "sc-source-zh" : "sc-source-en",
       cropSidebar: false,
