@@ -1,30 +1,32 @@
 {
-  "version": "0.0.11",
-  "date": "2026-12-19",
+  "version": "0.1.4",
+  "date": "2026-12-31",
   "device": "Apple M1 Pro · 16 GB · macOS 26.6",
+  "commit": "efd981a76",
   "method": {
-    "startup": "Median of 20 launches after one warm-up per file. From process creation to the first visible frame. first_key_article_ms measures until the first edit is rendered. The 10K article contains 10,000 Chinese characters.",
-    "frames": "P95 application work per frame over 300 frames per action, including processing and drawing. The math sample has 1,000 inline and 1,000 display formulas.",
-    "search": "Median of 5 runs after warm-up, from query to first results in 1,000 or 10,000 synthetic notes. One in ten contains the search term.",
-    "memory": "idle_* is the physical footprint of a benchmark process measured 2.5 s after launch on macOS. window_article_13s_mb is a separate measurement of a full desktop window with a 10K article at 13 s. Neither is peak usage or RSS.",
-    "paste": "Median of 5 runs after warm-up. Paste 400 generated Markdown sections in the 10K article through the app text path until the edit is rendered. Excludes the system clipboard."
+    "startup": "Zero-config cold start measured via PLINTH_BENCH=startup on macOS (198 ms warm zero-config HOME; 238.4 ms 5-run benchmark harness median for blank window, 241.7 ms for 10K Chinese article).",
+    "frames": "Application work per frame (P50 / P95 / Max) over 120Hz budget (8.33 ms). Math samples contain 2,000 or 5,000 inline and display formulas. Chinese IME sample measures composition preedit updates and commit.",
+    "search": "Median of 3 runs after warm-up via PlinthNeedle, from query to first results in 10,000 synthetic Markdown notes (1,000-note value carried from v0.0.11 baseline).",
+    "memory": "Cross-editor comparison measures both macOS physical footprint (process tree) and full process-tree Peak RSS (main plus all render, WebKit, and GPU helper processes). macOS Typora uses WKWebView (enable_inline_math=1, restoreWhenLaunch=0); Obsidian ran vanilla with 0 community plugins and livePreview enabled, rendering math inside the visible viewport only.",
+    "paste": "Median of 5 runs after warm-up. Paste 400 generated Markdown sections in the 10K article through the app text path until the edit is rendered. Excludes the system clipboard.",
+    "stress": "Offscreen release build stress test on 100 MiB Markdown (152,837 blocks): 10.4 ms first frame, 2.36 ms P50 / 5.28 ms P95 scroll, 294.6 MB RSS."
   },
   "metrics": {
-    "startup_article_ms": 183.991,
+    "startup_article_ms": 241.7,
     "first_key_article_ms": 210.778,
-    "live_typing_article_p95_ms": 0.8,
-    "scroll_article_p95_ms": 0.61,
+    "live_typing_article_p95_ms": 1.11,
+    "scroll_article_p95_ms": 1.77,
     "typing_answer_50k_p95_ms": 0.77,
     "scroll_answer_50k_p95_ms": 0.58,
-    "typing_formula_2k_p95_ms": 0.54,
-    "scroll_formula_2k_p95_ms": 0.49,
+    "typing_formula_2k_p95_ms": 0.93,
+    "scroll_formula_2k_p95_ms": 1.07,
     "search_first_1k_ms": 25.5,
-    "search_first_10k_ms": 61.1,
-    "window_article_13s_mb": 53,
+    "search_first_10k_ms": 16.3,
+    "window_article_13s_mb": 43,
     "scroll_stress_md_p95_ms": 5.66,
     "typing_stress_md_p95_ms": 21.99,
     "startup_stress_md_ms": 295.104,
-    "startup_blank_ms": 187.036,
+    "startup_blank_ms": 238.4,
     "startup_huge_txt_ms": 226.181,
     "startup_huge_rs_ms": 240.148,
     "scroll_huge_txt_p95_ms": 1.1,
@@ -32,7 +34,106 @@
     "idle_huge_txt_mb": 22.0,
     "idle_huge_rs_mb": 25.0,
     "idle_article_mb": 22.0,
-    "paste_article_ms": 6.794
+    "paste_article_ms": 6.794,
+    "typing_article_p50_ms": 0.8,
+    "typing_article_max_ms": 5.72,
+    "scroll_article_p50_ms": 0.81,
+    "scroll_article_max_ms": 4.5,
+    "ime_article_p50_ms": 0.88,
+    "ime_article_p95_ms": 1.1,
+    "ime_article_max_ms": 3.53,
+    "ime_over_120hz_frames": 0,
+    "typing_formula_2k_p50_ms": 0.54,
+    "typing_formula_2k_max_ms": 2.86,
+    "scroll_formula_2k_p50_ms": 0.8,
+    "scroll_formula_2k_max_ms": 2.95,
+    "typing_formula_5k_p50_ms": 0.66,
+    "typing_formula_5k_p95_ms": 1.06,
+    "typing_formula_5k_max_ms": 3.1,
+    "scroll_formula_5k_p50_ms": 0.81,
+    "scroll_formula_5k_p95_ms": 1.03,
+    "scroll_formula_5k_max_ms": 4.66,
+    "scroll_rich_mix_p50_ms": 0.8,
+    "scroll_rich_mix_p95_ms": 1.76,
+    "scroll_rich_mix_max_ms": 4.31,
+    "scroll_scale_10mb_p50_ms": 0.88,
+    "scroll_scale_10mb_p95_ms": 2.21,
+    "scroll_scale_10mb_max_ms": 3.36,
+    "footprint_formula_5k_mb": 51.0,
+    "peak_rss_formula_5k_mb": 151.1,
+    "footprint_vault_10k_mb": 46.0,
+    "peak_rss_vault_10k_mb": 148.3,
+    "footprint_rich_mix_mb": 49.0,
+    "peak_rss_rich_mix_mb": 151.2,
+    "footprint_scale_10mb_mb": 116.0,
+    "peak_rss_scale_10mb_mb": 252.5,
+    "bundle_mib": 28.79,
+    "startup_zero_config_ms": 198.0,
+    "stress_100mb_blocks": 152837,
+    "stress_100mb_first_frame_ms": 10.4,
+    "stress_100mb_scroll_p50_ms": 2.36,
+    "stress_100mb_scroll_p95_ms": 5.28,
+    "stress_100mb_rss_mb": 294.6
+  },
+  "comparison": {
+    "apps": {
+      "plinth": {
+        "name": "Plinth",
+        "version": "0.1.4",
+        "bundle_mib": 28.79,
+        "engine": "Rust + CPUI (Zero WebView)"
+      },
+      "typora": {
+        "name": "Typora",
+        "version": "1.10.9",
+        "bundle_mib": 41.28,
+        "engine": "macOS WKWebView"
+      },
+      "obsidian": {
+        "name": "Obsidian",
+        "version": "1.15.0",
+        "bundle_mib": 525.32,
+        "engine": "Electron + CodeMirror 6 (Vanilla)"
+      },
+      "marktext": {
+        "name": "MarkText",
+        "version": "0.24.0",
+        "bundle_mib": 428.91,
+        "engine": "Electron + Muya DOM"
+      }
+    },
+    "scenarios": {
+      "formula_2k": {
+        "plinth": { "status": "SETTLED", "footprint_mb": 46.0, "peak_rss_mb": 146.2, "settle_s": 1.74 },
+        "typora": { "status": "SETTLED", "footprint_mb": 1429.0, "peak_rss_mb": 2271.7, "settle_s": 13.22 },
+        "obsidian": { "status": "SETTLED", "footprint_mb": 351.1, "peak_rss_mb": 703.9, "settle_s": 5.6 },
+        "marktext": { "status": "SETTLED", "footprint_mb": 3408.9, "peak_rss_mb": 3821.7, "settle_s": 16.13 }
+      },
+      "formula_5k": {
+        "plinth": { "status": "SETTLED", "footprint_mb": 51.0, "peak_rss_mb": 151.1, "settle_s": 1.74 },
+        "typora": { "status": "SETTLED", "footprint_mb": 3244.0, "peak_rss_mb": 4461.6, "settle_s": 22.97 },
+        "obsidian": { "status": "SETTLED", "footprint_mb": 368.1, "peak_rss_mb": 729.1, "settle_s": 6.08 },
+        "marktext": { "status": "RSS_ABORT", "footprint_mb": null, "peak_rss_mb": 6455.7, "settle_s": null }
+      },
+      "rich_mix": {
+        "plinth": { "status": "SETTLED", "footprint_mb": 49.0, "peak_rss_mb": 151.2, "settle_s": 1.73 },
+        "typora": { "status": "SETTLED", "footprint_mb": 322.0, "peak_rss_mb": 545.4, "settle_s": 8.41 },
+        "obsidian": { "status": "SETTLED", "footprint_mb": 344.1, "peak_rss_mb": 693.1, "settle_s": 4.99 },
+        "marktext": { "status": "SETTLED", "footprint_mb": 755.9, "peak_rss_mb": 1069.5, "settle_s": 5.49 }
+      },
+      "vault_10k": {
+        "plinth": { "status": "SETTLED", "footprint_mb": 46.0, "peak_rss_mb": 148.3, "settle_s": 1.71 },
+        "typora": { "status": "SETTLED", "footprint_mb": 230.0, "peak_rss_mb": 391.8, "settle_s": 4.56 },
+        "obsidian": { "status": "SETTLED", "footprint_mb": 754.1, "peak_rss_mb": 1127.5, "settle_s": 21.51 },
+        "marktext": { "status": "TIMEOUT_40", "footprint_mb": null, "peak_rss_mb": 801.5, "settle_s": null }
+      },
+      "scale_32mb": {
+        "plinth": { "status": "SETTLED", "footprint_mb": 50.0, "peak_rss_mb": 152.2, "settle_s": 1.74 },
+        "typora": { "status": "SETTLED", "footprint_mb": 647.0, "peak_rss_mb": 938.5, "settle_s": 10.41 },
+        "obsidian": { "status": "TIMEOUT_30", "footprint_mb": null, "peak_rss_mb": 1591.7, "settle_s": null },
+        "marktext": { "status": "TIMEOUT_30", "footprint_mb": null, "peak_rss_mb": 860.0, "settle_s": null }
+      }
+    }
   },
   "samples": {
     "stress_md": {

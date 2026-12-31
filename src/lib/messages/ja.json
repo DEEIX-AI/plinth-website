@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "書くそばから整う Markdown。",
-    "lead": "長い原稿もメモの検索も Plinth で。アカウントなしでローカルの .md ファイルをオフライン編集できます。",
+    "lead": "Rust 製のネイティブ Markdown エディタ。WebView ゼロ、オフライン数式・図表、10,000 ノートを即座に検索。アカウント不要。",
     "languagePrivacy": "このサイトは、選択した言語と言語の提案を閉じたことをブラウザに記録します。",
     "tour": "デモ",
     "features": "機能",
@@ -477,7 +477,12 @@
       "privacyDesc": "保存場所と通信ポリシー",
       "faqDesc": "よくある質問"
     },
-    "themeBuilder": "テーマビルダー"
+    "themeBuilder": "テーマビルダー",
+    "liveHints": [
+      "## を入力してジャンプなし見出し",
+      "⌘ / で Markdown ソースに切替",
+      "数式と表をクリックして直接編集"
+    ]
   },
   "performance": {
     "label": "パフォーマンス",
@@ -529,7 +534,96 @@
     "downloadSaved": "ダウンロード量が {value} 減少",
     "more": "{value} 増加",
     "equal": "同じ値",
-    "bundled": "WebView の例ではランタイムを同梱しています。"
+    "bundled": "WebView の例ではランタイムを同梱しています。",
+    "homeTitle": "約束ではなく、実測値。",
+    "homeLead": "Apple M1 Pro 上で Typora・Obsidian・MarkText と正面比較。まずは 4 つの要点、下で全 6 項目と 120Hz フレーム詳細を展開できます。",
+    "cards": {
+      "math": {
+        "label": "LaTeX 数式 5,000 個",
+        "badge": "メモリ 63× 削減",
+        "detail": "オフライン数式 · 入力 P50 0.66 ms · Typora 3.24 GB / MarkText OOM"
+      },
+      "vault": {
+        "label": "10,000 ノート保管庫",
+        "badge": "メモリ 16× 削減",
+        "detail": "全文・ピンイン即検索 · 46 MB · Obsidian 754 MB / 21.5 s"
+      },
+      "ime": {
+        "label": "120Hz ライブ編集",
+        "badge": "ドロップ 0 フレーム",
+        "detail": "中国語 IME & 10K 記事 · 8.33 ms 予算の約 1/9"
+      },
+      "scale": {
+        "label": "ネイティブ容量と 100 MiB",
+        "badge": "容量 18× 小型",
+        "detail": "macOS DMG（本体 28.8 MiB）· 100 MiB 初回フレーム 10.4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "全ベンチマークを展開（6 項目 + 120Hz）",
+      "collapse": "詳細ベンチマークを閉じる"
+    },
+    "battles": {
+      "title": "6 つの直接比較",
+      "subtitle": "macOS 物理フットプリント · プロセスツリー Peak RSS",
+      "multipliers": {
+        "math5k": "63× 省メモリ",
+        "math2k": "31× 省メモリ",
+        "vault10k": "16× 省メモリ",
+        "richMix": "6.6× 省メモリ",
+        "scale32mb": "13× 省メモリ",
+        "bundle": "18× 小型"
+      },
+      "rows": {
+        "math5k": "LaTeX 数式 5,000 個",
+        "math2k": "LaTeX 数式 2,000 個",
+        "vault10k": "10,000 ノート保管庫",
+        "richMix": "複合文書（図 30・表・画像 50・コード 50）",
+        "scale32mb": "32 MiB 大型 Markdown",
+        "bundle": "アプリ容量（macOS .app）"
+      },
+      "rssAbort": "RSS 上限中止",
+      "timeout30": "タイムアウト > 30 s",
+      "timeout40": "タイムアウト > 40 s",
+      "footnote": "計測環境：Apple M1 Pro · 16 GB · macOS 26.6（Plinth 0.1.4 efd981a76）。バーは macOS 物理フットプリント比、小字はプロセスツリー全体の Peak RSS。macOS 版 Typora は WKWebView（enable_inline_math=1, restoreWhenLaunch=0）、Windows/Linux 版は Electron。¹ Obsidian は素の構成（プラグイン 0、livePreview 有効）で可視領域内の数式のみ描画。² Plinth は 32 MiB 超で大ファイルモードに移行。10 MiB フルライブプレビュー時はフットプリント 116 MB（Peak RSS 253 MB）。"
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz フレーム遅延と極限テスト",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · 予算 8.33 ms",
+      "workload": "ワークロード",
+      "budgetCol": "120Hz 予算占有率",
+      "rows": {
+        "articleType": "10K 中国語 WYSIWYG 入力",
+        "ime": "10K 中国語 IME 変換・確定",
+        "formula5kType": "5,000 LaTeX 数式 入力",
+        "formula5kScroll": "5,000 LaTeX 数式 スクロール",
+        "richMixScroll": "複合文書スクロール",
+        "scale10mbScroll": "10 MiB Markdown スクロール"
+      },
+      "strip": [
+        {
+          "label": "ゼロ設定コールドスタート",
+          "value": "198 ms",
+          "detail": "5 回計測の中央値 238 ms"
+        },
+        {
+          "label": "100 MiB 極限テスト",
+          "value": "10.4 ms",
+          "detail": "152,837 ブロック · 2.36 ms P50 · 295 MB RSS"
+        },
+        {
+          "label": "10,000 ノート検索",
+          "value": "16.3 ms",
+          "detail": "全文・ピンイン初回結果"
+        },
+        {
+          "label": "アーキテクチャ",
+          "value": "1 プロセス",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "プライバシーとファイル保護",
@@ -799,6 +893,26 @@
       {
         "question": "Rust は必要ですか？",
         "answer": "いいえ。テンプレートと Python 3.11+ で検証・パッケージ化して投稿できます。"
+      }
+    ]
+  },
+  "migration": {
+    "label": "ロックインなし",
+    "title": "既存フォルダをそのまま開く。",
+    "lead": "インポートや変換は不要です。.md ファイル、添付フォルダ、Git 履歴をそのまま使えます。",
+    "guide": "移行ガイド",
+    "cards": [
+      {
+        "title": "Typora から",
+        "body": "${filename}.assets を含む相対画像パス、オフライン LaTeX 数式、Mermaid 図、Web からの Markdown 貼り付けに対応。"
+      },
+      {
+        "title": "Obsidian から",
+        "body": "[[WikiLinks]]、バックリンク、![[埋め込み]]、YAML プロパティ、Callout にネイティブ対応。隠し設定フォルダも作りません。"
+      },
+      {
+        "title": "MarkText・通常フォルダから",
+        "body": "標準の .md ファイルを直接編集。ライブ・ソース・分割で Undo を共有し、ローカル履歴と競合比較を内蔵。"
       }
     ]
   }

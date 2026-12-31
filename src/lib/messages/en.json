@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown,\ntypeset as you type.",
-    "lead": "Write long drafts and search local .md files in Plinth. No account or connection needed.",
+    "lead": "A native Rust Markdown editor — zero WebView, offline LaTeX & Mermaid, instant local .md search. No account needed.",
     "languagePrivacy": "This website saves your language choice and dismissed language prompts in this browser.",
     "tour": "Product tour",
     "features": "Features",
@@ -477,7 +477,12 @@
       "privacyDesc": "Local storage paths and network policy",
       "faqDesc": "Common questions about Plinth"
     },
-    "themeBuilder": "Theme Builder"
+    "themeBuilder": "Theme Builder",
+    "liveHints": [
+      "Type ## for zero-jump headings",
+      "Press ⌘ / for raw Markdown",
+      "Click equations & tables to edit"
+    ]
   },
   "performance": {
     "label": "Performance",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} less to download",
     "more": "{value} more",
     "equal": "Same value",
-    "bundled": "The WebView installer example includes a bundled runtime."
+    "bundled": "The WebView installer example includes a bundled runtime.",
+    "homeTitle": "Measured, not promised.",
+    "homeLead": "Head-to-head on Apple M1 Pro against Typora, Obsidian, and MarkText. Clear headline wins at a glance — expand below for every scenario and 120Hz frame latency.",
+    "cards": {
+      "math": {
+        "label": "5,000 LaTeX formulas",
+        "badge": "63× less RAM",
+        "detail": "Offline math · 0.66 ms P50 typing · vs 3.24 GB Typora, MarkText OOM"
+      },
+      "vault": {
+        "label": "10,000 notes vault",
+        "badge": "16× less RAM",
+        "detail": "First full-text & Pinyin hit · 46 MB RAM · vs 754 MB / 21.5 s Obsidian"
+      },
+      "ime": {
+        "label": "120Hz live editing",
+        "badge": "0 dropped frames",
+        "detail": "Chinese IME & 10K-word WYSIWYG · 9× under the 8.33 ms budget"
+      },
+      "scale": {
+        "label": "Native size & 100 MiB",
+        "badge": "18× smaller app",
+        "detail": "macOS DMG (28.8 MiB app) · 100 MiB Markdown first frame in 10.4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "Expand full benchmarks (6 battles + 120Hz)",
+      "collapse": "Hide full benchmarks"
+    },
+    "battles": {
+      "title": "Head-to-head comparison",
+      "subtitle": "macOS physical footprint · Peak RSS (full process tree)",
+      "multipliers": {
+        "math5k": "63× less RAM",
+        "math2k": "31× less RAM",
+        "vault10k": "16× less RAM",
+        "richMix": "6.6× less RAM",
+        "scale32mb": "13× less RAM",
+        "bundle": "18× smaller"
+      },
+      "rows": {
+        "math5k": "5,000 LaTeX formulas",
+        "math2k": "2,000 LaTeX formulas",
+        "vault10k": "10,000 notes local vault",
+        "richMix": "Rich content mix (diagrams, table, images)",
+        "scale32mb": "32 MiB large Markdown",
+        "bundle": "App bundle size (macOS .app)"
+      },
+      "rssAbort": "RSS abort",
+      "timeout30": "Timeout > 30 s",
+      "timeout40": "Timeout > 40 s",
+      "footnote": "Measured on Apple M1 Pro · 16 GB · macOS 26.6 (Plinth 0.1.4 commit efd981a76). Bars compare macOS physical footprint; Peak RSS sums the main process plus all render, WebKit, and GPU helpers. macOS Typora uses WKWebView (enable_inline_math=1, restoreWhenLaunch=0); Windows/Linux Typora uses Electron. ¹ Obsidian ran vanilla (0 community plugins, livePreview on) and renders math only inside the visible viewport. ² Plinth enters large-file mode above 32 MiB; at 10 MiB full live preview it uses 116 MB footprint (253 MB Peak RSS)."
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz frame latency & extreme scale",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · 8.33 ms budget",
+      "workload": "Workload",
+      "budgetCol": "120Hz budget (8.33 ms)",
+      "rows": {
+        "articleType": "10K Chinese WYSIWYG typing",
+        "ime": "10K Chinese IME composition & commit",
+        "formula5kType": "5,000 LaTeX formulas typing",
+        "formula5kScroll": "5,000 LaTeX formulas scrolling",
+        "richMixScroll": "Rich content mix scrolling",
+        "scale10mbScroll": "10 MiB Markdown scrolling"
+      },
+      "strip": [
+        {
+          "label": "Zero-config cold start",
+          "value": "198 ms",
+          "detail": "238 ms 5-run harness median"
+        },
+        {
+          "label": "100 MiB stress test",
+          "value": "10.4 ms",
+          "detail": "152,837 blocks · 2.36 ms P50 scroll · 295 MB RSS"
+        },
+        {
+          "label": "10,000-note search",
+          "value": "16.3 ms",
+          "detail": "First full-text & Pinyin result"
+        },
+        {
+          "label": "Runtime architecture",
+          "value": "1 process",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "Privacy & file safety",
@@ -799,6 +893,26 @@
       {
         "question": "Do I need Rust to build an extension?",
         "answer": "No. Start from the starter templates in plinth-extensions, validate and pack locally with Python 3.11+, publish the .zip on GitHub Releases, and open a pull request to add your registry entry."
+      }
+    ]
+  },
+  "migration": {
+    "label": "Zero lock-in",
+    "title": "Open your existing folder as-is.",
+    "lead": "No database import or export step. Keep your .md files, attachments, and Git history right where they live.",
+    "guide": "Migration guide",
+    "cards": [
+      {
+        "title": "From Typora",
+        "body": "Keep relative image paths including ${filename}.assets, offline LaTeX equations, Mermaid diagrams, and paste-as-Markdown from web pages."
+      },
+      {
+        "title": "From Obsidian",
+        "body": "Native [[WikiLinks]], backlinks, ![[embeds]], YAML front matter properties, and Callouts — without creating hidden config folders."
+      },
+      {
+        "title": "From MarkText & plain folders",
+        "body": "Direct editing on standard .md files with shared Undo across live, source, and split views, plus built-in local history and conflict checks."
       }
     ]
   }

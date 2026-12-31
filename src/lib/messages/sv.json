@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown som formateras medan du skriver.",
-    "lead": "Skriv långa utkast och sök i lokala .md-filer med Plinth. Det fungerar offline och utan konto.",
+    "lead": "Nativ Markdown-redigerare i Rust — utan WebView, offline LaTeX och Mermaid, snabb lokal sökning.",
     "languagePrivacy": "Webbplatsen sparar ditt språkval och om du stängt språkförslaget i webbläsaren.",
     "tour": "Visning",
     "features": "Funktioner",
@@ -477,7 +477,12 @@
       "privacyDesc": "Lokal lagring och nätverk",
       "faqDesc": "Vanliga frågor"
     },
-    "themeBuilder": "Temabyggare"
+    "themeBuilder": "Temabyggare",
+    "liveHints": [
+      "Skriv ## utan hopp i layouten",
+      "Tryck ⌘ / för Markdown-källkod",
+      "Klicka på formler och tabeller"
+    ]
   },
   "performance": {
     "label": "Prestanda",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} mindre att hämta",
     "more": "{value} mer",
     "equal": "Samma värde",
-    "bundled": "Installationsfilen i WebView-exemplet innehåller körmiljön."
+    "bundled": "Installationsfilen i WebView-exemplet innehåller körmiljön.",
+    "homeTitle": "Uppmätt, inte utlovat.",
+    "homeLead": "Direkt jämförelse på Apple M1 Pro mot Typora, Obsidian och MarkText. De största vinsterna i korthet — alla 6 tester och 120Hz-data direkt nedanför.",
+    "cards": {
+      "math": {
+        "label": "5 000 LaTeX-formler",
+        "badge": "63× mindre RAM",
+        "detail": "Offline-matte · 0,66 ms P50 · vs 3,24 GB Typora, MarkText OOM"
+      },
+      "vault": {
+        "label": "10 000 anteckningar",
+        "badge": "16× mindre RAM",
+        "detail": "Första fulltextträffen · 46 MB RAM · vs 754 MB / 21,5 s Obsidian"
+      },
+      "ime": {
+        "label": "120Hz live-redigering",
+        "badge": "0 tappade bildrutor",
+        "detail": "Kinesisk IME & 10K WYSIWYG · 9× under budgeten på 8,33 ms"
+      },
+      "scale": {
+        "label": "Storlek & 100 MiB",
+        "badge": "18× mindre app",
+        "detail": "macOS DMG (28,8 MiB app) · 100 MiB Markdown första bildruta på 10,4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 mot Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "Visa alla tester (6 + 120Hz)",
+      "collapse": "Dölj fullständiga tester"
+    },
+    "battles": {
+      "title": "Direkt jämförelse (6 scenarier)",
+      "subtitle": "macOS fysisk footprint · Peak RSS (hela processträdet)",
+      "multipliers": {
+        "math5k": "63× mindre RAM",
+        "math2k": "31× mindre RAM",
+        "vault10k": "16× mindre RAM",
+        "richMix": "6,6× mindre RAM",
+        "scale32mb": "13× mindre RAM",
+        "bundle": "18× mindre"
+      },
+      "rows": {
+        "math5k": "5 000 LaTeX-formler",
+        "math2k": "2 000 LaTeX-formler",
+        "vault10k": "Lokal mapp med 10 000 anteckningar",
+        "richMix": "Blandat innehåll (diagram, tabell, bilder)",
+        "scale32mb": "Stor 32 MiB Markdown",
+        "bundle": "Appstorlek (macOS .app)"
+      },
+      "rssAbort": "Avbruten (RSS)",
+      "timeout30": "Timeout > 30 s",
+      "timeout40": "Timeout > 40 s",
+      "footnote": "Uppmätt på Apple M1 Pro · 16 GB · macOS 26.6 (Plinth 0.1.4 commit efd981a76). Staplarna visar macOS fysiska footprint; Peak RSS summerar huvudprocessen plus alla renderings-, WebKit- och GPU-processer. macOS Typora använder WKWebView; Windows/Linux använder Electron. ¹ Obsidian kördes utan tillägg (livePreview på) och renderar bara synliga formler. ² Över 32 MiB växlar Plinth till storfilsläge; vid 10 MiB full liveförhandsvisning används 116 MB (253 MB Peak RSS)."
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz-latens & extremtest",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · budget 8,33 ms",
+      "workload": "Arbetslast",
+      "budgetCol": "120Hz-budget (8,33 ms)",
+      "rows": {
+        "articleType": "10K kinesisk WYSIWYG-skrivning",
+        "ime": "10K kinesisk IME-inmatning",
+        "formula5kType": "5 000 LaTeX-formler skrivning",
+        "formula5kScroll": "5 000 LaTeX-formler scrollning",
+        "richMixScroll": "Blandat innehåll scrollning",
+        "scale10mbScroll": "10 MiB Markdown scrollning"
+      },
+      "strip": [
+        {
+          "label": "Kallstart utan config",
+          "value": "198 ms",
+          "detail": "238 ms median över 5 starter"
+        },
+        {
+          "label": "100 MiB extremtest",
+          "value": "10,4 ms",
+          "detail": "152 837 block · 2,36 ms P50 · 295 MB RSS"
+        },
+        {
+          "label": "Sök i 10 000 anteckningar",
+          "value": "16,3 ms",
+          "detail": "Första fulltextträffen"
+        },
+        {
+          "label": "Arkitektur",
+          "value": "1 process",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "Integritet och filskydd",
@@ -799,6 +893,26 @@
       {
         "question": "Behöver jag Rust?",
         "answer": "Nej, mallarna och Python 3.11+ räcker."
+      }
+    ]
+  },
+  "migration": {
+    "label": "Ingen inlåsning",
+    "title": "Öppna din befintliga mapp som den är.",
+    "lead": "Ingen import eller export behövs. Dina .md-filer, bilagor och Git-historik ligger kvar.",
+    "guide": "Migreringsguide",
+    "cards": [
+      {
+        "title": "Från Typora",
+        "body": "Behåller relativa bildsökvägar inkl. ${filename}.assets, offline-LaTeX, Mermaid-diagram och ren inklistring från webben till Markdown."
+      },
+      {
+        "title": "Från Obsidian",
+        "body": "Inbyggda [[WikiLinks]], bakåtlänkar, ![[inbäddningar]], YAML-egenskaper och Callouts utan dolda konfigurationsmappar."
+      },
+      {
+        "title": "Från MarkText & mappar",
+        "body": "Direkt redigering av vanliga .md-filer med delad ångra-historik mellan live-, käll- och delad vy samt lokal historik och konfliktkontroll."
       }
     ]
   }
