@@ -211,6 +211,11 @@ export function register_font(role: string, bytes: Uint8Array | number[]): void;
  */
 export function register_font_family(family: string, bytes: Uint8Array | number[], monospace: boolean, serif: boolean, cjk: boolean): void;
 
+/**
+ * 返回当前引擎支持的主题颜色控件目录。
+ */
+export function theme_color_fields_json(): string;
+
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
@@ -254,8 +259,9 @@ export interface InitOutput {
     readonly plinthwasm_wheel: (a: number, b: number, c: number) => number;
     readonly register_font: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly register_font_family: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
-    readonly __wasm_bindgen_func_elem_29819: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_13158: (a: number, b: number, c: any) => void;
+    readonly theme_color_fields_json: (a: number) => void;
+    readonly __wasm_bindgen_func_elem_30971: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_13782: (a: number, b: number, c: any) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
