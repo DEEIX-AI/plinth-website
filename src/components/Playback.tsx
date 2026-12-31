@@ -113,6 +113,11 @@ export function EditorDialog({
           <X size={18} />
         </button>
       </div>
+      <ul className="playground-hints" aria-label={m.ui.liveTitle}>
+        {m.ui.liveHints.map((hint, idx) => (
+          <li key={idx}>{hint}</li>
+        ))}
+      </ul>
       <div className="playground-viewport">
         {workspace && (
           <Suspense fallback={null}>

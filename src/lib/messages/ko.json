@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "쓰는 대로 정리되는 Markdown.",
-    "lead": "Plinth에서 긴 글을 쓰고 메모를 검색하세요. 로그인 없이 오프라인에서도 로컬 .md 파일을 편집할 수 있습니다.",
+    "lead": "Rust로 만든 네이티브 Markdown 편집기. WebView 제로, 오프라인 수식·다이어그램, 10,000개 로컬 .md 노트 즉시 검색.",
     "languagePrivacy": "이 사이트는 선택한 언어와 언어 제안을 닫은 기록을 브라우저에 저장합니다.",
     "tour": "제품 둘러보기",
     "features": "기능",
@@ -477,7 +477,12 @@
       "privacyDesc": "로컬 저장 경로 및 네트워크 정책",
       "faqDesc": "자주 묻는 질문"
     },
-    "themeBuilder": "테마 빌더"
+    "themeBuilder": "테마 빌더",
+    "liveHints": [
+      "## 입력으로 점프 없는 제목 서식",
+      "⌘ / 로 Markdown 소스 전환",
+      "수식·표를 클릭해 바로 편집"
+    ]
   },
   "performance": {
     "label": "성능 비교",
@@ -529,7 +534,96 @@
     "downloadSaved": "다운로드 {value} 절약",
     "more": "{value} 증가",
     "equal": "동일",
-    "bundled": "WebView 설치 파일은 런타임을 포함하는 예시입니다."
+    "bundled": "WebView 설치 파일은 런타임을 포함하는 예시입니다.",
+    "homeTitle": "약속이 아닌 실측 데이터.",
+    "homeLead": "Apple M1 Pro에서 Typora, Obsidian, MarkText와 정면 비교했습니다. 핵심 4가지를 먼저 보고 아래에서 전체 6개 항목과 120Hz 지표를 펼쳐 보세요.",
+    "cards": {
+      "math": {
+        "label": "LaTeX 수식 5,000개",
+        "badge": "메모리 63× 절감",
+        "detail": "오프라인 수식 · 입력 P50 0.66 ms · Typora 3.24 GB / MarkText OOM"
+      },
+      "vault": {
+        "label": "10,000개 노트 보관소",
+        "badge": "메모리 16× 절감",
+        "detail": "전문·병음 즉시 검색 · 46 MB · Obsidian 754 MB / 21.5 s"
+      },
+      "ime": {
+        "label": "120Hz 실시간 편집",
+        "badge": "드롭 0프레임",
+        "detail": "중국어 IME & 10K 문서 · 8.33 ms 예산의 1/9 수준"
+      },
+      "scale": {
+        "label": "네이티브 용량 & 100 MiB",
+        "badge": "앱 크기 18× 소형",
+        "detail": "macOS DMG(28.8 MiB 앱) · 100 MiB 첫 프레임 10.4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "전체 벤치마크 펼치기 (6개 비교 + 120Hz)",
+      "collapse": "상세 벤치마크 접기"
+    },
+    "battles": {
+      "title": "6개 항목 정면 비교",
+      "subtitle": "macOS 물리 풋프린트 · 전체 프로세스 트리 Peak RSS",
+      "multipliers": {
+        "math5k": "63× 절감",
+        "math2k": "31× 절감",
+        "vault10k": "16× 절감",
+        "richMix": "6.6× 절감",
+        "scale32mb": "13× 절감",
+        "bundle": "18× 소형"
+      },
+      "rows": {
+        "math5k": "LaTeX 수식 5,000개",
+        "math2k": "LaTeX 수식 2,000개",
+        "vault10k": "10,000개 노트 보관소",
+        "richMix": "복합 문서(차트 30·표·이미지 50·코드 50)",
+        "scale32mb": "32 MiB 대용량 Markdown",
+        "bundle": "앱 번들 크기(macOS .app)"
+      },
+      "rssAbort": "RSS 초과 중단",
+      "timeout30": "시간 초과 > 30 s",
+      "timeout40": "시간 초과 > 40 s",
+      "footnote": "측정 환경: Apple M1 Pro · 16 GB · macOS 26.6 (Plinth 0.1.4 efd981a76). 막대는 macOS 물리 풋프린트 비율이며 보조 숫자는 전체 프로세스 트리 Peak RSS입니다. macOS Typora는 WKWebView(enable_inline_math=1, restoreWhenLaunch=0), Windows/Linux 버전은 Electron을 사용합니다. ¹ Obsidian은 기본 상태(플러그인 0, livePreview)로 보이는 영역의 수식만 렌더링합니다. ² Plinth는 32 MiB 초과 시 대용량 모드로 전환되며 10 MiB 전체 미리보기에서는 풋프린트 116 MB(Peak RSS 253 MB)입니다."
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz 프레임 지연 & 극한 테스트",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · 예산 8.33 ms",
+      "workload": "시나리오",
+      "budgetCol": "120Hz 예산 대비",
+      "rows": {
+        "articleType": "10K 중국어 WYSIWYG 입력",
+        "ime": "10K 중국어 IME 조합·확정",
+        "formula5kType": "5,000 LaTeX 수식 입력",
+        "formula5kScroll": "5,000 LaTeX 수식 스크롤",
+        "richMixScroll": "복합 문서 스크롤",
+        "scale10mbScroll": "10 MiB Markdown 스크롤"
+      },
+      "strip": [
+        {
+          "label": "무설정 콜드 스타트",
+          "value": "198 ms",
+          "detail": "5회 측정 중앙값 238 ms"
+        },
+        {
+          "label": "100 MiB 극한 테스트",
+          "value": "10.4 ms",
+          "detail": "152,837 블록 · 스크롤 P50 2.36 ms · RSS 295 MB"
+        },
+        {
+          "label": "10,000개 노트 검색",
+          "value": "16.3 ms",
+          "detail": "전문·병음 첫 결과"
+        },
+        {
+          "label": "런타임 구조",
+          "value": "1개 프로세스",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "개인정보 및 파일 보호",
@@ -799,6 +893,26 @@
       {
         "question": "Rust가 필요한가요?",
         "answer": "아니요. 템플릿과 Python 3.11+로 검증·패키징한 뒤 PR을 보낼 수 있습니다."
+      }
+    ]
+  },
+  "migration": {
+    "label": "락인 없음",
+    "title": "기존 폴더를 그대로 여세요.",
+    "lead": "가져오기나 변환이 필요 없습니다. .md 파일, 첨부 폴더, Git 기록을 제자리에 그대로 유지합니다.",
+    "guide": "마이그레이션 가이드",
+    "cards": [
+      {
+        "title": "Typora에서",
+        "body": "${filename}.assets를 포함한 상대 이미지 경로, 오프라인 LaTeX 수식, Mermaid 다이어그램 및 웹 Markdown 붙여넣기를 지원합니다."
+      },
+      {
+        "title": "Obsidian에서",
+        "body": "[[WikiLinks]], 백링크, ![[임베드]], YAML 속성, Callout을 네이티브로 지원하며 숨겨진 설정 폴더를 만들지 않습니다."
+      },
+      {
+        "title": "MarkText 및 일반 폴더에서",
+        "body": "표준 .md 파일을 직접 편집하고 라이브·소스·분할 간 실행 취소를 공유하며 로컬 기록과 충돌 비교를 내장합니다."
       }
     ]
   }

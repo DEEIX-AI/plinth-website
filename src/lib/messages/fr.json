@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown mis en page au fil des mots.",
-    "lead": "Rédigez de longs textes et parcourez vos fichiers .md locaux dans Plinth, hors ligne et sans compte.",
+    "lead": "Éditeur Markdown natif en Rust : sans WebView, LaTeX et Mermaid hors ligne, recherche locale instantanée.",
     "languagePrivacy": "Ce site mémorise dans ce navigateur votre choix de langue et la fermeture de la suggestion.",
     "tour": "Démo",
     "features": "Fonctions",
@@ -477,7 +477,12 @@
       "privacyDesc": "Stockage local et réseau",
       "faqDesc": "Questions fréquentes"
     },
-    "themeBuilder": "Créateur de thème"
+    "themeBuilder": "Créateur de thème",
+    "liveHints": [
+      "Tapez ## sans saut de mise en page",
+      "⌘ / pour basculer en Markdown brut",
+      "Cliquez sur les formules et tableaux"
+    ]
   },
   "performance": {
     "label": "Performances",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} de moins à télécharger",
     "more": "{value} de plus",
     "equal": "Identique",
-    "bundled": "L’exemple WebView inclut l’environnement d’exécution dans le programme d’installation."
+    "bundled": "L’exemple WebView inclut l’environnement d’exécution dans le programme d’installation.",
+    "homeTitle": "Mesuré, pas promis.",
+    "homeLead": "Face à face sur Apple M1 Pro contre Typora, Obsidian et MarkText. Les écarts clés en un coup d’œil — les 6 scénarios et la latence 120Hz juste en dessous.",
+    "cards": {
+      "math": {
+        "label": "5 000 formules LaTeX",
+        "badge": "63× moins de RAM",
+        "detail": "Maths hors ligne · 0,66 ms P50 · vs 3,24 Go Typora, MarkText OOM"
+      },
+      "vault": {
+        "label": "10 000 notes",
+        "badge": "16× moins de RAM",
+        "detail": "Premier résultat plein texte · 46 Mo RAM · vs 754 Mo / 21,5 s Obsidian"
+      },
+      "ime": {
+        "label": "Édition live 120Hz",
+        "badge": "0 image perdue",
+        "detail": "IME chinois et WYSIWYG 10K · 9× sous le budget de 8,33 ms"
+      },
+      "scale": {
+        "label": "Poids & 100 Mio",
+        "badge": "App 18× plus légère",
+        "detail": "DMG macOS (28,8 Mio) · 100 Mio Markdown affiché en 10,4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "Afficher tous les benchmarks (6 + 120Hz)",
+      "collapse": "Masquer les benchmarks complets"
+    },
+    "battles": {
+      "title": "Comparaison directe (6 scénarios)",
+      "subtitle": "Empreinte physique macOS · Peak RSS (arbre complet)",
+      "multipliers": {
+        "math5k": "63× moins de RAM",
+        "math2k": "31× moins de RAM",
+        "vault10k": "16× moins de RAM",
+        "richMix": "6,6× moins de RAM",
+        "scale32mb": "13× moins de RAM",
+        "bundle": "18× plus léger"
+      },
+      "rows": {
+        "math5k": "5 000 formules LaTeX",
+        "math2k": "2 000 formules LaTeX",
+        "vault10k": "Coffre local de 10 000 notes",
+        "richMix": "Contenu riche (diagrammes, tableau, images)",
+        "scale32mb": "Markdown volumineux de 32 Mio",
+        "bundle": "Taille de l’app (macOS .app)"
+      },
+      "rssAbort": "Arrêt RSS",
+      "timeout30": "Délai dépassé > 30 s",
+      "timeout40": "Délai dépassé > 40 s",
+      "footnote": "Mesuré sur Apple M1 Pro · 16 Go · macOS 26.6 (Plinth 0.1.4 commit efd981a76). Les barres comparent l’empreinte physique macOS ; le Peak RSS additionne le processus principal et tous les processus de rendu, WebKit et GPU. Typora macOS utilise WKWebView (enable_inline_math=1, restoreWhenLaunch=0) ; Windows/Linux utilisent Electron. ¹ Obsidian fonctionnait sans extensions (livePreview actif) et ne rend que les formules visibles. ² Au-delà de 32 Mio, Plinth passe en mode grand fichier ; à 10 Mio en aperçu complet il consomme 116 Mo (253 Mo Peak RSS)."
+    },
+    "framesPanel": {
+      "title": "Plinth · Latence 120Hz et charge extrême",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · budget 8,33 ms",
+      "workload": "Charge",
+      "budgetCol": "Budget 120Hz (8,33 ms)",
+      "rows": {
+        "articleType": "Saisie WYSIWYG chinoise 10K",
+        "ime": "Composition IME chinoise 10K",
+        "formula5kType": "Saisie 5 000 formules LaTeX",
+        "formula5kScroll": "Défilement 5 000 formules",
+        "richMixScroll": "Défilement contenu riche",
+        "scale10mbScroll": "Défilement Markdown 10 Mio"
+      },
+      "strip": [
+        {
+          "label": "Démarrage à froid",
+          "value": "198 ms",
+          "detail": "238 ms médiane sur 5 lancements"
+        },
+        {
+          "label": "Test extrême 100 Mio",
+          "value": "10,4 ms",
+          "detail": "152 837 blocs · 2,36 ms P50 · 295 Mo RSS"
+        },
+        {
+          "label": "Recherche 10 000 notes",
+          "value": "16,3 ms",
+          "detail": "Premier résultat plein texte"
+        },
+        {
+          "label": "Architecture",
+          "value": "1 processus",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "Confidentialité et sécurité",
@@ -799,6 +893,26 @@
       {
         "question": "Faut-il Rust ?",
         "answer": "Non, Python 3.11+ suffit pour valider et empaqueter une extension."
+      }
+    ]
+  },
+  "migration": {
+    "label": "Sans verrouillage",
+    "title": "Ouvrez votre dossier tel quel.",
+    "lead": "Aucun import ni export requis. Vos fichiers .md, pièces jointes et historique Git restent en place.",
+    "guide": "Guide de migration",
+    "cards": [
+      {
+        "title": "Depuis Typora",
+        "body": "Conserve les chemins relatifs dont ${filename}.assets, les formules LaTeX hors ligne, Mermaid et le collage web en Markdown propre."
+      },
+      {
+        "title": "Depuis Obsidian",
+        "body": "[[WikiLinks]] natifs, rétroliens, ![[inclusions]], propriétés YAML et Callouts sans créer de dossier caché."
+      },
+      {
+        "title": "Depuis MarkText & dossiers",
+        "body": "Édition directe des fichiers .md avec annulation partagée entre vues live, source et scindée, historique local et comparaison de conflits."
       }
     ]
   }

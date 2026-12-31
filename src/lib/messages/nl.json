@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown met directe opmaak.",
-    "lead": "Schrijf lange teksten en doorzoek lokale .md-bestanden met Plinth. Ook offline en zonder account.",
+    "lead": "Native Rust Markdown-editor — zonder WebView, offline LaTeX & Mermaid en directe lokale zoekfunctie.",
     "languagePrivacy": "Deze website onthoudt in je browser welke taal je koos en of je de taalsuggestie sloot.",
     "tour": "Rondleiding",
     "features": "Functies",
@@ -477,7 +477,12 @@
       "privacyDesc": "Lokale opslag en netwerk",
       "faqDesc": "Veelgestelde vragen"
     },
-    "themeBuilder": "Thema-editor"
+    "themeBuilder": "Thema-editor",
+    "liveHints": [
+      "Typ ## zonder verspringende opmaak",
+      "Druk op ⌘ / voor Markdown-bron",
+      "Klik op formules en tabellen"
+    ]
   },
   "performance": {
     "label": "Prestaties",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} minder te downloaden",
     "more": "{value} meer",
     "equal": "Gelijk",
-    "bundled": "In het WebView-voorbeeld bevat het installatiebestand de runtime."
+    "bundled": "In het WebView-voorbeeld bevat het installatiebestand de runtime.",
+    "homeTitle": "Gemeten, niet beloofd.",
+    "homeLead": "Rechtstreeks gemeten op Apple M1 Pro tegen Typora, Obsidian en MarkText. De belangrijkste winst in één oogopslag — alle 6 tests en 120Hz-cijfers direct eronder.",
+    "cards": {
+      "math": {
+        "label": "5.000 LaTeX-formules",
+        "badge": "63× minder RAM",
+        "detail": "Offline wiskunde · 0,66 ms P50 typen · vs 3,24 GB Typora, MarkText OOM"
+      },
+      "vault": {
+        "label": "10.000 notities",
+        "badge": "16× minder RAM",
+        "detail": "Eerste volledige zoekresultaat · 46 MB RAM · vs 754 MB / 21,5 s Obsidian"
+      },
+      "ime": {
+        "label": "120Hz live bewerken",
+        "badge": "0 gemiste frames",
+        "detail": "Chinese IME & 10K WYSIWYG · 9× onder het 8,33 ms-budget"
+      },
+      "scale": {
+        "label": "Grootte & 100 MiB",
+        "badge": "18× kleinere app",
+        "detail": "macOS DMG (28,8 MiB app) · 100 MiB Markdown eerste frame in 10,4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "Alle benchmarks tonen (6 + 120Hz)",
+      "collapse": "Volledige benchmarks verbergen"
+    },
+    "battles": {
+      "title": "Directe vergelijking (6 scenario’s)",
+      "subtitle": "macOS fysieke footprint · Peak RSS (volledige procesboom)",
+      "multipliers": {
+        "math5k": "63× minder RAM",
+        "math2k": "31× minder RAM",
+        "vault10k": "16× minder RAM",
+        "richMix": "6,6× minder RAM",
+        "scale32mb": "13× minder RAM",
+        "bundle": "18× kleiner"
+      },
+      "rows": {
+        "math5k": "5.000 LaTeX-formules",
+        "math2k": "2.000 LaTeX-formules",
+        "vault10k": "Lokale map met 10.000 notities",
+        "richMix": "Gemengde inhoud (diagrammen, tabel, foto’s)",
+        "scale32mb": "32 MiB grote Markdown",
+        "bundle": "App-pakketgrootte (macOS .app)"
+      },
+      "rssAbort": "RSS-afgebroken",
+      "timeout30": "Time-out > 30 s",
+      "timeout40": "Time-out > 40 s",
+      "footnote": "Gemeten op Apple M1 Pro · 16 GB · macOS 26.6 (Plinth 0.1.4 commit efd981a76). Balken tonen de macOS fysieke footprint; Peak RSS telt hoofdproces plus alle render-, WebKit- en GPU-helpers op. macOS Typora gebruikt WKWebView (enable_inline_math=1, restoreWhenLaunch=0); Windows/Linux Typora gebruikt Electron. ¹ Obsidian draaide standaard zonder plugins (livePreview aan) en rendert alleen zichtbare formules. ² Boven 32 MiB schakelt Plinth naar groot-bestandsmodus; bij 10 MiB volledige live preview gebruikt het 116 MB (253 MB Peak RSS)."
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz-framelatentie & stresstest",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · 8,33 ms budget",
+      "workload": "Test",
+      "budgetCol": "120Hz-budget (8,33 ms)",
+      "rows": {
+        "articleType": "10K Chinees WYSIWYG typen",
+        "ime": "10K Chinese IME-invoer",
+        "formula5kType": "5.000 LaTeX-formules typen",
+        "formula5kScroll": "5.000 LaTeX-formules scrollen",
+        "richMixScroll": "Gemengde inhoud scrollen",
+        "scale10mbScroll": "10 MiB Markdown scrollen"
+      },
+      "strip": [
+        {
+          "label": "Koude start zonder config",
+          "value": "198 ms",
+          "detail": "238 ms mediaan over 5 starts"
+        },
+        {
+          "label": "100 MiB stresstest",
+          "value": "10,4 ms",
+          "detail": "152.837 blokken · 2,36 ms P50 · 295 MB RSS"
+        },
+        {
+          "label": "Zoeken in 10.000 notities",
+          "value": "16,3 ms",
+          "detail": "Eerste volledige zoekresultaat"
+        },
+        {
+          "label": "Architectuur",
+          "value": "1 proces",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "Privacy en bestandsveiligheid",
@@ -799,6 +893,26 @@
       {
         "question": "Heb ik Rust nodig?",
         "answer": "Nee, Python 3.11+ en de sjablonen zijn voldoende."
+      }
+    ]
+  },
+  "migration": {
+    "label": "Geen lock-in",
+    "title": "Open je bestaande map direct.",
+    "lead": "Geen import of export nodig. Je .md-bestanden, bijlagen en Git-historie blijven ongewijzigd.",
+    "guide": "Migratiegids",
+    "cards": [
+      {
+        "title": "Vanuit Typora",
+        "body": "Behoudt relatieve afbeeldingspaden incl. ${filename}.assets, offline LaTeX, Mermaid-diagrammen en schoon plakken vanaf het web."
+      },
+      {
+        "title": "Vanuit Obsidian",
+        "body": "Native [[WikiLinks]], backlinks, ![[insluitingen]], YAML-eigenschappen en Callouts zonder verborgen configuratiemappen."
+      },
+      {
+        "title": "Vanuit MarkText & mappen",
+        "body": "Bewerk standaard .md-bestanden rechtstreeks met gedeelde Undo in live-, bron- en gesplitste weergave plus lokale geschiedenis."
       }
     ]
   }

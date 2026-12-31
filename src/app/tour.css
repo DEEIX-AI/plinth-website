@@ -302,7 +302,7 @@ html[data-theme="dark"] .desk:not([poster]) {
 .playground {
   --inset: clamp(12px, 1.8vw, 24px);
   --outside: clamp(14px, min(4vw, 4.5dvh), 64px);
-  --bar-height: 80px;
+  --bar-height: 114px;
   --available: calc(100dvh - 2 * var(--outside) - var(--bar-height) - var(--inset));
   position: fixed;
   margin: auto;
@@ -343,10 +343,28 @@ html[data-theme="dark"] .desk:not([poster]) {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: var(--bar-height);
-  padding-block: 12px;
+  min-height: 70px;
+  padding-block: 12px 8px;
   font-size: 16px;
   line-height: 1.4;
+}
+.playground-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.playground-hints li {
+  padding: 3px 9px;
+  border: 1px solid var(--site-border-8);
+  border-radius: 999px;
+  background: var(--site-surface-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--hint);
 }
 .playground-bar strong {
   font-weight: 600;
@@ -359,7 +377,7 @@ html[data-theme="dark"] .desk:not([poster]) {
 }
 @media (max-width: 760px), (max-height: 670px) {
   .playground {
-    --bar-height: 88px;
+    --bar-height: 128px;
     --inset: 12px;
   }
   .playground-bar {
@@ -369,10 +387,13 @@ html[data-theme="dark"] .desk:not([poster]) {
   .playground-bar span {
     font-size: 12px;
   }
+  .playground-hints li {
+    font-size: 10.5px;
+  }
 }
 @media (max-width: 350px), (max-height: 350px) {
   .playground {
-    --bar-height: 102px;
+    --bar-height: 148px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

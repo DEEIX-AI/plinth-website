@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown，边写边排版。",
-    "lead": "用 Plinth 写长文、查笔记。无需登录，断网也能编辑本地 .md 文件。",
+    "lead": "纯 Rust 原生 Markdown 编辑器 —— 零 WebView，离线公式与图表，万篇本地 .md 笔记秒搜，无需登录。",
     "languagePrivacy": "网站将语言选择和关闭提示的记录保存在此浏览器中。",
     "tour": "产品演示",
     "features": "功能",
@@ -477,7 +477,12 @@
       "privacyDesc": "本机存储路径与联网边界说明",
       "faqDesc": "关于 Plinth 的常见问题解答"
     },
-    "themeBuilder": "主题工坊"
+    "themeBuilder": "主题工坊",
+    "liveHints": [
+      "输入 ## 体验零跳动排版",
+      "按 ⌘ / 无缝切换源码",
+      "直接点击编辑公式与表格"
+    ]
   },
   "performance": {
     "label": "性能对比",
@@ -529,7 +534,96 @@
     "downloadSaved": "少下载 {value}",
     "more": "多用 {value}",
     "equal": "相同",
-    "bundled": "示例安装包包含运行时。"
+    "bundled": "示例安装包包含运行时。",
+    "homeTitle": "用实测数据说话。",
+    "homeLead": "在 Apple M1 Pro 上正面对决 Typora、Obsidian 与 MarkText。默认展示 4 组最直观的核心差距，点击下方展开全部 6 项横评与 120Hz 帧耗时明细。",
+    "cards": {
+      "math": {
+        "label": "5,000 个 LaTeX 公式",
+        "badge": "63× 内存优势",
+        "detail": "全离线公式 · 打字 P50 0.66 ms · 对比 Typora 3.24 GB、MarkText 超限"
+      },
+      "vault": {
+        "label": "10,000 篇笔记库",
+        "badge": "16× 更省内存",
+        "detail": "全文与拼音首屏秒搜 · 46 MB 内存 · 对比 Obsidian 754 MB / 21.5 s"
+      },
+      "ime": {
+        "label": "120Hz 实时编辑",
+        "badge": "120Hz 零掉帧",
+        "detail": "中文 IME 组字与万字排版 · 仅为 8.33 ms 帧预算的 1/9"
+      },
+      "scale": {
+        "label": "原生体积与 100 MiB",
+        "badge": "18× 更小体积",
+        "detail": "macOS DMG（安装后 28.8 MiB）· 100 MiB Markdown 首帧 10.4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 对比 Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "展开全部实测（6 项横评 + 120Hz）",
+      "collapse": "收起详细实测"
+    },
+    "battles": {
+      "title": "6 项正面对决",
+      "subtitle": "macOS 物理内存 (Footprint) · 全进程树峰值 RSS",
+      "multipliers": {
+        "math5k": "63× 更省",
+        "math2k": "31× 更省",
+        "vault10k": "16× 更省",
+        "richMix": "6.6× 更省",
+        "scale32mb": "13× 更省",
+        "bundle": "18× 更小"
+      },
+      "rows": {
+        "math5k": "5,000 个 LaTeX 公式",
+        "math2k": "2,000 个 LaTeX 公式",
+        "vault10k": "10,000 篇本地笔记库",
+        "richMix": "富内容混排（30 图表、500×8 表、50 图、50 代码块）",
+        "scale32mb": "32 MiB 大型 Markdown",
+        "bundle": "应用包体积（macOS .app）"
+      },
+      "rssAbort": "RSS 超限中止",
+      "timeout30": "超时 > 30 s",
+      "timeout40": "超时 > 40 s",
+      "footnote": "测试环境：Apple M1 Pro · 16 GB · macOS 26.6（Plinth 0.1.4 提交 efd981a76）。条形图按 macOS 物理内存（Footprint）比例绘制，右侧小字为全进程树 Peak RSS（主进程 + 全部渲染 / WebKit / GPU 子进程）。macOS 版 Typora 采用 WKWebView（开启 enable_inline_math=1、restoreWhenLaunch=0）；Windows / Linux 版为 Electron。¹ Obsidian 为纯净默认版（0 社区插件，开启 livePreview），仅渲染可视区域内公式。² Plinth 超过 32 MiB 自动切换大文件模式；10 MiB 全量实时预览下物理内存为 116 MB（Peak RSS 253 MB）。"
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz 帧耗时与极限压测",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · 预算 8.33 ms",
+      "workload": "测试场景",
+      "budgetCol": "120Hz 帧预算占比",
+      "rows": {
+        "articleType": "10K 中文所见即所得打字",
+        "ime": "10K 中文 IME 组字与提交",
+        "formula5kType": "5,000 个 LaTeX 公式打字",
+        "formula5kScroll": "5,000 个 LaTeX 公式滚动",
+        "richMixScroll": "富内容混排滚动",
+        "scale10mbScroll": "10 MiB Markdown 滚动"
+      },
+      "strip": [
+        {
+          "label": "零配置冷启动",
+          "value": "198 ms",
+          "detail": "5 轮压测脚本中位数 238 ms"
+        },
+        {
+          "label": "100 MiB 极限压测",
+          "value": "10.4 ms",
+          "detail": "152,837 块 · 滚动 P50 2.36 ms · RSS 295 MB"
+        },
+        {
+          "label": "10,000 篇检索",
+          "value": "16.3 ms",
+          "detail": "全文与拼音首批命中"
+        },
+        {
+          "label": "运行时架构",
+          "value": "1 个进程",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "隐私与文件安全",
@@ -799,6 +893,26 @@
       {
         "question": "编写扩展需要 Rust 环境吗？",
         "answer": "不需要。直接从 plinth-extensions 里的模板目录起步，使用 Python 3.11+ 本地校验并打包为 .zip，发布到 GitHub Release 后提 PR 添加目录项即可。"
+      }
+    ]
+  },
+  "migration": {
+    "label": "零锁定迁移",
+    "title": "直接打开你现有的笔记文件夹。",
+    "lead": "无需导入导出或转换数据库。原样保留你的 .md 文件、附件目录与 Git 提交历史。",
+    "guide": "查看迁移指南",
+    "cards": [
+      {
+        "title": "从 Typora 迁过来",
+        "body": "兼容相对路径图片目录（含 ${filename}.assets）、离线 LaTeX 公式、Mermaid 图表，以及网页复制自动转 Markdown。"
+      },
+      {
+        "title": "从 Obsidian 迁过来",
+        "body": "原生支持 [[WikiLinks]] 双链、反向链接、![[嵌入]]、YAML Front Matter 属性与 Callout，不往目录里生成隐藏配置。"
+      },
+      {
+        "title": "从 MarkText 与纯文件夹迁过来",
+        "body": "原位编辑标准 .md 文件，实时排版、源码与分栏视图共享撤销历史，并内置本地版本历史与冲突对比。"
       }
     ]
   }

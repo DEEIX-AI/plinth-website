@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "Markdown si formatta mentre scrivi.",
-    "lead": "Scrivi testi lunghi e cerca nei file .md locali con Plinth, anche offline e senza account.",
+    "lead": "Editor Markdown nativo in Rust: zero WebView, LaTeX e Mermaid offline e ricerca locale istantanea.",
     "languagePrivacy": "Il sito ricorda in questo browser la lingua scelta e se hai chiuso il suggerimento.",
     "tour": "Demo",
     "features": "Funzioni",
@@ -477,7 +477,12 @@
       "privacyDesc": "Archiviazione locale e rete",
       "faqDesc": "Domande frequenti"
     },
-    "themeBuilder": "Theme Builder"
+    "themeBuilder": "Theme Builder",
+    "liveHints": [
+      "Scrivi ## senza salti di layout",
+      "Premi ⌘ / per il codice Markdown",
+      "Modifica formule e tabelle sul posto"
+    ]
   },
   "performance": {
     "label": "Prestazioni",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} in meno da scaricare",
     "more": "{value} in più",
     "equal": "Stesso valore",
-    "bundled": "L’esempio WebView include il runtime nel pacchetto di installazione."
+    "bundled": "L’esempio WebView include il runtime nel pacchetto di installazione.",
+    "homeTitle": "Misurato, non promesso.",
+    "homeLead": "Confronto diretto su Apple M1 Pro con Typora, Obsidian e MarkText. I risultati principali a colpo d’occhio — tutti e 6 i test e i dati a 120Hz subito sotto.",
+    "cards": {
+      "math": {
+        "label": "5.000 formule LaTeX",
+        "badge": "63× meno RAM",
+        "detail": "Matematica offline · 0,66 ms P50 · vs 3,24 GB Typora, MarkText OOM"
+      },
+      "vault": {
+        "label": "10.000 note",
+        "badge": "16× meno RAM",
+        "detail": "Primo risultato full-text · 46 MB RAM · vs 754 MB / 21,5 s Obsidian"
+      },
+      "ime": {
+        "label": "Editing live 120Hz",
+        "badge": "0 frame persi",
+        "detail": "IME cinese e WYSIWYG 10K · 9× sotto il budget di 8,33 ms"
+      },
+      "scale": {
+        "label": "Peso e 100 MiB",
+        "badge": "App 18× più leggera",
+        "detail": "DMG macOS (app 28,8 MiB) · 100 MiB Markdown primo frame in 10,4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 vs Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "Mostra tutti i benchmark (6 + 120Hz)",
+      "collapse": "Nascondi benchmark completi"
+    },
+    "battles": {
+      "title": "Confronto diretto (6 scenari)",
+      "subtitle": "Footprint fisico macOS · Peak RSS (albero processi)",
+      "multipliers": {
+        "math5k": "63× meno RAM",
+        "math2k": "31× meno RAM",
+        "vault10k": "16× meno RAM",
+        "richMix": "6,6× meno RAM",
+        "scale32mb": "13× meno RAM",
+        "bundle": "18× più leggera"
+      },
+      "rows": {
+        "math5k": "5.000 formule LaTeX",
+        "math2k": "2.000 formule LaTeX",
+        "vault10k": "Cartella locale da 10.000 note",
+        "richMix": "Contenuti misti (diagrammi, tabella, immagini)",
+        "scale32mb": "Markdown grande da 32 MiB",
+        "bundle": "Dimensione app (macOS .app)"
+      },
+      "rssAbort": "Interrotto (RSS)",
+      "timeout30": "Timeout > 30 s",
+      "timeout40": "Timeout > 40 s",
+      "footnote": "Misurato su Apple M1 Pro · 16 GB · macOS 26.6 (Plinth 0.1.4 commit efd981a76). Le barre confrontano il footprint fisico macOS; il Peak RSS somma il processo principale e tutti gli helper di rendering, WebKit e GPU. Typora su macOS usa WKWebView (enable_inline_math=1, restoreWhenLaunch=0); su Windows/Linux usa Electron. ¹ Obsidian era senza plugin (livePreview attivo) e renderizza solo le formule visibili. ² Sopra i 32 MiB Plinth attiva la modalità file grandi; a 10 MiB in anteprima completa usa 116 MB (253 MB Peak RSS)."
+    },
+    "framesPanel": {
+      "title": "Plinth · Latenza 120Hz e stress test",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · budget 8,33 ms",
+      "workload": "Carico",
+      "budgetCol": "Budget 120Hz (8,33 ms)",
+      "rows": {
+        "articleType": "Digitazione WYSIWYG cinese 10K",
+        "ime": "Composizione IME cinese 10K",
+        "formula5kType": "Digitazione 5.000 formule LaTeX",
+        "formula5kScroll": "Scorrimento 5.000 formule",
+        "richMixScroll": "Scorrimento contenuti misti",
+        "scale10mbScroll": "Scorrimento Markdown 10 MiB"
+      },
+      "strip": [
+        {
+          "label": "Avvio a freddo",
+          "value": "198 ms",
+          "detail": "238 ms mediana su 5 avvii"
+        },
+        {
+          "label": "Stress test 100 MiB",
+          "value": "10,4 ms",
+          "detail": "152.837 blocchi · 2,36 ms P50 · 295 MB RSS"
+        },
+        {
+          "label": "Ricerca 10.000 note",
+          "value": "16,3 ms",
+          "detail": "Primo risultato full-text"
+        },
+        {
+          "label": "Architettura",
+          "value": "1 processo",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "Privacy e sicurezza",
@@ -799,6 +893,26 @@
       {
         "question": "Serve Rust?",
         "answer": "No, bastano i template e Python 3.11+."
+      }
+    ]
+  },
+  "migration": {
+    "label": "Zero lock-in",
+    "title": "Apri la tua cartella così com’è.",
+    "lead": "Nessuna importazione o conversione. File .md, allegati e cronologia Git restano al loro posto.",
+    "guide": "Guida alla migrazione",
+    "cards": [
+      {
+        "title": "Da Typora",
+        "body": "Mantiene i percorsi relativi inclusi ${filename}.assets, LaTeX offline, diagrammi Mermaid e incolla da web a Markdown pulito."
+      },
+      {
+        "title": "Da Obsidian",
+        "body": "[[WikiLinks]] nativi, backlink, ![[embed]], proprietà YAML e Callout senza creare cartelle nascoste."
+      },
+      {
+        "title": "Da MarkText e cartelle",
+        "body": "Modifica diretta di file .md con cronologia annulla condivisa tra vista live, sorgente e divisa, più storico locale e confronto conflitti."
       }
     ]
   }

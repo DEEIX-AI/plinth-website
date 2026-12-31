@@ -336,7 +336,7 @@
   },
   "ui": {
     "heading": "लिखते ही Markdown का फ़ॉर्मैट तैयार।",
-    "lead": "Plinth में लंबे लेख लिखें और स्थानीय .md फ़ाइलों में खोजें। इसके लिए खाते या इंटरनेट की ज़रूरत नहीं है।",
+    "lead": "Rust में बना नेटिव Markdown एडिटर — बिना WebView, ऑफ़लाइन LaTeX और Mermaid, लोकल .md नोट्स की तेज़ खोज।",
     "languagePrivacy": "यह साइट चुनी गई भाषा और भाषा का सुझाव बंद करने की जानकारी इसी ब्राउज़र में सहेजती है।",
     "tour": "डेमो",
     "features": "सुविधाएँ",
@@ -477,7 +477,12 @@
       "privacyDesc": "लोकल स्टोरेज और नेटवर्क नीति",
       "faqDesc": "अक्सर पूछे जाने वाले प्रश्न"
     },
-    "themeBuilder": "थीम बिल्डर"
+    "themeBuilder": "थीम बिल्डर",
+    "liveHints": [
+      "बिना जंप के शीर्षक के लिए ## लिखें",
+      "कच्चे Markdown के लिए ⌘ / दबाएँ",
+      "समीकरण और तालिकाएँ सीधे संपादित करें"
+    ]
   },
   "performance": {
     "label": "प्रदर्शन",
@@ -529,7 +534,96 @@
     "downloadSaved": "{value} कम डाउनलोड",
     "more": "{value} ज़्यादा",
     "equal": "बराबर",
-    "bundled": "WebView के इस उदाहरण में इंस्टॉलर के साथ रनटाइम भी आता है।"
+    "bundled": "WebView के इस उदाहरण में इंस्टॉलर के साथ रनटाइम भी आता है।",
+    "homeTitle": "मापा गया, सिर्फ़ दावा नहीं।",
+    "homeLead": "Apple M1 Pro पर Typora, Obsidian और MarkText से सीधा मुकाबला। ऊपर 4 मुख्य आँकड़े और नीचे सभी 6 तुलनाएँ व 120Hz फ़्रेम विवरण।",
+    "cards": {
+      "math": {
+        "label": "5,000 LaTeX समीकरण",
+        "badge": "63× कम RAM",
+        "detail": "ऑफ़लाइन गणित · 0.66 ms P50 टाइपिंग · Typora 3.24 GB व MarkText OOM के मुकाबले"
+      },
+      "vault": {
+        "label": "10,000 नोट्स",
+        "badge": "16× कम RAM",
+        "detail": "पहला फ़ुल-टेक्स्ट परिणाम · 46 MB RAM · Obsidian 754 MB / 21.5 s के मुकाबले"
+      },
+      "ime": {
+        "label": "120Hz लाइव संपादन",
+        "badge": "0 छूटे फ़्रेम",
+        "detail": "चीनी IME और 10K WYSIWYG · 8.33 ms बजट से 9× कम"
+      },
+      "scale": {
+        "label": "आकार और 100 MiB",
+        "badge": "18× छोटा ऐप",
+        "detail": "macOS DMG (28.8 MiB ऐप) · 100 MiB Markdown पहला फ़्रेम 10.4 ms"
+      }
+    },
+    "toggle": {
+      "summary": "Plinth 0.1.4 बनाम Typora 1.10.9 · Obsidian 1.15.0 · MarkText 0.24.0",
+      "expand": "सभी बेंचमार्क देखें (6 तुलनाएँ + 120Hz)",
+      "collapse": "विस्तृत बेंचमार्क छिपाएँ"
+    },
+    "battles": {
+      "title": "सीधी तुलना (6 परिदृश्य)",
+      "subtitle": "macOS फ़िज़िकल फ़ुटप्रिंट · Peak RSS (पूरा प्रोसेस ट्री)",
+      "multipliers": {
+        "math5k": "63× कम RAM",
+        "math2k": "31× कम RAM",
+        "vault10k": "16× कम RAM",
+        "richMix": "6.6× कम RAM",
+        "scale32mb": "13× कम RAM",
+        "bundle": "18× छोटा"
+      },
+      "rows": {
+        "math5k": "5,000 LaTeX समीकरण",
+        "math2k": "2,000 LaTeX समीकरण",
+        "vault10k": "10,000 नोट्स का लोकल फ़ोल्डर",
+        "richMix": "मिश्रित सामग्री (आरेख, तालिका, छवियाँ)",
+        "scale32mb": "32 MiB बड़ी Markdown फ़ाइल",
+        "bundle": "ऐप बंडल आकार (macOS .app)"
+      },
+      "rssAbort": "RSS सीमा पार",
+      "timeout30": "समय समाप्त > 30 s",
+      "timeout40": "समय समाप्त > 40 s",
+      "footnote": "Apple M1 Pro · 16 GB · macOS 26.6 पर मापा गया (Plinth 0.1.4 commit efd981a76)। बार macOS फ़िज़िकल फ़ुटप्रिंट दिखाते हैं; Peak RSS मुख्य प्रोसेस और सभी रेंडर, WebKit व GPU हेल्पर्स का योग है। macOS Typora WKWebView का उपयोग करता है; Windows/Linux संस्करण Electron हैं। ¹ Obsidian बिना प्लगइन्स (livePreview चालू) के चला और केवल दिखने वाले समीकरण रेंडर करता है। ² 32 MiB से ऊपर Plinth बड़ी फ़ाइल मोड में जाता है; 10 MiB पूर्ण लाइव प्रीव्यू में यह 116 MB फ़ुटप्रिंट (253 MB RSS) उपयोग करता है।"
+    },
+    "framesPanel": {
+      "title": "Plinth · 120Hz फ़्रेम लेटेंसी और चरम परीक्षण",
+      "subtitle": "PLINTH_BENCH · v0.1.4 · बजट 8.33 ms",
+      "workload": "परीक्षण कार्य",
+      "budgetCol": "120Hz बजट (8.33 ms)",
+      "rows": {
+        "articleType": "10K चीनी WYSIWYG टाइपिंग",
+        "ime": "10K चीनी IME इनपुट",
+        "formula5kType": "5,000 LaTeX समीकरण टाइपिंग",
+        "formula5kScroll": "5,000 LaTeX समीकरण स्क्रॉलिंग",
+        "richMixScroll": "मिश्रित सामग्री स्क्रॉलिंग",
+        "scale10mbScroll": "10 MiB Markdown स्क्रॉलिंग"
+      },
+      "strip": [
+        {
+          "label": "शून्य-सेटिंग कोल्ड स्टार्ट",
+          "value": "198 ms",
+          "detail": "5 बार का माध्यिका 238 ms"
+        },
+        {
+          "label": "100 MiB चरम परीक्षण",
+          "value": "10.4 ms",
+          "detail": "152,837 ब्लॉक · 2.36 ms P50 · 295 MB RSS"
+        },
+        {
+          "label": "10,000 नोट्स खोज",
+          "value": "16.3 ms",
+          "detail": "पहला फ़ुल-टेक्स्ट परिणाम"
+        },
+        {
+          "label": "आर्किटेक्चर",
+          "value": "1 प्रोसेस",
+          "detail": "0 WebView · 0 Electron"
+        }
+      ]
+    }
   },
   "protection": {
     "label": "गोपनीयता और फ़ाइल सुरक्षा",
@@ -799,6 +893,26 @@
       {
         "question": "क्या Rust ज़रूरी है?",
         "answer": "नहीं, टेम्पलेट और Python 3.11+ काफ़ी हैं।"
+      }
+    ]
+  },
+  "migration": {
+    "label": "कोई लॉक-इन नहीं",
+    "title": "अपना मौजूदा फ़ोल्डर सीधे खोलें।",
+    "lead": "किसी इम्पोर्ट या एक्सपोर्ट की ज़रूरत नहीं। आपकी .md फ़ाइलें, अटैचमेंट और Git इतिहास वहीं सुरक्षित रहते हैं।",
+    "guide": "माइग्रेशन गाइड",
+    "cards": [
+      {
+        "title": "Typora से",
+        "body": "${filename}.assets सहित सापेक्ष छवि पथ, ऑफ़लाइन LaTeX, Mermaid आरेख और वेब से साफ़ Markdown पेस्टिंग सुरक्षित रखें।"
+      },
+      {
+        "title": "Obsidian से",
+        "body": "नेटिव [[WikiLinks]], बैकलिंग्स, ![[एम्बेड्स]], YAML प्रॉपर्टीज़ और Callouts — बिना किसी छिपे कॉन्फ़िग फ़ोल्डर के।"
+      },
+      {
+        "title": "MarkText व साधारण फ़ोल्डर से",
+        "body": "लाइव, सोर्स और स्प्लिट व्यू में साझा Undo, स्थानीय इतिहास और टकराव तुलना के साथ सामान्य .md फ़ाइलों का सीधा संपादन।"
       }
     ]
   }
