@@ -97,12 +97,14 @@ Once validation passes, it builds a reproducible `quiet-night.zip` and prints bo
 
 1. Push `quiet-night/` to your own public GitHub repository.
 2. Create a GitHub Release matching your version number (for example, tag `v1.0.0`) and attach `quiet-night.zip`.
-3. In your fork of `DEEIX-AI/plinth-extensions`, **only add** `registry/yourname.quiet-night.json` (filling in your repository, Release tag, ZIP asset filename, and the SHA-256 from Step 3).
-4. Open a pull request (**do not modify `index.json`**). After review and merge into `main`, CI automatically validates and updates the live extension catalog.
+3. In your fork of [plinth-registry](https://github.com/DEEIX-AI/plinth-registry), **only add** `registry/yourname.quiet-night.json` (filling in your repository, Release tag, ZIP asset filename, and the SHA-256 from Step 3).
+4. Open a PR against the registry. Leave the generated `index.json` and `official.rev` unchanged. Version 0.1.3 still reads the older official catalog.
 
 See [Validation & Publishing](./publishing.md) for the complete review guidelines.
 
 ## See Also
+
+- [Writing templates and the right sidebar](./contributes/templates.md)
 
 - [Manifest Reference](./manifest.md)
 - [Writing Themes](./custom-themes.md)

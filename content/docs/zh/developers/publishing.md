@@ -1,13 +1,13 @@
 # 校验、打包与上架商店
 
-只需 **Python 3.11+**，即可在 [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) 本地校验扩展、构建可复现压缩包，并通过 GitHub Release 与 PR 上架到 Plinth 官方扩展目录。
+使用 Python 3.11 及以上版本和 [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) 的工具打包。把 ZIP 附在自己的 GitHub Release 上，向 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交登记文件。
 
 ## 1. 本地校验与打包
 
 在 `plinth-extensions` 仓库根目录运行：
 
 ```sh
-python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
+python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 ```
 
 命令会输出：
@@ -15,11 +15,13 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
 - 各项校验的通过/失败结果
 - 可复现 ZIP 压缩包路径
 - 64 位小写十六进制 **SHA-256 摘要**
-- 可直接保存使用的 `registry/<id>.json` 登记文件模板
+- 可投稿的社区扩展还会生成 `registry/<id>.json` 草稿。请补全仓库名、双语简介和已测试的最低兼容版本。
+
+`example.*` 仅限本地测试，`plinth.*` 由官方保留。写作模板与面板计划在 0.1.4 支持，0.1.3 无法加载。发布前先在开发版本地试装。等兼容的稳定版发布并验证后，再在打包命令后加 `--min-plinth VERSION`，将 `VERSION` 替换为测试过的最低兼容版本。缺少此选项时，模板包只生成 ZIP 和摘要。
 
 ## 2. ZIP 归档与包体积限制
 
-所有官方与社区发行 ZIP 均由 `scripts/catalog.py` 严格校验：
+上传前请检查压缩包。目录仓库会再次核对发布附件和清单。
 
 | 约束项 | 限制 |
 | --- | --- |
@@ -42,6 +44,7 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
 - `themes` / `styleOverlays` → `themes`
 - `iconThemes` → `icons`
 - `localizations` → `languages`
+- `templates` / `panels` → [`templates`](./contributes/templates.md)（0.1.4 预览）
 
 ## 4. 目录审核标准与红线
 
@@ -49,7 +52,7 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
 
 ### 通用规则
 
-- **纯资源包**：仅接受 `themes`、`styleOverlays`、`iconThemes` 与 `localizations`；拒绝任何非空 `permissions`。
+- 只使用[清单规范](./manifest.md)支持的声明式贡献。禁止非空 `permissions`、嵌套插件清单、其他 ZIP、`examples/` 和 `testdata/`。
 - **完全离线，禁止远程素材**：所有字体、图标、封面和资源都必须随包打包，不得在运行时请求外部资源链接。
 - **无隐藏文件或符号链接**：排除 `.DS_Store`、`.git`、隐藏配置文件、符号链接与特殊文件。
 - **文档与许可证齐全**：非语言包扩展必须提供清晰的 `README.md` 与 `LICENSE`（保留上游配色、字体或图标的许可与署名）。
@@ -64,8 +67,8 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
 ## 5. 提交目录 Pull Request
 
 1. 将扩展源码推送到你自己的**公开 GitHub 仓库**。
-2. 创建与 `plugin.json` 中 `version` 一致的 GitHub Release（例如标签 `v1.0.0`），并上传 `my-ext.zip` 作为附件。
-3. Fork `DEEIX-AI/plinth-extensions`，**仅新增** `registry/<id>.json`（遵循 [registration.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/registration.schema.json)）：
+2. 创建与 `plugin.json` 中 `version` 一致的 GitHub Release（例如标签 `v1.0.0`），并上传 `warm-paper.zip` 作为附件。
+3. Fork [plinth-registry](https://github.com/DEEIX-AI/plinth-registry)，仅新增 `registry/<id>.json`。按[登记规范](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json)替换下方示例字段，包括附件的实际 SHA-256。
 
 ```json
 {
@@ -75,7 +78,7 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
   "tag": "v1.0.0",
   "asset": "warm-paper.zip",
   "sha256": "<64 位小写十六进制 SHA-256>",
-  "minPlinth": "0.1.0-beta.5",
+  "minPlinth": "0.1.3",
   "summary": {
     "en": "Warm paper-inspired reading theme with light and dark palettes.",
     "zh": "温暖纸张风格的读写主题，内置浅色与深色两套配色。"
@@ -83,17 +86,17 @@ python3 scripts/check.py /path/to/my-ext --pack /path/to/my-ext.zip
 }
 ```
 
-4. 提交 PR 并对照模板逐项勾选确认。
-5. **切勿手工修改 `index.json`**——PR 合入 `main` 后，GitHub Actions 会自动校验并提交刷新后的目录索引。
+4. 对照[投稿要求](https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md)提交 PR。目录只登记发布信息，源码和 ZIP 留在作者仓库。
+5. 由工作流更新 `index.json` 和 `official.rev`。0.1.3 仅读取官方目录，无法通过商店发现新登记的社区条目。
 
 ## 6. 常见校验失败与退回原因
 
 | 错误 / 退回原因 | 原因与修复方式 |
 | --- | --- |
 | `strict JSON` / 重复键 | `plugin.json` 含注释、尾随逗号或重复键——请改为严格标准 JSON |
-| `SHA-256 mismatch` | 上传到 Release 的 ZIP 与本地校验的文件不一致——请重新上传并更新 `check.py` 输出的摘要 |
+| `SHA-256 mismatch` | 核对下载的 ZIP 和本地已验证的原件。若登记值填错，修正登记文件。若附件内容需要变更，发布新版本，保留原附件 |
 | `Missing README.md / LICENSE` | 非语言包扩展缺少必需文档——补齐文件、递增版本号后重新打包 |
-| `index.json modified` | PR 中误提交了 `index.json`——运行 `git checkout origin/main -- index.json` 还原 |
+| 误改生成文件 | 从 PR 中移除 `index.json` 和 `official.rev` 的改动，保留登记文件 |
 | `repository changed` | 已收录扩展默认禁止变更 `repository`；合法迁移须原维护者公开确认并经人工审核（见[版本维护与官方发布手册](./maintenance.md)） |
 | `id already exists` / `plinth.*` | ID 冲突或违规使用官方保留前缀 `plinth.*` |
 | 覆盖已发布的 Release 附件 | 只要包内容字节变动就必须递增 SemVer 版本号并发布新 Release，禁止覆盖旧附件 |

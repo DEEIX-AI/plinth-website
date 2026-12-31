@@ -14,7 +14,7 @@
     },
     "extensions": {
       "question": "O Plinth oferece suporte a temas, pacotes de idioma e extensões?",
-      "answer": "Sim. Abra Configurações → Extensões para instalar temas, ícones de arquivo e pacotes de idioma oficiais e da comunidade. Você também pode criar suas próprias extensões sem escrever Rust e enviá-las ao plinth-extensions."
+      "answer": "Sim. Abra Configurações → Extensões para instalar temas, ícones de arquivo e pacotes de idioma oficiais e da comunidade. Você também pode criar suas próprias extensões sem escrever Rust e enviá-las ao plinth-registry."
     },
     "portable": {
       "question": "Se eu trocar de editor, preciso exportar as notas?",
@@ -860,7 +860,7 @@
     "emptyTitle": "Nenhuma extensão encontrada",
     "emptyDesc": "Limpe a busca ou troque de categoria.",
     "categoryEmptyTitle": "Ainda não há pacotes nesta categoria",
-    "categoryEmptyDesc": "Pacotes adicionados ao plinth-extensions aparecerão aqui.",
+    "categoryEmptyDesc": "Pacotes adicionados ao plinth-registry aparecerão aqui.",
     "categories": {
       "languages": "Idiomas",
       "themes": "Temas",

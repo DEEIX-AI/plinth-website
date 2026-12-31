@@ -14,7 +14,7 @@
     },
     "extensions": {
       "question": "Czy Plinth obsługuje motywy, pakiety językowe i rozszerzenia?",
-      "answer": "Tak. Otwórz Ustawienia → Rozszerzenia, aby zainstalować oficjalne i społecznościowe motywy, ikony plików oraz pakiety językowe. Możesz też tworzyć własne rozszerzenia bez pisania w Ruście i zgłaszać je do plinth-extensions."
+      "answer": "Tak. Otwórz Ustawienia → Rozszerzenia, aby zainstalować oficjalne i społecznościowe motywy, ikony plików oraz pakiety językowe. Możesz też tworzyć własne rozszerzenia bez pisania w Ruście i zgłaszać je do plinth-registry."
     },
     "portable": {
       "question": "Czy muszę eksportować notatki przed powrotem do innego edytora?",
@@ -860,7 +860,7 @@
     "emptyTitle": "Brak pasujących rozszerzeń",
     "emptyDesc": "Wyczyść wyszukiwanie lub zmień kategorię.",
     "categoryEmptyTitle": "Brak pakietów w tej kategorii",
-    "categoryEmptyDesc": "Pakiety dodane do plinth-extensions pojawią się tutaj.",
+    "categoryEmptyDesc": "Pakiety dodane do plinth-registry pojawią się tutaj.",
     "categories": {
       "languages": "Języki",
       "themes": "Motywy",

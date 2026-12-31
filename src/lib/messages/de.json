@@ -14,7 +14,7 @@
     },
     "extensions": {
       "question": "Unterstützt Plinth Themes, Sprachpakete und Erweiterungen?",
-      "answer": "Ja. Unter Einstellungen → Erweiterungen kannst du offizielle und Community-Themes, Dateisymbole und Sprachpakete installieren. Eigene Erweiterungen lassen sich ganz ohne Rust erstellen und bei plinth-extensions einreichen."
+      "answer": "Ja. Unter Einstellungen → Erweiterungen kannst du offizielle und Community-Themes, Dateisymbole und Sprachpakete installieren. Eigene Erweiterungen lassen sich ganz ohne Rust erstellen und bei plinth-registry einreichen."
     },
     "portable": {
       "question": "Muss ich meine Notizen exportieren, wenn ich wieder wechsle?",
@@ -860,7 +860,7 @@
     "emptyTitle": "Keine passenden Erweiterungen",
     "emptyDesc": "Lösche die Suche oder wähle eine andere Kategorie.",
     "categoryEmptyTitle": "Noch keine Pakete in dieser Kategorie",
-    "categoryEmptyDesc": "Sobald Pakete in plinth-extensions aufgenommen werden, erscheinen sie hier.",
+    "categoryEmptyDesc": "Sobald Pakete in plinth-registry aufgenommen werden, erscheinen sie hier.",
     "categories": {
       "languages": "Sprachen",
       "themes": "Themes",

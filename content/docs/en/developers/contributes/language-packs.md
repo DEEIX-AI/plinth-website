@@ -73,7 +73,7 @@ The single source of truth for edits is `DEEIX-AI/plinth-extensions/official/lan
 
 `zh-TW`, `ja-JP`, `ko-KR`, `de-DE`, `fr-FR`, `es-ES`, `pt-BR`, `it-IT`, `nl-NL`, `pl-PL`, `sv-SE`, `hi-IN`
 
-Whenever you modify an official language pack, bump the `version` in `plugin.json`. Once the PR is merged, CI automatically builds and publishes the new release ZIP and refreshes `index.json`.
+Follow [Maintenance & Releases](../maintenance.md) to prepare pack versions and the translation baseline. The verified stable release workflow publishes the ZIPs. Ordinary documentation merges keep the public index unchanged.
 
 ## 5. Selection and Fallback Behavior
 

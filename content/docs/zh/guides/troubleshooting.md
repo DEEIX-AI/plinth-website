@@ -52,7 +52,7 @@ Plinth 为开源项目，暂未购买 Apple 付费公证，macOS 会默认拦截
 
 ### 手动安装扩展被拒绝
 
-桌面版仅接受**声明式纯资源扩展**（`themes`、`styleOverlays`、`iconThemes` 与独立单语 `localizations`）：
+0.1.3 只接受主题、样式覆盖层、图标与独立语言包。带 `templates` 或 `panels` 的包需要支持 [0.1.4 预览功能](../customization/extensions.md) 的桌面构建。
 
 - 只要包内声明了不受支持的贡献点或非空 `permissions`，桌面版会**整包拒绝加载**。
 - 确保根目录包含有效的 `plugin.json`（上架目录须为严格 JSON），且扩展 ID 合法。

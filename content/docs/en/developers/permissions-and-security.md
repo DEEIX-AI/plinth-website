@@ -6,7 +6,7 @@ Plinth keeps its extension surface minimal and safe by design: **all extensions 
 
 When scanning, staging, or installing an extension, Plinth evaluates **the entire package** as one unit:
 
-- Supported contribution points are strictly limited to `themes`, `styleOverlays`, `iconThemes`, and standalone single-locale `localizations`.
+- Version 0.1.3 supports `themes`, `styleOverlays`, `iconThemes` and standalone single-locale `localizations`. The 0.1.4 preview adds `templates` and optional `panels` that can invoke only templates in the same package.
 - Any package declaring unsupported contributions or non-empty `permissions` is **rejected in full**—none of its resources are loaded or installed.
 - Language packs (`localizations`) must contain exactly one locale and no other contribution types.
 - In `cargo xtask plugin check <dir> --json`, a `resourceIssue` of `null` means the package meets admission rules; otherwise it reports the specific rejection reason.
@@ -20,14 +20,14 @@ When scanning, staging, or installing an extension, Plinth evaluates **the entir
 
 ## Catalog Review Rules
 
-Every community extension submitted to [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions) must follow these rules:
+Every community extension submitted to [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) must follow these rules:
 
 1. **Declarative resources only.** Never declare executable commands or process permissions.
 2. **Offline-ready assets.** Bundle all fonts, icons, and covers locally inside the package; never fetch remote assets at runtime.
 3. **Transparent licensing & zero private data.** Include `README.md` and `LICENSE` (preserving upstream palette, icon, and font licenses) and never include tokens, keys, or personal data.
 
 > [!WARNING]
-> Automated checks (`scripts/check.py`, `scripts/catalog.py`, `scripts/translations.py`, `unittest`) verify structure, constraints, and SHA-256 digests only. Passing CI does not constitute a manual licensing certification.
+> Catalog checks verify the archive, digest and manifest. Licensing and content still need human review. Exclude `examples/`, `testdata/`, nested ZIPs and nested `plugin.json` files.
 
 ## Host Trust UI Protection
 

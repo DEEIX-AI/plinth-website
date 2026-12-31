@@ -9,7 +9,7 @@ The full Draft 2020-12 schema is available at [plugin.schema.json](https://githu
 
 ## Top-Level Fields (Strict Schema)
 
-The constraints below come from both `plugin.schema.json` and the catalog validator `scripts/catalog.py`:
+The package manifest describes capabilities. Put the minimum desktop version (`minPlinth`), release location and digest in the separate [catalog registration](./publishing.md).
 
 | Field | Required | Type / Exact Constraint | Description |
 | --- | :---: | --- | --- |
@@ -37,13 +37,16 @@ The constraints below come from both `plugin.schema.json` and the catalog valida
 | `styleOverlays` | Applies declarative style overlay TOML files on top of the active theme | [Theme Extensions](./contributes/themes.md) |
 | `iconThemes` | Provides custom SVG / PNG file icons for the file tree | [Icon Themes](./contributes/icon-themes.md) |
 | `localizations` | Adds a single BCP 47 Fluent `.ftl` UI language pack to **Settings → General → Display Language** (must be the sole contribution in the package) | [Language Packs](./contributes/language-packs.md) |
+| `templates` | One insertion command per Markdown template (0.1.4 preview) | [Writing templates](./contributes/templates.md) |
+| `panels` | Optional native right sidebar panel for this package's templates (0.1.4 preview) | [Right sidebar](./contributes/templates.md) |
 
 ## Localizing Extension Metadata (`locales/*.json`)
 
 To let your extension's name, description, and icon labels switch with Plinth's UI language, use `%key%` placeholders in your manifest and ship `locales/<BCP47>.json` files inside the package:
 
+`plugin.json` excerpt
+
 ```json
-// plugin.json excerpt
 {
   "name": "%name%",
   "contributes": {
@@ -54,8 +57,9 @@ To let your extension's name, description, and icon labels switch with Plinth's 
 }
 ```
 
+`locales/zh-CN.json`
+
 ```json
-// locales/zh-CN.json
 {
   "name": "纸墨图标",
   "iconLabel": "纸墨"
@@ -63,9 +67,9 @@ To let your extension's name, description, and icon labels switch with Plinth's 
 ```
 
 > [!NOTE]
-> `locales/*.json` only translates your extension's own name, description, and icon labels — it **cannot override Plinth's main application UI strings**. To translate the application UI, contribute a Fluent `.ftl` language pack via `contributes.localizations`.
+> Use `locales/*.json` for package names, descriptions, icon labels, template titles and panel titles. UI language packs use a separate `localizations` contribution and Fluent files.
 
-## Key Diagnostic Fields (`cargo xtask plugin check --json`)
+## Key Diagnostic Fields (`cargo xtask plugin check <zip>`)
 
 When running in a source checkout, the diagnostic report includes:
 
@@ -73,6 +77,7 @@ When running in a source checkout, the diagnostic report includes:
 - `canActivate`: Whether the package passes resource admission and has loadable assets.
 - `resourceIssue`: `null` if the package satisfies resource-only rules; otherwise explains why it was rejected.
 - `themes` / `styleOverlays` / `iconThemes` / `localizations`: Loaded assets and translation coverage diagnostics.
+- Development builds also report `templates`, `panels` and the local example flag `developmentOnly`.
 
 ## See Also
 

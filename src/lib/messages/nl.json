@@ -14,7 +14,7 @@
     },
     "extensions": {
       "question": "Ondersteunt Plinth thema’s, taalpakketten en extensies?",
-      "answer": "Ja. Open Instellingen → Extensies om officiële en community-thema’s, bestandspictogrammen en taalpakketten te installeren. Je kunt ook zonder Rust eigen extensies bouwen en indienen bij plinth-extensions."
+      "answer": "Ja. Open Instellingen → Extensies om officiële en community-thema’s, bestandspictogrammen en taalpakketten te installeren. Je kunt ook zonder Rust eigen extensies bouwen en indienen bij plinth-registry."
     },
     "portable": {
       "question": "Moet ik mijn notities exporteren als ik weer van editor wissel?",
@@ -860,7 +860,7 @@
     "emptyTitle": "Geen overeenkomende extensies",
     "emptyDesc": "Wis je zoekopdracht of kies een andere categorie.",
     "categoryEmptyTitle": "Nog geen pakketten in deze categorie",
-    "categoryEmptyDesc": "Zodra pakketten in plinth-extensions staan, verschijnen ze hier.",
+    "categoryEmptyDesc": "Zodra pakketten in plinth-registry staan, verschijnen ze hier.",
     "categories": {
       "languages": "Talen",
       "themes": "Thema’s",

@@ -52,7 +52,7 @@ The built-in Terminal depends on the `plinth-pty` helper binary shipped with the
 
 ### Manual Extension Install Is Rejected
 
-Desktop releases accept **declarative resource extensions** only (`themes`, `styleOverlays`, `iconThemes`, and standalone single-locale `localizations`):
+Version 0.1.3 accepts themes, style overlays, icons and standalone language packs. Packages with `templates` or `panels` require a desktop build with [0.1.4 preview support](../customization/extensions.md).
 
 - Any package declaring unsupported contributions or non-empty `permissions` is **rejected in full**.
 - Confirm the package root contains a valid `plugin.json` manifest (strict JSON is required for catalog packages) and a valid extension ID.

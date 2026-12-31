@@ -14,7 +14,7 @@
     },
     "extensions": {
       "question": "Stöder Plinth teman, språkpaket och tillägg?",
-      "answer": "Ja. Öppna Inställningar → Tillägg för att installera officiella och community-skapade teman, filikoner och språkpaket. Du kan också bygga egna tillägg utan att skriva Rust och skicka in dem till plinth-extensions."
+      "answer": "Ja. Öppna Inställningar → Tillägg för att installera officiella och community-skapade teman, filikoner och språkpaket. Du kan också bygga egna tillägg utan att skriva Rust och skicka in dem till plinth-registry."
     },
     "portable": {
       "question": "Måste jag exportera anteckningarna om jag byter tillbaka?",
@@ -860,7 +860,7 @@
     "emptyTitle": "Inga matchande tillägg",
     "emptyDesc": "Rensa sökningen eller byt kategori.",
     "categoryEmptyTitle": "Inga paket i denna kategori ännu",
-    "categoryEmptyDesc": "Paket som godkänns i plinth-extensions visas här.",
+    "categoryEmptyDesc": "Paket som godkänns i plinth-registry visas här.",
     "categories": {
       "languages": "Språk",
       "themes": "Teman",

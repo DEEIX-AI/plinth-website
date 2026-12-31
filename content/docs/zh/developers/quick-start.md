@@ -97,12 +97,14 @@ python3 scripts/check.py /path/to/quiet-night --pack /path/to/quiet-night.zip
 
 1. 将 `quiet-night/` 推送到你自己的公开 GitHub 仓库。
 2. 创建与版本号对应的 GitHub Release（例如标签 `v1.0.0`），并将 `quiet-night.zip` 作为附件上传。
-3. 在你 Fork 的 `DEEIX-AI/plinth-extensions` 仓库中，**仅新增** `registry/yourname.quiet-night.json`（填入你的仓库名、Release 标签、ZIP 文件名与第 3 步输出的 SHA-256）。
-4. 提交 PR（**不要修改 `index.json`**）。审核合入 `main` 后，CI 会自动校验并刷新线上扩展目录。
+3. 在你 Fork 的 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 仓库中，**仅新增** `registry/yourname.quiet-night.json`（填入你的仓库名、Release 标签、ZIP 文件名与第 3 步输出的 SHA-256）。
+4. 向该目录仓库提交 PR。保留生成的 `index.json` 和 `official.rev` 原样。0.1.3 客户端仍然读取旧版官方目录。
 
 完整审核标准见[校验、打包与上架商店](./publishing.md)。
 
 ## 延伸阅读
+
+- [开发写作模板与右侧栏面板](./contributes/templates.md)
 
 - [清单规范（plugin.json）](./manifest.md)
 - [编写配色与排版主题（theme.toml）](./custom-themes.md)

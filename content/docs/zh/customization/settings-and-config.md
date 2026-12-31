@@ -153,7 +153,7 @@
 | `terminal.enabled` / `position` / `scrollback` | 布尔值 / `"bottom"`\|`"right"` / `0–1000000` | `false` / `"bottom"` / `10000` | 内置终端开关、停靠位置与回滚行数 |
 | `format.onSave` / `format.fixOnSave` / `format.commands` | 布尔值 / 布尔值 / 对象映射 | `false` / `false` / 无 | 保存时格式化与修复命令 |
 | `keyboard.shortcuts` | 命令 → 按键数组映射 | 无 | 自定义快捷键覆写（空数组解绑） |
-| `experimental.extensions` | 布尔值 | `true` | 启用声明式资源扩展（主题、样式覆盖层、文件图标与界面语言包） |
+| `experimental.extensions` | 布尔值 | `true` | [扩展总开关](./extensions.md)，管理主题、样式覆盖层、文件图标及语言包。0.1.4 预览还包括写作模板及面板。 |
 
 ## 延伸阅读
 
