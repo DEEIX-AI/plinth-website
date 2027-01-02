@@ -249,7 +249,7 @@ async function main() {
   }
 
   // 2. Core site section cards
-  for (const section of ["downloads", "extensions", "privacy", "theme-builder"]) {
+  for (const section of ["downloads", "extensions", "themes", "privacy", "theme-builder"]) {
     for (const lang of ["en", "zh"]) {
       const rel = `og/${section}-${lang}.png`;
       if (shouldRender(rel)) {
@@ -422,6 +422,9 @@ async function main() {
         proc.kill("SIGTERM");
       });
     }
+    // Chrome helpers can inherit these pipes and keep Node alive after the browser exits.
+    proc?.stdout?.destroy();
+    proc?.stderr?.destroy();
     try {
       await rm(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     } catch {

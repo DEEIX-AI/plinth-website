@@ -1,7 +1,7 @@
 import { DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
 import { ArrowUpRight } from "lucide-react";
 import { useId } from "react";
-import type { Locale } from "@/lib/content";
+import { mainSiteHref, type Locale } from "@/lib/content";
 import type { RenderedDoc } from "@/lib/docs/loader";
 import { getDocHref, getDocsSections } from "@/lib/docs/manifest";
 
@@ -188,7 +188,7 @@ export function DocsIndex({ doc, locale }: { doc: Pick<RenderedDoc, "toc">; loca
           {topics.map(([zhTitle, zhDesc, enTitle, enDesc, slug, squares], idx) => (
             <a
               key={slug}
-              href={getDocHref(locale, slug.split("/"), "stable")}
+              href={mainSiteHref(getDocHref(locale, slug.split("/"), "stable"))}
               className="docs-feature-card"
             >
               <FeatureGrid size={18 + (idx % 3) * 4} squares={squares} />
@@ -220,7 +220,7 @@ export function DocsIndex({ doc, locale }: { doc: Pick<RenderedDoc, "toc">; loca
               <ul>
                 {section.items.map((item) => (
                   <li key={item.sourcePath}>
-                    <a href={getDocHref(locale, item.slug, "stable")}>
+                    <a href={mainSiteHref(getDocHref(locale, item.slug, "stable"))}>
                       {item.title[locale]}
                     </a>
                   </li>
@@ -232,7 +232,7 @@ export function DocsIndex({ doc, locale }: { doc: Pick<RenderedDoc, "toc">; loca
                   <ul>
                     {subgroup.items.map((item) => (
                       <li key={item.sourcePath}>
-                        <a href={getDocHref(locale, item.slug, "stable")}>
+                        <a href={mainSiteHref(getDocHref(locale, item.slug, "stable"))}>
                           {item.title[locale]}
                         </a>
                       </li>

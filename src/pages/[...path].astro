@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Site from "@/layouts/Site.astro";
+import Themes from "@/components/Themes.astro";
 import Home from "@/components/Home.astro";
 import { SiteFrame } from "@/components/SiteFrame";
 import { DownloadsPage } from "@/components/DownloadsPage";
@@ -8,32 +9,71 @@ import { ExtensionsPage } from "@/components/ExtensionsPage";
 import { PrivacyPage } from "@/components/PrivacyPage";
 import { locales, localizedPath, pages, sourceLocale, type SiteLocale, type SitePage } from "@/lib/languages";
 import { getMessages } from "@/lib/messages";
-import { siteMetadata } from "@/lib/seo";
+import { ExtensionDetail } from "@/components/ExtensionDetail";
+import { extensionsCatalog, type ExtensionEntry } from "@/lib/extensions-catalog";
+import { sectionOgImage } from "@/lib/og";
+import { pageMetadata, siteMetadata } from "@/lib/seo";
 import { releaseInfo, changelogFor } from "@/lib/release-snapshot";
 
-export const getStaticPaths = (() =>
-  locales.flatMap((locale) => pages.map((page) => ({
-    params: { path: localizedPath(locale, page === "home" ? "/" : "/" + page).slice(1) || undefined },
-    props: { locale, page },
-  })))
-) satisfies GetStaticPaths;
+import { Releases } from "@/components/Releases";
 
-interface Props { locale: SiteLocale; page: SitePage }
-const { locale, page } = Astro.props;
+export const getStaticPaths = (async () => {
+  return locales.flatMap((locale) => [
+    ...pages.map((page) => ({
+      params: { path: localizedPath(locale, page === "home" ? "/" : "/" + page).slice(1) || undefined },
+      props: { locale, page },
+    })),
+    ...extensionsCatalog.map((item) => ({
+      params: { path: localizedPath(locale, "/extensions/" + item.id).slice(1) },
+      props: { locale, page: "extensions" as const, item },
+    })),
+  ]);
+}) satisfies GetStaticPaths;
+
+interface Props { locale: SiteLocale; page: SitePage; item?: ExtensionEntry }
+const { locale, page, item } = Astro.props;
 const m = getMessages(locale);
+const meta = item ? pageMetadata(
+  locale, "/extensions/" + item.id, item.name,
+  sourceLocale(locale) === "zh-CN" ? item.summary.zh : item.summary.en,
+  { ogImage: sectionOgImage(locale, item.categories.includes("themes") ? "themes" : "extensions") },
+) : siteMetadata(locale, page);
+const legacyIds = extensionsCatalog
+  .filter(entry => page === "extensions" || entry.categories.includes("themes"))
+  .map(entry => entry.id);
+const catalog = localizedPath(locale, "/extensions");
 const shared = { locale, ui: m.ui };
 const releases = page === "downloads" ? await releaseInfo() : null;
 const history = page === "downloads" ? await changelogFor(sourceLocale(locale)) : null;
 ---
-<Site locale={locale} meta={siteMetadata(locale, page)} home={page === "home"}>
+<Site locale={locale} meta={meta} home={page === "home"}>
   {page === "home" && <Home locale={locale} />}
   {page === "privacy" && (
     <SiteFrame client:load {...shared} page="privacy">
       <PrivacyPage locale={locale} />
     </SiteFrame>
   )}
-  {page === "extensions" && <ExtensionsPage client:load {...shared} extensionsPage={m.extensionsPage} />}
+  {page === "themes" && (
+    <SiteFrame client:load {...shared} page="themes">
+      <Themes locale={locale} />
+    </SiteFrame>
+  )}
+  {!item && (page === "extensions" || page === "themes") && (
+    <script define:vars={{ legacyIds, catalog }}>
+      function followPackageHash() {
+        let id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        if (legacyIds.includes(id)) location.replace(catalog + "/" + id + location.search);
+      }
+      followPackageHash();
+      window.addEventListener("hashchange", followPackageHash);
+    </script>
+  )}
+  {item && <ExtensionDetail client:load {...shared} selected={item} copy={m.extensionsPage} />}
+  {page === "extensions" && !item && <ExtensionsPage client:load {...shared} extensionsPage={m.extensionsPage} />}
   {page === "downloads" && releases && history && (
-    <DownloadsPage client:load {...shared} {...releases} {...history} changelogCopy={m.changelogPage} />
+    <DownloadsPage client:load {...shared} release={releases.release} changelogCopy={m.changelogPage}>
+      <Releases locale={locale} entries={history} stableVersion={releases.release.version} />
+    </DownloadsPage>
   )}
 </Site>

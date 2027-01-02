@@ -343,6 +343,27 @@
     "securityLabel": "私下報告漏洞"
   },
   "ui": {
+    "navigation": {
+      "guide": "使用指南",
+      "start": "快速上手",
+      "install": "安裝與更新",
+      "migrate": "移轉指南",
+      "shortcuts": "快速鍵",
+      "recovery": "備份與還原",
+      "trouble": "疑難排解",
+      "ecosystem": "擴充功能與主題",
+      "catalog": "擴充功能目錄",
+      "gallery": "主題藝廊",
+      "templates": "寫作範本",
+      "development": "開發與貢獻",
+      "developerDocs": "開發者文件",
+      "makeTheme": "製作主題",
+      "submit": "提交擴充功能",
+      "contribute": "參與貢獻",
+      "performance": "效能實測",
+      "themes": "主題",
+      "languages": "語言包"
+    },
     "heading": "Markdown，邊寫邊排版。",
     "lead": "純 Rust 原生 Markdown 編輯器 —— 零 WebView，離線公式與圖表，萬篇本地 .md 筆記秒搜，無需登入。",
     "languagePrivacy": "網站將語言偏好和關閉提示的記錄儲存在此瀏覽器中。",
@@ -476,6 +497,7 @@
     "latestVersion": "目前版本",
     "releasedOn": "發布於",
     "resourcesMenu": {
+      "themesDesc": "預覽 Plinth 寫作主題，或在主題工坊設計自己的配色和排版。",
       "productGroup": "Plinth",
       "communityGroup": "社群與說明",
       "fontsDesc": "138 款開源可商用字型，按需校驗下載",

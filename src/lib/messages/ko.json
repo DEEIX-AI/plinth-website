@@ -343,6 +343,27 @@
     "securityLabel": "보안 취약점 비공개 신고"
   },
   "ui": {
+    "navigation": {
+      "guide": "사용 가이드",
+      "start": "빠른 시작",
+      "install": "설치 및 업데이트",
+      "migrate": "이전 가이드",
+      "shortcuts": "단축키",
+      "recovery": "백업 및 복원",
+      "trouble": "문제 해결",
+      "ecosystem": "확장 및 테마",
+      "catalog": "확장 목록",
+      "gallery": "테마 갤러리",
+      "templates": "글쓰기 템플릿",
+      "development": "개발 및 기여",
+      "developerDocs": "개발자 문서",
+      "makeTheme": "테마 만들기",
+      "submit": "확장 제출",
+      "contribute": "기여하기",
+      "performance": "성능 테스트",
+      "themes": "테마",
+      "languages": "언어 팩"
+    },
     "heading": "쓰는 대로 정리되는 Markdown.",
     "lead": "Rust로 만든 네이티브 Markdown 편집기. WebView 제로, 오프라인 수식·다이어그램, 10,000개 로컬 .md 노트 즉시 검색.",
     "languagePrivacy": "이 사이트는 선택한 언어와 언어 제안을 닫은 기록을 브라우저에 저장합니다.",
@@ -476,6 +497,7 @@
     "latestVersion": "최신 버전",
     "releasedOn": "배포일",
     "resourcesMenu": {
+      "themesDesc": "Plinth 테마를 미리 보거나 테마 빌더에서 색상과 글꼴을 직접 설정하세요.",
       "productGroup": "Plinth",
       "communityGroup": "커뮤니티 및 안내",
       "fontsDesc": "SIL OFL 1.1 오픈소스 글꼴 138종",

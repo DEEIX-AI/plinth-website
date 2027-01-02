@@ -9,7 +9,7 @@ import {
   type SitePage,
 } from "./languages";
 import { getMessages } from "./messages";
-import { DISCORD_URL, DOCS_URL, REPO_URL, SITE_URL, X_HANDLE, X_URL } from "@/lib/content";
+import { DISCORD_URL, REPO_URL, SITE_URL, X_HANDLE, X_URL } from "@/lib/content";
 import { docOgImage, homeOgImage, OG_HEIGHT, OG_WIDTH, sectionOgImage } from "./og";
 
 export const ASSETS_URL = (
@@ -167,9 +167,8 @@ export function pageMetadata(
 ) {
   const base = buildMetadata(locale);
   const docs = path === "/docs" || path.startsWith("/docs/");
-  const origin = docs ? DOCS_URL : SITE_URL;
   const available = docs ? docLocales : locales;
-  const url = origin + localizedPath(locale, path);
+  const url = SITE_URL + localizedPath(locale, path);
   const shareTitle = title + " · Plinth";
   return {
     ...base,
@@ -177,7 +176,7 @@ export function pageMetadata(
     description,
     alternates: {
       canonical: url,
-      languages: alternates(path, origin, available),
+      languages: alternates(path, SITE_URL, available),
     },
     openGraph: {
       ...base.openGraph,
@@ -239,6 +238,14 @@ const originalCopy = {
 
 export function siteMetadata(locale: SiteLocale, section: SitePage) {
   if (section === "home") return buildMetadata(locale);
+  if (section === "themes") {
+    const { ui } = getMessages(locale);
+    const title = ui.navigation.gallery + " · Plinth";
+    return pageMetadata(locale, "/themes", title, ui.resourcesMenu.themesDesc, {
+      ogImage: sectionOgImage(locale, section),
+      ogImageAlt: title,
+    });
+  }
   if (locale === "en" || locale === "zh-CN") {
     const [title, description] = originalCopy[locale][section];
     return pageMetadata(locale, "/" + section, title, description, {

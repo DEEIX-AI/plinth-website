@@ -8,5 +8,6 @@ Disallow: /discord
 Disallow: /go/
 
 Sitemap: ${SITE_URL}/sitemap.xml
+Sitemap: ${SITE_URL}/docs-sitemap.xml
 `);
 }

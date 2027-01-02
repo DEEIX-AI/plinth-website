@@ -343,6 +343,27 @@
     "securityLabel": "सुरक्षा समस्या की निजी रिपोर्ट करें"
   },
   "ui": {
+    "navigation": {
+      "guide": "उपयोग गाइड",
+      "start": "शुरुआत करें",
+      "install": "इंस्टॉल और अपडेट",
+      "migrate": "माइग्रेशन गाइड",
+      "shortcuts": "कीबोर्ड शॉर्टकट",
+      "recovery": "बैकअप और रिकवरी",
+      "trouble": "समस्या निवारण",
+      "ecosystem": "एक्सटेंशन और थीम",
+      "catalog": "एक्सटेंशन सूची",
+      "gallery": "थीम गैलरी",
+      "templates": "लेखन टेम्पलेट",
+      "development": "विकास और योगदान",
+      "developerDocs": "डेवलपर गाइड",
+      "makeTheme": "थीम बनाएँ",
+      "submit": "एक्सटेंशन सबमिट करें",
+      "contribute": "योगदान दें",
+      "performance": "प्रदर्शन परीक्षण",
+      "themes": "थीम",
+      "languages": "भाषाएँ"
+    },
     "heading": "लिखते ही Markdown का फ़ॉर्मैट तैयार।",
     "lead": "Rust में बना नेटिव Markdown एडिटर — बिना WebView, ऑफ़लाइन LaTeX और Mermaid, लोकल .md नोट्स की तेज़ खोज।",
     "languagePrivacy": "यह साइट चुनी गई भाषा और भाषा का सुझाव बंद करने की जानकारी इसी ब्राउज़र में सहेजती है।",
@@ -476,6 +497,7 @@
     "latestVersion": "नवीनतम संस्करण",
     "releasedOn": "जारी",
     "resourcesMenu": {
+      "themesDesc": "Plinth की थीम देखें या अपनी पसंद के रंग और फ़ॉन्ट चुनें।",
       "productGroup": "Plinth",
       "communityGroup": "समुदाय",
       "fontsDesc": "138 SIL OFL 1.1 ओपन-सोर्स फ़ॉन्ट",

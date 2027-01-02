@@ -343,6 +343,27 @@
     "securityLabel": "Kwetsbaarheid privé melden"
   },
   "ui": {
+    "navigation": {
+      "guide": "Handleiding",
+      "start": "Snel aan de slag",
+      "install": "Installatie en updates",
+      "migrate": "Overstappen",
+      "shortcuts": "Sneltoetsen",
+      "recovery": "Back-up en herstel",
+      "trouble": "Problemen oplossen",
+      "ecosystem": "Extensies en thema’s",
+      "catalog": "Extensiecatalogus",
+      "gallery": "Themagalerij",
+      "templates": "Schrijfsjablonen",
+      "development": "Ontwikkeling",
+      "developerDocs": "Ontwikkelaarsgids",
+      "makeTheme": "Thema maken",
+      "submit": "Extensie indienen",
+      "contribute": "Bijdragen",
+      "performance": "Prestaties",
+      "themes": "Thema’s",
+      "languages": "Talen"
+    },
     "heading": "Markdown met directe opmaak.",
     "lead": "Native Rust Markdown-editor — zonder WebView, offline LaTeX & Mermaid en directe lokale zoekfunctie.",
     "languagePrivacy": "Deze website onthoudt in je browser welke taal je koos en of je de taalsuggestie sloot.",
@@ -476,6 +497,7 @@
     "latestVersion": "Nieuwste versie",
     "releasedOn": "Uitgebracht",
     "resourcesMenu": {
+      "themesDesc": "Bekijk Plinth-thema’s of ontwerp je eigen kleuren en typografie.",
       "productGroup": "Plinth",
       "communityGroup": "Community",
       "fontsDesc": "138 SIL OFL 1.1 lettertypen",

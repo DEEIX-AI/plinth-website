@@ -343,6 +343,27 @@
     "securityLabel": "脆弱性を非公開で報告"
   },
   "ui": {
+    "navigation": {
+      "guide": "使い方",
+      "start": "はじめに",
+      "install": "インストールと更新",
+      "migrate": "移行ガイド",
+      "shortcuts": "ショートカット",
+      "recovery": "バックアップと復元",
+      "trouble": "トラブル対処",
+      "ecosystem": "拡張機能とテーマ",
+      "catalog": "拡張機能一覧",
+      "gallery": "テーマギャラリー",
+      "templates": "執筆テンプレート",
+      "development": "開発と貢献",
+      "developerDocs": "開発者向け文書",
+      "makeTheme": "テーマを作る",
+      "submit": "拡張機能を公開",
+      "contribute": "貢献する",
+      "performance": "ベンチマーク",
+      "themes": "テーマ",
+      "languages": "言語パック"
+    },
     "heading": "書くそばから整う Markdown。",
     "lead": "Rust 製のネイティブ Markdown エディタ。WebView ゼロ、オフライン数式・図表、10,000 ノートを即座に検索。アカウント不要。",
     "languagePrivacy": "このサイトは、選択した言語と言語の提案を閉じたことをブラウザに記録します。",
@@ -476,6 +497,7 @@
     "latestVersion": "最新バージョン",
     "releasedOn": "公開日",
     "resourcesMenu": {
+      "themesDesc": "Plinth のテーマをプレビューしたり、テーマビルダーで配色や書式を調整したりできます。",
       "productGroup": "Plinth",
       "communityGroup": "コミュニティと規約",
       "fontsDesc": "SIL OFL 1.1 の厳選 138 書体",

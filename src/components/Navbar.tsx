@@ -7,11 +7,12 @@ import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LanguageMenu, LanguageSuggestion } from "./LanguageMenu";
 import { PlinthLogo } from "./PlinthLogo";
+import { TryEditorButton } from "./TryEditorButton";
 import { ThemeToggle } from "./ThemeToggle";
 import {
   DISCORD_URL,
   REPO_URL,
-  docsSiteHref,
+  mainSiteHref,
   type SiteLocale,
   sitePaths,
   type SitePage,
@@ -29,9 +30,10 @@ export function Navbar({
   currentPath?: SitePage;
 }) {
   const m = useMessages();
-  const { home, extensions, themeBuilder, docs, downloads } = sitePaths(locale);
+  const { home, releases, extensions, themes, docs, downloads } = sitePaths(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
 
   const isPrimaryDownload = currentPath !== "home" && currentPath !== "downloads";
@@ -43,15 +45,26 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    header.current?.querySelector<HTMLAnchorElement>("nav a")?.focus();
+    const dismiss = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
   const closeMenu = () => setOpen(false);
 
   return (
     <>
       <header
+        ref={header}
         className="masthead"
         data-scrolled={scrolled}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
             closeMenu();
           }
         }}
@@ -68,6 +81,7 @@ export function Navbar({
           </a>
           <div className="mast-right">
             <nav id="site-links" data-open={open} aria-label={m.ui.main}>
+              <a href={mainSiteHref(docs)} onClick={closeMenu}>{m.ui.docs}</a>
               <a
                 href={extensions}
                 aria-current={currentPath === "extensions" ? "page" : undefined}
@@ -75,15 +89,25 @@ export function Navbar({
               >
                 {m.ui.extensions}
               </a>
-              <a href={themeBuilder} onClick={closeMenu}>
-                {m.ui.themeBuilder}
+              <a
+                href={themes}
+                aria-current={currentPath === "themes" ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {m.ui.navigation.themes}
               </a>
-              <a href={docsSiteHref(docs)} onClick={closeMenu}>
-                {m.ui.docs}
-              </a>
+              <a href={releases} onClick={closeMenu}>{m.ui.changelog}</a>
+              <TryEditorButton
+                workspace="journal"
+                className="nav-trial"
+                label={m.ui.live}
+                showIcon={false}
+                onOpen={() => {
+                  if (open) menu.current?.focus();
+                  closeMenu();
+                }}
+              />
             </nav>
-
-            <span className="mast-divider" aria-hidden="true" />
             <div className="mast-tools">
               <LanguageMenu locale={locale} page={currentPath} compact />
               <a

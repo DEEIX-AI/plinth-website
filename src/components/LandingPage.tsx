@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { SiteFrame, type FrameProps } from "./SiteFrame";
-import { HomePlayground } from "./Playback";
+import { Download } from "lucide-react";
+import { sitePaths } from "@/lib/content";
+import { ClosingLandscape } from "./ClosingLandscape";
 import { ProductTour } from "./ProductTour";
 import { TryEditorButton } from "./TryEditorButton";
 
@@ -29,27 +31,36 @@ export function LandingPage({
   return (
     <SiteFrame locale={locale} ui={ui} page="home">
       <main className="wrap">
-        <HomePlayground locale={locale}>
-          <ProductTour locale={locale} scenes={scenes} />
+        <ProductTour locale={locale} scenes={scenes} />
 
-          {focus}
+        {focus}
 
-          <section className="chapter home-perf" id="performance">
-            <p className="eyebrow">
-              02 <i />
-              {performanceLabels.label}
-            </p>
-            {benchmarks}
-            <div className="home-perf-foot">
-              {method}
-              <div className="home-perf-actions">
-                <TryEditorButton workspace="scroll" label={performanceLabels.tryLong} />
-              </div>
+        <section className="chapter home-perf" id="performance">
+          <p className="eyebrow">
+            02 <i />
+            {performanceLabels.label}
+          </p>
+          {benchmarks}
+          <div className="home-perf-foot">
+            {method}
+            <div className="home-perf-actions">
+              <TryEditorButton workspace="scroll" label={performanceLabels.tryLong} />
             </div>
-          </section>
-        </HomePlayground>
-
+          </div>
+        </section>
         {closing}
+
+        <section className="home-closing" id="resume">
+          <ClosingLandscape />
+          <h2>{ui.resume}</h2>
+          <div className="actions">
+            <TryEditorButton className="pill" workspace="journal" label={ui.live} />
+            <a className="pill solid" href={sitePaths(locale).downloads}>
+              <Download size={15} aria-hidden="true" />
+              {ui.get}
+            </a>
+          </div>
+        </section>
       </main>
     </SiteFrame>
   );

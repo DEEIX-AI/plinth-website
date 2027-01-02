@@ -53,7 +53,7 @@ export function DocsHeader({
             </button>
             <a
               className="nav-icon"
-              href={targetLangHref}
+              href={mainSiteHref(targetLangHref)}
               hrefLang={isZh ? "en" : "zh-CN"}
               aria-label={isZh ? "Switch to English" : "切换到简体中文"}
               title={isZh ? "Switch to English" : "切换到简体中文"}

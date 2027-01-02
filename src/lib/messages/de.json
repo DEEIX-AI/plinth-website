@@ -343,6 +343,27 @@
     "securityLabel": "Sicherheitslücke vertraulich melden"
   },
   "ui": {
+    "navigation": {
+      "guide": "Handbuch",
+      "start": "Schnellstart",
+      "install": "Installation und Updates",
+      "migrate": "Umstieg",
+      "shortcuts": "Tastenkürzel",
+      "recovery": "Sichern und Wiederherstellen",
+      "trouble": "Fehlerbehebung",
+      "ecosystem": "Erweiterungen & Themes",
+      "catalog": "Erweiterungen",
+      "gallery": "Theme-Galerie",
+      "templates": "Schreibvorlagen",
+      "development": "Entwicklung",
+      "developerDocs": "Entwicklerdoku",
+      "makeTheme": "Theme erstellen",
+      "submit": "Erweiterung einreichen",
+      "contribute": "Mitwirken",
+      "performance": "Benchmarks",
+      "themes": "Themes",
+      "languages": "Sprachen"
+    },
     "heading": "Markdown mit Live-Formatierung.",
     "lead": "Nativer Rust-Markdown-Editor — ohne WebView, Offline-LaTeX & Mermaid, schnelle Suche in lokalen .md-Dateien.",
     "languagePrivacy": "Diese Website speichert Ihre Sprachwahl und das Schließen des Sprachhinweises in diesem Browser.",
@@ -476,6 +497,7 @@
     "latestVersion": "Aktuelle Version",
     "releasedOn": "Erschienen",
     "resourcesMenu": {
+      "themesDesc": "Entdecke Plinth-Themes oder gestalte Farben und Schrift im Theme-Editor.",
       "productGroup": "Plinth",
       "communityGroup": "Community & Info",
       "fontsDesc": "138 kuratierte SIL-OFL-1.1-Schriften",

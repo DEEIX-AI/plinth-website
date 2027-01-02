@@ -7,6 +7,7 @@ import { documentationVersion } from "../src/lib/releases.ts";
 import { getAllDocEntries, getDocHref } from "../src/lib/docs/manifest.ts";
 import { docLocales, languages, locales, localizedPath, sections } from "../src/lib/languages.ts";
 
+const catalog = JSON.parse(readFileSync(new URL("../src/lib/extensions-catalog.json", import.meta.url), "utf8"));
 const exported = (file) => new URL("../out/" + file, import.meta.url);
 const read = (file) => readFileSync(exported(file), "utf8");
 const absolute = (url) => new URL(url).href;
@@ -74,15 +75,68 @@ test("site sitemap matches localized HTML and social metadata", () => {
   checkPages(
     "sitemap.xml",
     process.env.NEXT_PUBLIC_SITE_URL || "https://plinthwrite.com",
-    ["/", ...sections.map((section) => "/" + section)],
+    ["/", ...sections.map((section) => "/" + section), ...catalog.map(item => "/extensions/" + item.id)],
     locales,
   );
 });
 
-test("documentation advertises only published translations on the docs domain", () => {
+test("localized navigation points to published pages and anchors", () => {
+  const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://plinthwrite.com").origin;
+  const fileFor = (path) => (path === "/" ? "index" : path.slice(1)) + ".html";
+  for (const locale of locales) {
+    const home = read(fileFor(localizedPath(locale, "/")));
+    const header = home.match(/<header class="masthead"[^>]*>(.*?)<\/header>/s)?.[1];
+    const footer = home.match(/<footer class="site-footer"[^>]*>(.*?)<\/footer>/s)?.[1];
+    assert.ok(header && footer, locale);
+    const links = [...header.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(links[1], origin + (locale.startsWith("zh-") ? "/zh/docs" : "/docs"));
+    assert.deepEqual(links.slice(2, 5), [
+      localizedPath(locale, "/extensions"),
+      localizedPath(locale, "/themes"),
+      localizedPath(locale, "/downloads#releases"),
+    ]);
+    for (const [, href] of (header + footer).matchAll(/href="([^"]+)"/g)) {
+      const url = new URL(href, origin);
+      if (url.origin !== origin || url.pathname === "/discord") continue;
+      const file = fileFor(url.pathname);
+      assert.ok(existsSync(exported(file)), href);
+      if (url.hash) assert.ok(read(file).includes('id="' + url.hash.slice(1) + '"'), href);
+    }
+    const downloads = read(fileFor(localizedPath(locale, "/downloads")));
+    assert.equal(downloads.match(/class="cl-timeline"/g)?.length, 1);
+    assert.doesNotMatch(downloads, /cl-switch|dl-channel-switch/);
+    const dates = [...downloads.matchAll(/<article class="cl-entry"[^>]*>.*?<time date[Tt]ime="([^"]+)"/gs)].map(match => match[1]);
+    assert.ok(dates.length > 1);
+    assert.deepEqual(dates, [...dates].sort().reverse());
+    assert.ok(downloads.includes('id="releases"'));
+    assert.ok(downloads.includes('class="cl-body"'));
+    const jumps = [...downloads.matchAll(/href="#v([^"]+)"/g)];
+    assert.ok(jumps.length > 0);
+    for (const [, version] of jumps) assert.ok(downloads.includes('id="v' + version + '"'));
+    const gallery = read(fileFor(localizedPath(locale, "/themes")));
+    const directory = read(fileFor(localizedPath(locale, "/extensions")));
+    for (const item of catalog) {
+      const path = localizedPath(locale, "/extensions/" + item.id);
+      assert.ok(directory.includes('href="' + path + '"'), path);
+      const detail = read(fileFor(path));
+      assert.ok(detail.includes(item.sha256) && detail.includes(item.asset), path);
+      if (item.categories.includes("themes")) {
+        assert.ok(gallery.includes('href="' + path + '"'), path);
+        assert.ok(detail.includes('src="/themes/' + item.id + '.webp"'), path);
+      }
+    }
+    const covers = [...gallery.matchAll(/src="(\/themes\/[^"]+\.webp)"/g)];
+    assert.ok(covers.length, locale);
+    for (const [, path] of covers) assert.ok(existsSync(exported(path.slice(1))), path);
+  }
+});
+
+test("documentation advertises only published translations on the main domain", () => {
+  const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://plinthwrite.com").origin;
+  assert.ok(read("robots.txt").includes("Sitemap: " + origin + "/docs-sitemap.xml"));
   checkPages(
     "docs-sitemap.xml",
-    process.env.NEXT_PUBLIC_DOCS_URL || "https://docs.plinthwrite.com",
+    origin,
     getAllDocEntries().map(({ slug }) => getDocHref("en", slug)),
     docLocales,
   );
@@ -160,9 +214,11 @@ test("published documentation has a searchable entry and an HTML body", () => {
   for (const { slug } of getAllDocEntries()) {
     for (const locale of docLocales) {
       const url = getDocHref(locale, slug);
-      assert.ok(indexed.has(url), url);
+      const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://plinthwrite.com").origin;
+      assert.ok(indexed.has(origin + url), url);
+      const html = read(url.slice(1) + ".html");
+      assert.doesNotMatch(html, /<a [^>]*href="(?:https:\/\/docs\.plinthwrite\.com|\/(?:zh\/)?docs(?:\/|"))/, url);
       if (slug.length > 0) {
-        const html = read(url.slice(1) + ".html");
         assert.match(html, /class="docs-prose">[\s\S]*?<(?:p|h2|ul|ol|table)\b/, url);
       }
     }

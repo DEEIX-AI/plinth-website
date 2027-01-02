@@ -162,12 +162,6 @@
     transform: translateX(-50%);
   }
 }
-@media (max-width: 760px) {
-  .colophon .language-options {
-    right: auto;
-    left: 0;
-  }
-}
 @media (max-width: 640px) {
   .language-options a {
     min-height: 43px;

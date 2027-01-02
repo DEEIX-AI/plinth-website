@@ -6,14 +6,14 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
   ChevronDownIcon,
-  ChevronUpIcon,
+  ArrowRightIcon,
   CopyIcon,
   DownloadIcon,
   ShieldAlertIcon,
   ShieldCheckIcon,
   XIcon,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PlatformLogo } from "./Platforms";
 import { Mascot } from "./Mascot";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -22,12 +22,10 @@ import {
   withDownloadAttribution,
   type SiteAttribution,
 } from "@/lib/attribution";
-import { DISCORD_URL, RELEASES_URL, docsSiteHref, sitePaths, type SiteLocale } from "@/lib/content";
+import { DISCORD_URL, RELEASES_URL, mainSiteHref, sitePaths, type SiteLocale } from "@/lib/content";
 import type {
   AssetKey,
-  ChangelogEntry,
   ReleaseAsset,
-  ReleaseChannel,
   ReleaseInfo,
 } from "@/lib/releases";
 
@@ -35,7 +33,6 @@ type DetectedOs = "macos" | "linux" | "windows" | null;
 type DesktopArch = "x64" | "arm64";
 
 const DEVICE_STORAGE_KEY = "plinth.site.device";
-const COLLAPSE_BULLET_THRESHOLD = 14;
 const VALID_OS = new Set(["macos", "windows", "linux"]);
 const VALID_RECOMMENDED_KEYS = new Set<AssetKey>([
   "macos-arm64",
@@ -57,52 +54,6 @@ interface CachedDeviceTarget {
 let memoryTarget: CachedDeviceTarget | null = null;
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-function renderInlineMarkdown(text: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  const tokenRe = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-  let key = 0;
-
-  while ((match = tokenRe.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
-    }
-    if (match[1] !== undefined) {
-      nodes.push(
-        <code key={`c-${key++}`} className="cl-inline-code">
-          {match[1]}
-        </code>,
-      );
-    } else if (match[2] !== undefined && match[3] !== undefined) {
-      nodes.push(
-        <a
-          key={`a-${key++}`}
-          href={match[3]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cl-inline-link"
-        >
-          {match[2]}
-        </a>,
-      );
-    }
-    lastIndex = tokenRe.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
-  }
-  return nodes;
-}
-
-function countBullets(entry: ChangelogEntry): number {
-  if (entry.sections.length > 0) {
-    return entry.sections.reduce((sum, s) => sum + s.bullets.length, 0);
-  }
-  return entry.bullets.length;
-}
 
 function readCachedTarget(): CachedDeviceTarget | null {
   if (typeof window === "undefined") return null;
@@ -199,9 +150,7 @@ interface NavigatorUAData {
 interface DownloadsClientProps {
   locale: SiteLocale;
   release: ReleaseInfo;
-  changelog: ChangelogEntry[];
-  betaRelease?: ReleaseInfo | null;
-  betaChangelog?: ChangelogEntry[];
+  children: React.ReactNode;
   changelogCopy: Messages["changelogPage"];
 }
 
@@ -298,15 +247,13 @@ const QUARANTINE_CMD = "xattr -dr com.apple.quarantine /Applications/Plinth.app"
 export function DownloadsClient({
   locale,
   release,
-  changelog,
-  betaRelease = null,
-  betaChangelog = [],
+  children,
   changelogCopy,
 }: DownloadsClientProps) {
   const m = useMessages();
   const g = m.ui.macGuide;
   const { docs } = sitePaths(locale);
-  const macInstallDocHref = docsSiteHref(`${docs}/getting-started/install#macos`);
+  const macInstallDocHref = mainSiteHref(`${docs}/getting-started/install#macos`);
   const macGuideImageSrc =
     locale === "zh-CN"
       ? "/docs/assets/macos-open-anyway-zh.svg"
@@ -314,7 +261,6 @@ export function DownloadsClient({
         ? "/docs/assets/macos-open-anyway-zh-tw.svg"
         : "/docs/assets/macos-open-anyway-en.svg";
 
-  const [channel, setChannel] = useState<ReleaseChannel>("stable");
   const [detectedOs, setDetectedOs] = useState<DetectedOs>(null);
   const [recommendedKey, setRecommendedKey] = useState<AssetKey | null>(null);
   const [linuxArch, setLinuxArch] = useState<DesktopArch>("x64");
@@ -322,7 +268,6 @@ export function DownloadsClient({
   const [deviceReady, setDeviceReady] = useState(false);
   const [activeAsset, setActiveAsset] = useState<ReleaseAsset | null>(null);
   const [attribution, setAttribution] = useState<SiteAttribution | null>(null);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [macGuideOpen, setMacGuideOpen] = useState(false);
   const [commandCopied, setCommandCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -364,21 +309,37 @@ export function DownloadsClient({
     }
   };
 
-  const hasBeta = Boolean(betaRelease);
-  const activeChannel: ReleaseChannel = channel === "beta" && hasBeta ? "beta" : "stable";
-  const currentRelease = activeChannel === "beta" && betaRelease ? betaRelease : release;
-  const entries =
-    activeChannel === "beta" && betaChangelog.length > 0 ? betaChangelog : changelog;
+  useEffect(() => {
+    function locateNotes() {
+      const url = new URL(window.location.href);
+      if (url.hash === "#release-notes") {
+        url.hash = "releases";
+        window.history.replaceState(window.history.state, "", url);
+      }
+      const archive = document.getElementById("releases");
+      if (!archive) return;
+      const target = document.getElementById(url.hash.slice(1));
+      const entry = target?.closest(".cl-entry");
+      if (entry) {
+        const details = entry.querySelector("details");
+        if (details) details.open = true;
+      }
+      if (target === archive || entry) target?.scrollIntoView();
+    }
+    locateNotes();
+    window.addEventListener("hashchange", locateNotes);
+    return () => window.removeEventListener("hashchange", locateNotes);
+  }, []);
 
   const hasLinuxArm64 = Boolean(
-    currentRelease.assets["linux-arm64-appimage"] ||
-      currentRelease.assets["linux-arm64-deb"] ||
-      currentRelease.assets["linux-arm64-rpm"],
+    release.assets["linux-arm64-appimage"] ||
+      release.assets["linux-arm64-deb"] ||
+      release.assets["linux-arm64-rpm"],
   );
   const hasWindowsArm64 = Boolean(
-    currentRelease.assets["windows-arm64-exe"] ||
-      currentRelease.assets["windows-arm64-msi"] ||
-      currentRelease.assets["windows-arm64-zip"],
+    release.assets["windows-arm64-exe"] ||
+      release.assets["windows-arm64-msi"] ||
+      release.assets["windows-arm64-zip"],
   );
   const effectiveLinuxArch: DesktopArch = hasLinuxArm64 ? linuxArch : "x64";
   const effectiveWindowsArch: DesktopArch = hasWindowsArm64 ? windowsArch : "x64";
@@ -391,13 +352,6 @@ export function DownloadsClient({
 
   useIsomorphicLayoutEffect(() => {
     let cancelled = false;
-    const requestedBeta =
-      Boolean(betaRelease) &&
-      new URLSearchParams(window.location.search).get("channel") === "beta";
-    if (requestedBeta) {
-      setChannel("beta");
-    }
-
     const cached = readCachedTarget();
     const initial = cached ?? detectSyncTarget();
     setDetectedOs(initial.os);
@@ -430,19 +384,9 @@ export function DownloadsClient({
     return () => {
       cancelled = true;
     };
-  }, [betaRelease]);
+  }, []);
 
-  const handleSelectChannel = (nextChannel: ReleaseChannel) => {
-    if (nextChannel === channel) return;
-    const url = new URL(window.location.href);
-    if (nextChannel === "beta") url.searchParams.set("channel", "beta");
-    else url.searchParams.delete("channel");
-    window.history.replaceState(window.history.state, "", url);
-    setChannel(nextChannel);
-    setActiveAsset(null);
-  };
-
-  const { assets } = currentRelease;
+  const { assets } = release;
   const groups = [
     {
       os: "macos",
@@ -510,62 +454,36 @@ export function DownloadsClient({
     },
   ] as const;
 
-  const renderEntryNotes = (entry: ChangelogEntry, isExpanded: boolean) => (
-    <div className="cl-body" data-collapsed={isExpanded ? undefined : "true"}>
-      {entry.summary ? (
-        <p className="cl-summary">{renderInlineMarkdown(entry.summary)}</p>
-      ) : null}
-      {entry.sections.length > 0 ? (
-        entry.sections.map((sec) => (
-          <div key={sec.heading} className="cl-section">
-            <h4>{sec.heading}</h4>
-            <ul>
-              {sec.bullets.map((bullet, bi) => (
-                <li key={bi}>{renderInlineMarkdown(bullet)}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      ) : entry.bullets.length > 0 ? (
-        <ul className="cl-bullets">
-          {entry.bullets.map((bullet, bi) => (
-            <li key={bi}>{renderInlineMarkdown(bullet)}</li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-
   return (
     <main className="wrap downloads">
       <section className="dl-top">
         <header className="dl-head dl-head-bar">
           <div className="dl-head-copy">
             <p className="eyebrow">
-              Plinth <i /> {activeChannel === "beta" ? changelogCopy.beta : m.ui.stable}
+              Plinth <i /> {m.ui.stable}
             </p>
             <div className="dl-title-row">
               <h1 className="dl-title">{m.ui.get}</h1>
-              <span className="dl-ver-hero">v{currentRelease.version}</span>
+              <span className="dl-ver-hero">v{release.version}</span>
             </div>
             <p className="dl-lead">
-              {activeChannel === "beta" ? m.ui.betaInfo : m.ui.downloadInfo}
+              {m.ui.downloadInfo}
             </p>
             <div className="dl-meta-row">
-              {currentRelease.publishedAt && (
+              {release.publishedAt && (
                 <span>
                   {m.ui.releasedOn}{" "}
-                  <time dateTime={currentRelease.publishedAt}>
-                    {currentRelease.publishedAt.slice(0, 10)}
+                  <time dateTime={release.publishedAt}>
+                    {release.publishedAt.slice(0, 10)}
                   </time>
                 </span>
               )}
               <a className="text-link" href="#releases">
-                {changelogCopy.eyebrow} <ChevronDownIcon size={13} aria-hidden="true" />
+                {changelogCopy.eyebrow} <ArrowRightIcon size={13} aria-hidden="true" />
               </a>
               <a
                 className="text-link"
-                href={currentRelease.htmlUrl}
+                href={release.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -573,27 +491,6 @@ export function DownloadsClient({
               </a>
             </div>
           </div>
-
-          {hasBeta && betaRelease && (
-            <div className="dl-head-actions">
-              <div className="switch dl-channel-switch" role="group" aria-label={m.ui.channel}>
-                <button
-                  type="button"
-                  aria-pressed={activeChannel === "stable"}
-                  onClick={() => handleSelectChannel("stable")}
-                >
-                  {m.ui.stable} · v{release.version}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={activeChannel === "beta"}
-                  onClick={() => handleSelectChannel("beta")}
-                >
-                  {changelogCopy.beta} · v{betaRelease.version}
-                </button>
-              </div>
-            </div>
-          )}
         </header>
 
         <section
@@ -815,110 +712,7 @@ export function DownloadsClient({
         </section>
       </section>
 
-      <section id="releases" className="dl-releases" aria-label={changelogCopy.eyebrow}>
-        <div className="cl-layout">
-          <aside className="cl-rail">
-            <p className="eyebrow">{changelogCopy.eyebrow}</p>
-            <h2 className="dl-releases-title">{changelogCopy.title}</h2>
-            <p className="cl-lead">{changelogCopy.lead}</p>
-
-            <dl className="cl-meta">
-              <div>
-                <dt>{changelogCopy.latest}</dt>
-                <dd>v{currentRelease.version}</dd>
-              </div>
-              <div>
-                <dt>{changelogCopy.totalReleases}</dt>
-                <dd>{entries.length}</dd>
-              </div>
-            </dl>
-
-            {entries.length > 0 && (
-              <nav className="cl-jumps" aria-label={changelogCopy.totalReleases}>
-                {entries.map((entry) => (
-                  <a key={entry.version} href={`#v${entry.version}`}>
-                    <span>v{entry.version}</span>
-                    {entry.date ? <time>{entry.date}</time> : null}
-                  </a>
-                ))}
-              </nav>
-            )}
-          </aside>
-
-          <div className="cl-timeline">
-            {entries.length === 0 ? (
-              <p className="cl-empty">{changelogCopy.empty}</p>
-            ) : (
-              entries.map((entry, idx) => {
-                const isLatest = idx === 0;
-                const totalBullets = countBullets(entry);
-                const isCollapsible = idx > 0 && totalBullets > COLLAPSE_BULLET_THRESHOLD;
-                const isExpanded = !isCollapsible || Boolean(expanded[entry.version]);
-
-                return (
-                  <article
-                    key={entry.version}
-                    id={`v${entry.version}`}
-                    className="cl-entry"
-                    data-latest={isLatest ? "true" : undefined}
-                  >
-                    <span className="cl-dot" aria-hidden="true" />
-                    <header className="cl-entry-head">
-                      <div className="cl-entry-version-row">
-                        <h3>v{entry.version}</h3>
-                        {isLatest && (
-                          <span className="dl-latest-pill">
-                            {activeChannel === "beta" ? changelogCopy.beta : changelogCopy.latest}
-                          </span>
-                        )}
-                        {entry.date ? <time dateTime={entry.date}>{entry.date}</time> : null}
-                      </div>
-                      <a
-                        className="text-link cl-entry-ext"
-                        href={entry.releaseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {changelogCopy.viewOnGithub}
-                        <ArrowUpRightIcon size={13} aria-hidden="true" />
-                      </a>
-                    </header>
-
-                    {renderEntryNotes(entry, isExpanded)}
-
-                    {isCollapsible && (
-                      <button
-                        type="button"
-                        className="cl-toggle"
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setExpanded((prev) => ({
-                            ...prev,
-                            [entry.version]: !prev[entry.version],
-                          }))
-                        }
-                      >
-                        {isExpanded ? (
-                          <>
-                            {changelogCopy.showLess}
-                            <ChevronUpIcon size={14} aria-hidden="true" />
-                          </>
-                        ) : (
-                          <>
-                            {changelogCopy.showMore}
-                            <ChevronDownIcon size={14} aria-hidden="true" />
-                          </>
-                        )}
-                      </button>
-                    )}
-                  </article>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </section>
-
+      {children}
       <section className="dl-subscribe-band" aria-label={m.ui.subscribe}>
         <div className="dl-subscribe-copy">
           <Mascot pose="gift" />

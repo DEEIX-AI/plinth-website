@@ -27,21 +27,17 @@ export const WINC_URLS: Record<Locale, string> = {
 export const CPUI_URL = "https://cpui.io/";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://plinthwrite.com").replace(/\/$/, "");
-export const DOCS_URL = (process.env.NEXT_PUBLIC_DOCS_URL || "https://docs.plinthwrite.com").replace(/\/$/, "");
-const USE_SUBDOMAINS = process.env.NODE_ENV === "production";
-
+// Both hosts serve the same export. Links on the compatibility host lead to the main site.
 export function mainSiteHref(path: string): string {
-  return USE_SUBDOMAINS ? `${SITE_URL}${path}` : path;
-}
-
-export function docsSiteHref(path: string): string {
-  return USE_SUBDOMAINS ? `${DOCS_URL}${path}` : path;
+  return process.env.NODE_ENV === "production" ? SITE_URL + path : path;
 }
 
 export function sitePaths(locale: SiteLocale) {
   return {
     home: localizedPath(locale, "/"),
+    releases: localizedPath(locale, "/downloads#releases"),
     downloads: localizedPath(locale, "/downloads"),
+    themes: localizedPath(locale, "/themes"),
     extensions: localizedPath(locale, "/extensions"),
     themeBuilder: "/theme-builder?lang=" + locale,
     privacy: localizedPath(locale, "/privacy"),
