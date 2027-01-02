@@ -16,9 +16,9 @@ The static export goes to `out/`. The release workflow verifies the active deskt
 
 ## Static deployment
 
-Connect Workers Builds to `plinth-frontend` on `main` only. Disable preview builds and automatic dependency installation. Use Node 22.18.0, pnpm 10.30.2 and the repository root. Run `bash cloudflare/frontend/build.sh` to verify and package the site and `bash cloudflare/frontend/deploy.sh` to publish the verified revision. The GitHub check runs the same build with a dry run. Linux builds use the locked Chromium binary for social cards.
+The production pipeline builds a pinned main revision with `bash cloudflare/frontend/export.sh` in an isolated job. It passes only the verified `out/` files and revision metadata to the gateway build. The website repository needs no production credentials. The static verification workflow also checks the standalone package for rollback compatibility.
 
-The static Worker has no public routes or runtime credentials. The production gateway serves it through a service binding. Keep deployment credentials outside the repository and restrict changes to trusted maintainers.
+The previous standalone Worker is retained for rollback. Keep its main build trigger paused. The legacy deploy script requires an explicit opt-in.
 
 ## Copyright
 
