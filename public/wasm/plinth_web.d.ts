@@ -20,7 +20,7 @@ export class PlinthWasm {
      *
      * # Errors
      *
-     * 当 TOML 不符合 `theme-v1` 规范时返回错误消息。
+     * 当 TOML 不符合 `theme-v2` 规范时返回错误消息。
      */
     apply_theme_toml(toml: string, dark: boolean): string;
     /**
@@ -260,8 +260,8 @@ export interface InitOutput {
     readonly register_font: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly register_font_family: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
     readonly theme_color_fields_json: (a: number) => void;
-    readonly __wasm_bindgen_func_elem_31201: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_13961: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_31748: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_14127: (a: number, b: number, c: any) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

@@ -1,7 +1,7 @@
-Plinth v0.1.6 (GPL-3.0-or-later)
-https://github.com/DEEIX-AI/plinth/archive/c753abeea7f6c6903075ceec0fdab7ff6b7b564e.tar.gz
+Plinth v0.1.7 (GPL-3.0-or-later)
+https://github.com/DEEIX-AI/plinth/archive/6ec87b4a78047c61f445d3d484e7ad378b0c3a0f.tar.gz
 
-Website changes for v0.1.6, 2026-12-31
+Website changes for v0.1.7, 2027-01-02
 The website adds a selectable in-memory workspace to the Plinth WebAssembly constructor.
 Sources and example data are in site-demo/ alongside this file.
 To reproduce, extract the source archive above, then run

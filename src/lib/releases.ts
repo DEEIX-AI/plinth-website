@@ -68,9 +68,9 @@ const GITHUB_RELEASES_LIST_API = "https://api.github.com/repos/DEEIX-AI/plinth/r
 const GITHUB_LATEST_REDIRECT_URL = "https://github.com/DEEIX-AI/plinth/releases/latest";
 const GITHUB_RELEASES_TAG_BASE = "https://github.com/DEEIX-AI/plinth/releases/tag";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/DEEIX-AI/plinth/main";
-const FALLBACK_VERSION = "0.1.6";
+const FALLBACK_VERSION = "0.1.7";
 export { FALLBACK_VERSION as documentationVersion };
-const FALLBACK_PUBLISHED_AT = "2026-12-31T13:33:51Z";
+const FALLBACK_PUBLISHED_AT = "2027-01-02T11:42:41Z";
 
 const GITHUB_TIMEOUT_MS = 8000;
 // Preview the exact release bundled with this checkout without requesting newer GitHub data.
@@ -86,22 +86,22 @@ function fetchGitHub(url: string, options: RequestInit) {
 }
 
 const FALLBACK_SIZES: Partial<Record<AssetKey, number>> = {
-  "macos-arm64": 14824538,
-  "macos-x64": 16342826,
-  "linux-appimage": 13642232,
-  "linux-deb": 10578918,
-  "linux-rpm": 10563405,
-  "linux-arch": 13410189,
-  "linux-arm64-appimage": 12614152,
-  "linux-arm64-deb": 9936144,
-  "linux-arm64-rpm": 9934238,
-  "linux-arm64-arch": 12605922,
-  "windows-exe": 9605767,
-  "windows-msi": 13368056,
-  "windows-zip": 12962250,
-  "windows-arm64-exe": 8397658,
-  "windows-arm64-msi": 12294904,
-  "windows-arm64-zip": 11955352,
+  "macos-arm64": 14868596,
+  "macos-x64": 16436158,
+  "linux-appimage": 13777400,
+  "linux-deb": 10687770,
+  "linux-rpm": 10673947,
+  "linux-arch": 13546957,
+  "linux-arm64-appimage": 12749320,
+  "linux-arm64-deb": 10042670,
+  "linux-arm64-rpm": 10038652,
+  "linux-arm64-arch": 12737236,
+  "windows-exe": 9662996,
+  "windows-msi": 13470456,
+  "windows-zip": 13067474,
+  "windows-arm64-exe": 8442445,
+  "windows-arm64-msi": 12360440,
+  "windows-arm64-zip": 12023866,
   sha256: 2683,
 };
 
