@@ -1,21 +1,19 @@
 # Quick Start
 
-This guide walks you through developing, validating, packaging, locally testing, and submitting a theme extension to the official Plinth extension catalog in minutes using **pure Python 3.11+ (no Rust installation and no Plinth source clone required)**.
+In **Settings → Extensions → … → New Extension Project**, choose a color theme, style overlay, file icon set or writing template. Name the folder with your extension ID, such as `writer.paper`. Plinth opens `plugin.json` and leaves the project uninstalled.
 
-## Prerequisites
+## Step 1. Create a theme project
 
-1. Fork or clone [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions).
-2. Confirm you have Python 3.11+ installed (`python3 --version`).
-3. Prepare a public GitHub repository to host your extension source code and Release archives.
+Choose Color Theme and add a README and license. Alternatively, run the following command from the Plinth source tree.
 
-## Step 1: Copy a Starter Template
-
-Copy [`examples/plugins/warm-paper/`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) from the extensions repository into your own directory (for example, `quiet-night/`). Depending on what you are building, you can also reference [`examples/themes/plinth.ash`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash) (standalone theme), [`examples/plugins/notebook`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/notebook) (JSONC theme), or [`official/language-ja-JP`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-ja-JP) (official language pack).
+```sh
+cargo xtask plugin new quiet-night --id yourname.quiet-night --theme
+```
 
 ```text
 quiet-night/
 ├── plugin.json     # Extension manifest (strict JSON)
-├── theme.toml      # Theme colors and typography (theme.toml v1)
+├── theme.toml      # Theme colors and typography (theme.toml v2)
 ├── README.md       # Overview, light/dark mode notes, license, and credits
 └── LICENSE         # Full license text (preserve upstream palette/font licenses)
 ```
@@ -39,7 +37,7 @@ Update `id` and `name` in `plugin.json`. Note that the **`plinth.*` prefix is re
 Set `id` to match `plugin.json`, and adjust the colors and typography as desired (see [Writing Themes](./custom-themes.md) for the full field list):
 
 ```toml
-schema_version = 1
+schema_version = 2
 id = "yourname.quiet-night"
 name = "Quiet Night"
 version = "1.0.0"
@@ -81,7 +79,7 @@ The script checks all of the following in one pass:
 - Core `theme.toml` fields, color formats, and valid `paragraph_gap` range
 - Resource-only policy (no disallowed contributions, permissions, or out-of-bounds paths)
 
-Once validation passes, it builds a reproducible `quiet-night.zip` and prints both the **64-character SHA-256 digest** and a copy-ready **`registry/<id>.json` template**.
+Once validation passes, it builds a reproducible `quiet-night.zip` and prints both the **64-character SHA-256 digest** and a copy-ready **`plugins/<id>.json` template**.
 
 > [!NOTE]
 > If you also have the `DEEIX-AI/plinth` source repository cloned locally, you can additionally run `cargo xtask theme check /path/to/quiet-night --json` for a full WCAG contrast diagnostic report, or `cargo xtask theme-preview` to generate preview images.
@@ -97,8 +95,8 @@ Once validation passes, it builds a reproducible `quiet-night.zip` and prints bo
 
 1. Push `quiet-night/` to your own public GitHub repository.
 2. Create a GitHub Release matching your version number (for example, tag `v1.0.0`) and attach `quiet-night.zip`.
-3. In your fork of [plinth-registry](https://github.com/DEEIX-AI/plinth-registry), **only add** `registry/yourname.quiet-night.json` (filling in your repository, Release tag, ZIP asset filename, and the SHA-256 from Step 3).
-4. Open a PR against the registry. Leave the generated `index.json` and `official.rev` unchanged. Version 0.1.3 still reads the older official catalog.
+3. In your fork of [plinth-registry](https://github.com/DEEIX-AI/plinth-registry), **only add** `plugins/yourname.quiet-night.json` (filling in your repository, Release tag, ZIP asset filename, and the SHA-256 from Step 3).
+4. Open a PR against the registry. Leave the generated `index.json` and `official.rev` unchanged.
 
 See [Validation & Publishing](./publishing.md) for the complete review guidelines.
 

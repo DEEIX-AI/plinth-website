@@ -45,7 +45,7 @@ cargo run --locked -p plinth --features plinth-app/experimental-modules -- --new
 | `plinth-app` | 桌面主程序、窗口布局、设置、工作区与扩展管理 UI |
 | `plinth-editor` / `plinth-richtext` | 编辑内核、实时排版装饰与布局 |
 | `plinth-markdown` / `plinth-typeset` / `plinth-render` | Markdown 解析、排印布局与离线渲染 |
-| `plinth-theme` | `theme.toml` v1 清单解析、交互色推导、对比度校验与随机主题 |
+| `plinth-theme` | `theme.toml` v2 清单解析、交互色推导、对比度校验与随机主题 |
 | `plinth-plugin` / `plinth-ext` | 扩展清单、L0/L1 准入检查、图标主题与语言包加载 |
 | `plinth-i18n` | Fluent 多语言运行时与翻译基准导出 |
 | `plinth-config` / `plinth-backend` / `plinth-watch` | 配置存储、原子文件操作与磁盘变更监听 |

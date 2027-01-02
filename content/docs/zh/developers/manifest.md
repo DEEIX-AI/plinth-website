@@ -37,8 +37,8 @@
 | `styleOverlays` | 将声明式样式覆盖层 TOML 叠加在当前主题之上 | [主题扩展（themes）](./contributes/themes.md) |
 | `iconThemes` | 为侧栏文件树提供自定义 SVG / PNG 文件图标 | [文件图标主题（iconThemes）](./contributes/icon-themes.md) |
 | `localizations` | 向「设置 → 通用 → 显示语言」添加单个 BCP 47 Fluent `.ftl` 界面语言包（须为包内唯一贡献） | [界面语言包（localizations）](./contributes/language-packs.md) |
-| `templates` | 每个 Markdown 模板生成一条插入命令（0.1.4 预览） | [写作模板](./contributes/templates.md) |
-| `panels` | 可选的原生右侧栏面板，引用同包模板（0.1.4 预览） | [右侧栏](./contributes/templates.md) |
+| `templates` | 每个 Markdown 模板生成一条插入命令 | [写作模板](./contributes/templates.md) |
+| `panels` | 可选的原生右侧栏面板，引用同包模板 | [右侧栏](./contributes/templates.md) |
 
 ## 本地化扩展元信息（`locales/*.json`）
 

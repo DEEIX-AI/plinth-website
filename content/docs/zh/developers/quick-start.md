@@ -1,21 +1,19 @@
 # 快速上手：开发第一个扩展
 
-本指南带你使用**纯 Python 3.11+（无需安装 Rust、无需克隆 Plinth 主仓库）**，在几分钟内完成一个主题扩展的编写、校验、打包、本地试装与上架官方扩展目录。
+在「设置 → 扩展 → …」中新建扩展项目，选择配色主题、样式覆盖层、文件图标或写作模板。使用扩展 ID（如 `writer.paper`）作为文件夹名称。Plinth 会打开 `plugin.json`，不会自动安装。
 
-## 准备工作
+## 第 1 步：创建主题项目
 
-1. Fork 或克隆 [DEEIX-AI/plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions)。
-2. 确认本机已安装 Python 3.11+（`python3 --version`）。
-3. 准备一个公开的 GitHub 仓库，用来托管你的扩展源码与 Release 安装包。
+选择配色主题并添加说明文件与许可证。也可以从 Plinth 源码目录运行以下命令。
 
-## 第 1 步：复制起始模板
-
-从扩展仓库复制 [`examples/plugins/warm-paper/`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) 到你的目录（例如 `quiet-night/`）。根据目标类型，也可以参考 [`examples/themes/plinth.ash`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash)（纯本地主题）、[`examples/plugins/notebook`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/notebook)（JSONC 主题）或 [`official/language-ja-JP`](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-ja-JP)（官方语言包）。
+```sh
+cargo xtask plugin new quiet-night --id yourname.quiet-night --theme
+```
 
 ```text
 quiet-night/
 ├── plugin.json     # 扩展清单（严格 JSON）
-├── theme.toml      # 配色与排版定义（theme.toml v1）
+├── theme.toml      # 配色与排版定义（theme.toml v2）
 ├── README.md       # 简介、明暗模式说明、许可证与致谢
 └── LICENSE         # 完整许可证文本（须保留上游配色/字体许可证）
 ```
@@ -39,7 +37,7 @@ quiet-night/
 让 `id` 与 `plugin.json` 保持一致，并按需调整配色与排版（完整字段见[编写配色与排版主题](./custom-themes.md)）：
 
 ```toml
-schema_version = 1
+schema_version = 2
 id = "yourname.quiet-night"
 name = "Quiet Night"
 version = "1.0.0"
@@ -81,7 +79,7 @@ python3 scripts/check.py /path/to/quiet-night --pack /path/to/quiet-night.zip
 - `theme.toml` 核心字段、色值格式与 `paragraph_gap` 合法范围
 - 纯资源准入规则（无非法贡献点、权限声明或越界路径）
 
-校验通过后会生成可复现的 `quiet-night.zip`，并输出 **64 位 SHA-256 摘要** 以及可直接保存的 **`registry/<id>.json` 模板**。
+校验通过后会生成可复现的 `quiet-night.zip`，并输出 **64 位 SHA-256 摘要** 以及可直接保存的 **`plugins/<id>.json` 模板**。
 
 > [!NOTE]
 > 如果本机同时克隆了 `DEEIX-AI/plinth` 主仓库，还可以运行 `cargo xtask theme check /path/to/quiet-night --json` 检查完整的 WCAG 对比度诊断，或使用 `cargo xtask theme-preview` 生成预览图。
@@ -97,8 +95,8 @@ python3 scripts/check.py /path/to/quiet-night --pack /path/to/quiet-night.zip
 
 1. 将 `quiet-night/` 推送到你自己的公开 GitHub 仓库。
 2. 创建与版本号对应的 GitHub Release（例如标签 `v1.0.0`），并将 `quiet-night.zip` 作为附件上传。
-3. 在你 Fork 的 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 仓库中，**仅新增** `registry/yourname.quiet-night.json`（填入你的仓库名、Release 标签、ZIP 文件名与第 3 步输出的 SHA-256）。
-4. 向该目录仓库提交 PR。保留生成的 `index.json` 和 `official.rev` 原样。0.1.3 客户端仍然读取旧版官方目录。
+3. 在你 Fork 的 [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 仓库中，**仅新增** `plugins/yourname.quiet-night.json`（填入你的仓库名、Release 标签、ZIP 文件名与第 3 步输出的 SHA-256）。
+4. 向该目录仓库提交 PR。保留生成的 `index.json` 和 `official.rev` 原样。
 
 完整审核标准见[校验、打包与上架商店](./publishing.md)。
 

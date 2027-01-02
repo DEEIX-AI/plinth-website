@@ -2,13 +2,13 @@
 
 Every preference you change in the UI is stored in a clean, plain-text JSON file. You can inspect or edit it directly to back up your setup, sync writing environments across devices, or pin attachment rules for a team workspace.
 
-![General settings showing language, update channel, default app association, startup recovery, and network proxy options](../assets/settings-general.png)
+![General settings showing language, default app association, startup recovery, and network proxy options](../assets/settings-general.png)
 
 ## All 13 Settings Pages
 
 Click the **`⚙ Settings`** button at the bottom of the left sidebar, or press `⌘,` (Windows / Linux: `Ctrl+,`), to open the standalone Settings window. The left sidebar uses a collapsible tree with direct section anchors, paired with search and searchable popup pickers:
 
-- **General**: Display language (built-in Simplified Chinese / English, plus quick download/update for 12 official language packs right inside the picker when extensions are enabled), update channel and automatic checks, default Markdown handler, `plinth` CLI launcher, and network proxy.
+- **General**: Display language (built-in Simplified Chinese / English, plus quick download/update for 12 official language packs right inside the picker when extensions are enabled), automatic update checks, default Markdown handler, `plinth` CLI launcher, and network proxy.
 - **Appearance**: Light / Dark / Auto appearance, searchable built-in and custom theme selectors, icon style and file icon themes, recommended fonts with separate Latin/CJK overrides, typography tick sliders, colorways, and Theme Studio.
 - **Layout**: Title bar style, status bar visibility, sidebar vibrancy (macOS, off by default), and animation toggles (detailed motion controls live in a subpage).
 - **Editing & Writing**: Auto-pairing, CJK typography helpers, smart punctuation, English spellcheck, cursor behavior, and scrolling preferences.
@@ -73,7 +73,8 @@ The keys, enum values, and defaults below are verified against `crates/plinth-co
 | --- | --- | --- | --- |
 | `editor.font` / `editor.latinFont` / `editor.cjkFont` / `editor.size` | string / number `8–32` | system default | Monospace font family (with optional Latin/CJK overrides) and size for Source Mode |
 | `editor.tabWidth` | integer `1–16` | `4` | Display width of a tab in spaces |
-| `editor.autoSave` | `"afterDelay"` or `"off"` | `"afterDelay"` | Auto Save writes changes to the original file 15 seconds after you stop typing. `"off"` disables the timer. |
+| `editor.autoSave` | `"afterDelay"` or `"off"` | `"afterDelay"` | Save the original file after typing stops. |
+| `editor.autoSaveDelay` | 10–600000 ms | `10` | Immediately uses a 10 ms delay. Actual write time depends on the device. |
 | `editor.saveOnSwitch` | Boolean | `false` | Set Save on Switch to `true` to save the current file before switching files, independently of the timer. |
 | `editor.hotExit` | boolean | `true` | Preserve unsaved buffers on quit and restore them on next launch |
 | `editor.confirmClose` | boolean | `false` | Ask for confirmation before closing a window or quitting |
@@ -148,12 +149,12 @@ In older configurations, `editor.autoSave` set to `"onFocusChange"` or `true` di
 | `export.imageScale` | `"1x"` \| `"2x"` \| `"3x"` | `"2x"` | Scale factor for long PNG exports |
 | `export.markdownWikilinksToRelative` / `markdownFrontMatter` | boolean / `"keep"`\|`"strip"` | `true` / `"keep"` | Convert WikiLinks to relative links and keep/strip Front Matter when exporting Markdown |
 | `sync.conflictPolicy` | `"auto-merge"` \| `"always-ask"` | `"auto-merge"` | Policy for resolving external file modifications |
-| `update.autoCheck` / `update.channel` | boolean / `"stable"`\|`"beta"` | `true` / `"stable"` | Automatic update checks and release channel |
+| `update.autoCheck` | boolean | `true` | Check for updates automatically. |
 | `network.systemProxy` / `network.proxy` | boolean / string | `true` / none | Follow system proxy or set a manual HTTP/SOCKS proxy |
 | `terminal.enabled` / `position` / `scrollback` | boolean / `"bottom"`\|`"right"` / `0–1000000` | `false` / `"bottom"` / `10000` | Built-in Terminal toggle, dock side, and scrollback lines |
 | `format.onSave` / `format.fixOnSave` / `format.commands` | boolean / boolean / object map | `false` / `false` / none | Format/fix on save and custom command mappings |
 | `keyboard.shortcuts` | command → key array map | none | Custom shortcut overrides (empty array unbinds) |
-| `experimental.extensions` | boolean | `true` | [Extension switch](./extensions.md) for themes, style overlays, file icons and language packs. The 0.1.4 preview adds writing templates and panels. |
+| `experimental.extensions` | boolean | `true` | [Extension switch](./extensions.md) for themes, style overlays, file icons and language packs. Also controls writing templates and panels. |
 
 ## Further Reading
 
@@ -161,3 +162,7 @@ In older configurations, `editor.autoSave` set to `"onFocusChange"` or `true` di
 - [Themes & Typography](./themes-and-typography.md)
 - [Keyboard Shortcuts](./shortcuts.md)
 - [Extensions & Language Packs](./extensions.md)
+
+## Writing and navigation in 0.1.7
+
+Press Tab at the start of a paragraph or block quote to insert two spaces. Search Settings for **Paragraph Tab Indent** to choose full-width or half-width spaces. Hover over the left page margin to browse headings, jump to a section or pin the outline.

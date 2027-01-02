@@ -123,6 +123,7 @@ export function ExtensionsPage({
       languages: 0,
       themes: 0,
       icons: 0,
+      templates: 0,
     };
     for (const ext of extensionsCatalog) {
       for (const cat of ext.categories) counts[cat] += 1;
@@ -149,7 +150,7 @@ export function ExtensionsPage({
       copy.stats.totalLabel,
       copy.stats.totalValue.replace("{count}", String(EXTENSION_COUNT)),
     ],
-    [copy.stats.categoriesLabel, copy.stats.categoriesValue],
+    [copy.stats.categoriesLabel, copy.stats.categoriesValue.replace("{count}", String(EXTENSION_CATEGORIES.length))],
     [copy.stats.verifyLabel, copy.stats.verifyValue],
     [copy.stats.authoringLabel, copy.stats.authoringValue],
   ] as const;

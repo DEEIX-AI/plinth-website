@@ -845,7 +845,7 @@
       "totalLabel": "Paquets",
       "totalValue": "{count} vérifiés",
       "categoriesLabel": "Catégories",
-      "categoriesValue": "3 types",
+      "categoriesValue": "{count} types",
       "verifyLabel": "Intégrité",
       "verifyValue": "SHA-256 figé",
       "authoringLabel": "Format",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Langues",
       "themes": "Thèmes",
-      "icons": "Icônes"
+      "icons": "Icônes",
+      "templates": "Modèles de rédaction"
     },
     "detail": {
       "back": "Retour",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Faut-il Rust ?",
-        "answer": "Non, Python 3.11+ suffit pour valider et empaqueter une extension."
+        "answer": "Non. Créez un projet dans les paramètres des extensions. Vérifiez-le et empaquetez-le avec les outils Python de plinth-extensions, puis soumettez sa fiche à plinth-registry."
       }
     ]
   },

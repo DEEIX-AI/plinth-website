@@ -1,12 +1,12 @@
 # Theme Extensions
 
-`contributes.themes` adds **Plinth native `theme.toml`** files (manifest v1) or **JSON / JSONC palette** files to the theme picker in **Settings → Appearance**, and `contributes.styleOverlays` layers declarative style overlay TOML files on top of the active theme.
+`contributes.themes` adds **Plinth native `theme.toml`** files (manifest v2) or **JSON / JSONC palette** files to the theme picker in **Settings → Appearance**, and `contributes.styleOverlays` layers declarative style overlay TOML files on top of the active theme.
 
 ## Comparing the Theme Formats
 
 | Format | Example File | Best For |
 | --- | --- | --- |
-| **Plinth `theme.toml` v1 (recommended)** | `theme.toml` | Full control over window colors, body typography, heading ornaments, tables, lists, gradient backgrounds, named colors, alternate palettes, reading rhythm, and bundled fonts |
+| **Plinth `theme.toml` v2 (recommended)** | `theme.toml` | Full control over window colors, body typography, heading ornaments, tables, lists, gradient backgrounds, named colors, alternate palettes, reading rhythm, and bundled fonts |
 | **JSON palette** | `lake.json` | Lightweight color palettes supporting `#RGB`, `#RGBA`, `#RRGGBB`, and `#RRGGBBAA` |
 | **Style overlay (`styleOverlays`)** | `dense.toml` | Composable layout or styling adjustments layered on top of any chosen theme |
 
@@ -54,7 +54,7 @@ When building the catalog, `scripts/catalog.py` automatically detects these six 
 
 ## Further Reading
 
-- **Official examples you can reference**: [warm-paper theme package](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) · [plinth.ash](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash) · [plinth.han](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.han)
+- [Book](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/book)
 - [Theme Tokens Reference](../theme-tokens.md) — Complete field list and WCAG contrast requirements
 - [Writing Themes](../custom-themes.md) — Getting started guide and examples
 - [Quick Start](../quick-start.md)

@@ -66,7 +66,7 @@ export class PlinthWasm {
      *
      * # Errors
      *
-     * 当 TOML 不符合 `theme-v1` 规范时返回错误消息。
+     * 当 TOML 不符合 `theme-v2` 规范时返回错误消息。
      * @param {string} toml
      * @param {boolean} dark
      * @returns {string}
@@ -757,6 +757,27 @@ export function register_font_family(family, bytes, monospace, serif, cjk) {
         wasm.__wbindgen_add_to_stack_pointer(16);
     }
 }
+
+/**
+ * 返回当前引擎支持的主题颜色控件目录。
+ * @returns {string}
+ */
+export function theme_color_fields_json() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+        wasm.theme_color_fields_json(retptr);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred1_0 = r0;
+        deferred1_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export3(deferred1_0, deferred1_1, 1);
+    }
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -951,13 +972,13 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3397, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_29703);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3340, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_31740);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 910, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_13082);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 689, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_14137);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
@@ -980,14 +1001,14 @@ function __wbg_get_imports() {
     };
 }
 
-function __wasm_bindgen_func_elem_13082(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_13082(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_14137(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_14137(arg0, arg1, arg2);
 }
 
-function __wasm_bindgen_func_elem_29703(arg0, arg1, arg2) {
+function __wasm_bindgen_func_elem_31740(arg0, arg1, arg2) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
-        wasm.__wasm_bindgen_func_elem_29703(retptr, arg0, arg1, arg2);
+        wasm.__wasm_bindgen_func_elem_31740(retptr, arg0, arg1, arg2);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         if (r1) {

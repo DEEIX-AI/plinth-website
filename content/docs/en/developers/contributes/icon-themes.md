@@ -101,7 +101,7 @@ cargo xtask plugin check target/paper --json
 
 ## Further Reading
 
-- **Scaffolding and examples**: With the Plinth source, run `cargo xtask plugin new target/paper --id example.paper` to generate a standard icon theme package, or browse the directory layout and validation scripts in the [plinth-extensions repository](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples).
+- Run `cargo xtask plugin new writer.icons --id writer.icons --icons` from the Plinth source tree to create an icon project.
 - [Manifest Reference](../manifest.md)
 - [Validation & Publishing](../publishing.md)
 - [Security & Resource Model](../permissions-and-security.md)

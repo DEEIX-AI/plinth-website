@@ -101,7 +101,7 @@ cargo xtask plugin check target/paper --json
 
 ## 延伸阅读
 
-- **脚手架与示例**：在 Plinth 源码中运行 `cargo xtask plugin new target/paper --id example.paper` 可生成标准图标包，或在 [plinth-extensions 仓库](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples)查看示例与校验脚本。
+- 在 Plinth 源码目录运行 `cargo xtask plugin new writer.icons --id writer.icons --icons` 生成图标项目。
 - [清单规范（plugin.json）](../manifest.md)
 - [校验、打包与上架商店](../publishing.md)
 - [安全与纯资源模型](../permissions-and-security.md)

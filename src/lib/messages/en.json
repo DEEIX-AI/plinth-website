@@ -845,7 +845,7 @@
       "totalLabel": "Published Packages",
       "totalValue": "{count} verified",
       "categoriesLabel": "Categories",
-      "categoriesValue": "3 types",
+      "categoriesValue": "{count} types",
       "verifyLabel": "Integrity",
       "verifyValue": "SHA-256 pinned",
       "authoringLabel": "Authoring",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Languages",
       "themes": "Themes",
-      "icons": "Icon Themes"
+      "icons": "Icon Themes",
+      "templates": "Writing templates"
     },
     "detail": {
       "back": "Back to extensions",
@@ -888,7 +889,7 @@
     "faqs": [
       {
         "question": "What is a Plinth extension?",
-        "answer": "An extension is a declarative resource bundle of JSON and TOML manifests (plus assets like SVG icons or Fluent translations) that adds language packs, color themes, style overlays, or file icons to Plinth."
+        "answer": "An extension is a declarative resource bundle of JSON and TOML manifests (plus assets like SVG icons or Fluent translations) that adds language packs, color themes, style overlays, file icons or writing templates to Plinth."
       },
       {
         "question": "How do I install an extension?",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Do I need Rust to build an extension?",
-        "answer": "No. Start from the starter templates in plinth-extensions, validate and pack locally with Python 3.11+, publish the .zip on GitHub Releases, and submit the listing in a pull request to plinth-registry."
+        "answer": "No. Create a project in Settings → Extensions. Use the Python tools in plinth-extensions to validate and package it. Publish the ZIP on GitHub Releases and submit the listing to plinth-registry."
       }
     ]
   },

@@ -1,8 +1,8 @@
 # Theme Tokens Reference
 
-This reference documents every field, valid range, default, semantic color reference, and WCAG contrast threshold for Plinth's `theme.toml` (manifest v1), derived directly from `crates/plinth-theme`. For a gentle introduction and complete examples, see [Writing Themes](./custom-themes.md).
+This reference documents every field, valid range, default, semantic color reference, and WCAG contrast threshold for Plinth's `theme.toml` (manifest v2), derived directly from `crates/plinth-theme`. For a gentle introduction and complete examples, see [Writing Themes](./custom-themes.md).
 
-The full Draft 2020-12 schema is available at [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json).
+The full Draft 2020-12 schema is available at [theme-v2.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v2.schema.json).
 
 ## 1. Top-Level Metadata & Structure
 
@@ -10,7 +10,7 @@ The top-level manifest rejects undeclared keys (`deny_unknown_fields`).
 
 | Field | Required | Type / Constraint | Description |
 | --- | :---: | --- | --- |
-| `schema_version` | **Yes** | Integer (fixed at `1`) | Manifest format version |
+| `schema_version` | **Yes** | Integer (fixed at `2`) | Manifest format version |
 | `id` | **Yes** | Lowercase dotted ID (≤ 64 chars) | Must contain `.`; each segment starts with `[a-z0-9]` followed by `[a-z0-9-]*`. Must match the theme directory name. `plinth.*` is reserved for official themes (bundled examples `plinth.han` and `plinth.ash` excepted) |
 | `name` | **Yes** | String (1–128 chars) | Theme display name; control and bidi control characters are forbidden |
 | `version` | **Yes** | SemVer string | Strict semantic version (for example, `1.0.0`) |
@@ -186,6 +186,23 @@ Each theme can declare up to **32** font entries. Each font file must be ≤ **8
 | `style` | No | `"normal"` \| `"italic"` | Font style |
 | `license` | No | License name or package path | Omitting triggers a warning; values that look like paths (containing `/`, `\`, `:`, or ending in `.txt`/`.md`/`.rst`/`.html`) must point to a real regular file in the package |
 
+### Component inheritance
+
+Use `shape.radius`, `border.width` and `border.style` for global defaults. Components override global values and states override components. Omit a value to inherit it. Set it to zero for square corners or no border.
+
+```toml
+[shape]
+radius = 6
+
+[components.editor]
+border_width = 1
+
+[components.file_tree.selected]
+radius = 0
+```
+
+Set the radius of inline code, code blocks, tables, checkboxes and marks under the matching component, for example `components.inline_code.radius`.
+
 ## 7. `[layout]` Window Surface Geometry
 
 All fields are optional logical pixels (or booleans). Unset fields inherit the host defaults:
@@ -193,23 +210,17 @@ All fields are optional logical pixels (or booleans). Unset fields inherit the h
 | Field | Type / Valid Range | Description |
 | --- | --- | --- |
 | `surface_inset` | Integer `0–32` | Outer margin around the editor card |
-| `surface_radius` | Integer `0–32` | Editor card corner radius |
 | `surface_gap` | Integer `0–32` | Gap between the sidebar and the editor card |
 | `sidebar_inset` | Integer `0–32` | Margin between the docked sidebar and the window edge |
-| `sidebar_radius` | Integer `0–32` | Inset sidebar corner radius |
-| `tree_radius` | Integer `0–20` | Corner radius for the active file tree row |
 | `tree_selection_inset` | Integer `0–32` | Horizontal margin of the active row highlight (`0` spans edge-to-edge) |
 | `tree_selection_shadow` | Boolean | Whether to draw a drop shadow beneath the active row highlight |
 | `tree_icons` | Boolean | Whether to show file-type icons in the writing file tree |
 | `tree_row_height` | Integer `24–48` | Comfortable-mode row height in the file tree (compact user preference overrides this) |
 | `tabs_inside` | Boolean | Whether the tab bar is inset inside the editor card |
 | `page_padding` | Integer `0–100` | Single-side Markdown reading padding (shrinks automatically in narrow windows) |
-| `control_radius` / `tab_radius` | Integer `0–16` | Control and tab corner radii |
-| `popup_radius` / `selection_radius` | Integer `0–24` / `0–10` | Popover and selection highlight radii |
 | `density` | Enum | `"compact"` \| `"comfortable"` \| `"spacious"` |
 | `status_height` | Integer `20–40` | Status bar height |
 | `card_shadow` | Enum | `"none"` \| `"subtle"` \| `"elevated"` |
-| `card_border_width` | Number `0–3` | Card border width |
 | `tab_style` | Enum | `"joined"` \| `"pill"` (explicit user choice wins) |
 
 ## 8. `[elements.*]` Document Typography Elements
@@ -223,11 +234,11 @@ All fields are optional logical pixels (or booleans). Unset fields inherit the h
 | `h1`–`h6` (per-level) | All `headings` fields plus: `scale` (`0.7–4.0`), `font` (`"heading"` \| `"body"` \| `"mono"`), `letter_spacing` (`-0.08–0.3`), `rule_color` (color), `rule_width` (`0.5–8.0`), `uppercase` (bool), `rule` (`"none"` \| `"below"` \| `"double"` \| `"left_bar"`), `badge` (`"none"` \| `"prefix"` \| `"gutter"`), `badge_bg` / `badge_color` / `badge_height` (`0.7–2.0`) / `badge_radius` (`0–16`), `bg` / `border` / `border_width` (`0–4`) / `radius` (`0–32`) / `padding_x` / `padding_y` (`0–3`) |
 | `paragraph` | `first_line_indent` (`0–8`), `focus_dim` (`0.1–0.9`) |
 | `blockquote` | `style` (`"bar"` \| `"plain"` \| `"tinted"`), `bar_width` / `indent` / `radius` (`0–128`), `padding_x` / `padding_y` (`0–3`), `margin_top` / `margin_bottom` (`0–8`), `color` / `bar_color` / `bg` (color) |
-| `inline_code` | `color` / `bg` / `border` (color), `scale` (`0.6–1.2`), `radius` (`0–128`) |
-| `code_block` | `style` (`"flat"` \| `"outline"`), `header_style` (`"default"` \| `"none"` \| `"label"` \| `"bar"` \| `"mac_dots"`), `scale` (`0.6–1.2`), `line_height` (`1.0–2.2`), `letter_spacing` (`-0.05–0.25`), `radius` (`0–128`), `border_width` (`0–4`), `padding_x` / `padding_y` (`0.2–3`), `margin_top` / `margin_bottom` (`0–8`), `bg` / `border` / `header_bg` / `lang_color` / `gutter_color` / `gutter_divider` (color) |
-| `table` | `style` (`"grid"` \| `"horizontal"` \| `"striped"` \| `"grid_striped"`), `font` (`"body"` \| `"mono"`), `header_weight` (`100–900`), `scale` (`0.6–1.2`), `line_height` (`1.0–2.4`), `frame` (bool), `padding_x` / `padding_y` (`0–3` / `0–2` em), `margin_top` / `margin_bottom` (`0–8`), `outer_border_width` / `header_border_width` / `inner_border_width` (`0–4`), `radius` (`0–128`), `header_bg` / `header_color` / `stripe_bg` / `border` / `line` (color) |
+| `inline_code` | `color` / `bg` / `border` (color), `scale` (`0.6–1.2`) |
+| `code_block` | `style` (`"flat"` \| `"outline"`), `header_style` (`"default"` \| `"none"` \| `"label"` \| `"bar"` \| `"mac_dots"`), `scale` (`0.6–1.2`), `line_height` (`1.0–2.2`), `letter_spacing` (`-0.05–0.25`), `border_width` (`0–4`), `padding_x` / `padding_y` (`0.2–3`), `margin_top` / `margin_bottom` (`0–8`), `bg` / `border` / `header_bg` / `lang_color` / `gutter_color` / `gutter_divider` (color) |
+| `table` | `style` (`"grid"` \| `"horizontal"` \| `"striped"` \| `"grid_striped"`), `font` (`"body"` \| `"mono"`), `header_weight` (`100–900`), `scale` (`0.6–1.2`), `line_height` (`1.0–2.4`), `frame` (bool), `padding_x` / `padding_y` (`0–3` / `0–2` em), `margin_top` / `margin_bottom` (`0–8`), `outer_border_width` / `header_border_width` / `inner_border_width` (`0–4`), `header_bg` / `header_color` / `stripe_bg` / `border` / `line` (color) |
 | `list` | `bullet` (`"disc"` \| `"dash"` \| `"square"` \| `"twin"`), `color` (color), `indent` (`1.0–4.0`), `gap` (`0.0–1.5`) |
-| `checkbox` | `size` (`0.6–1.2`), `radius` (`0–12`), `done_strike` (bool), `border` / `fill` / `check_color` / `done_color` (color) |
+| `checkbox` | `size` (`0.6–1.2`), `done_strike` (bool), `border` / `fill` / `check_color` / `done_color` (color) |
 | `hr` | `height` (`0–128`), `margin` (`0.0–8.0` em), `color` (color) |
 | `link` | `color` (color), `underline` (`"always"` \| `"hover"` \| `"none"`), `external_icon` (bool) |
 | `wikilink` | `color` (color) |

@@ -845,7 +845,7 @@
       "totalLabel": "Pacchetti",
       "totalValue": "{count} verificati",
       "categoriesLabel": "Categorie",
-      "categoriesValue": "3 tipi",
+      "categoriesValue": "{count} tipi",
       "verifyLabel": "Integrità",
       "verifyValue": "SHA-256 fissato",
       "authoringLabel": "Formato",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Lingue",
       "themes": "Temi",
-      "icons": "Icone"
+      "icons": "Icone",
+      "templates": "Modelli di scrittura"
     },
     "detail": {
       "back": "Indietro",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Serve Rust?",
-        "answer": "No, bastano i template e Python 3.11+."
+        "answer": "No. Crea il progetto nelle impostazioni delle estensioni. Verificalo e crea il pacchetto con gli strumenti Python di plinth-extensions, poi invia la scheda a plinth-registry."
       }
     ]
   },

@@ -30,9 +30,9 @@ Plinth 为开源项目，暂未购买 Apple 付费公证，macOS 会默认拦截
 
 当前 Linux 发行包基线已降至 `glibc 2.28+`（支持 Ubuntu 20.04、Debian 10、RHEL 8 及更新版本）。如果仍在使用更旧的发行版，请升级系统或在更新的环境从源码构建；`.AppImage` 无法启动时先确认已执行 `chmod +x`。
 
-### 切换稳定版与测试版通道后出现提示
+### 无法检查更新
 
-切换更新通道时，Plinth 会自动清理另一通道已下载但尚未安装的待装包，并在跨版本退回时显示引导提示，按提示下载对应通道的安装包覆盖安装即可。
+Plinth 先访问下载服务器，连接失败时会尝试 GitHub。请检查网络与代理设置。也可从 [GitHub 发布页](https://github.com/DEEIX-AI/plinth/releases) 手动下载安装。
 
 ## 编辑器与终端
 
@@ -52,7 +52,7 @@ Plinth 为开源项目，暂未购买 Apple 付费公证，macOS 会默认拦截
 
 ### 手动安装扩展被拒绝
 
-0.1.3 只接受主题、样式覆盖层、图标与独立语言包。带 `templates` 或 `panels` 的包需要支持 [0.1.4 预览功能](../customization/extensions.md) 的桌面构建。
+请使用最新桌面版打开[扩展商店](../customization/extensions.md)。如果旧主题无法加载，请升级至 V2 格式。Book 主题需更新至 1.0.1。
 
 - 只要包内声明了不受支持的贡献点或非空 `permissions`，桌面版会**整包拒绝加载**。
 - 确保根目录包含有效的 `plugin.json`（上架目录须为严格 JSON），且扩展 ID 合法。

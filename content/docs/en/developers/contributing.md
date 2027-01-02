@@ -45,7 +45,7 @@ cargo run --locked -p plinth --features plinth-app/experimental-modules -- --new
 | `plinth-app` | Desktop app, window layout, Settings, workspaces, and extension management UI |
 | `plinth-editor` / `plinth-richtext` | Editing kernel, Live Preview decorations, and text layout |
 | `plinth-markdown` / `plinth-typeset` / `plinth-render` | Markdown parsing, typesetting, and offline rendering |
-| `plinth-theme` | `theme.toml` v1 parsing, interactive color derivation, contrast checks, and random themes |
+| `plinth-theme` | `theme.toml` v2 parsing, interactive color derivation, contrast checks, and random themes |
 | `plinth-plugin` / `plinth-ext` | Extension manifests, L0/L1 admission checks, icon themes, and language pack loading |
 | `plinth-i18n` | Fluent localization runtime and translation baseline exporter |
 | `plinth-config` / `plinth-backend` / `plinth-watch` | Config storage, atomic file I/O, and filesystem watching |

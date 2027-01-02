@@ -845,7 +845,7 @@
       "totalLabel": "पैकेज",
       "totalValue": "{count} सत्यापित",
       "categoriesLabel": "श्रेणियाँ",
-      "categoriesValue": "3 प्रकार",
+      "categoriesValue": "{count} प्रकार",
       "verifyLabel": "सत्यापन",
       "verifyValue": "SHA-256 पिन",
       "authoringLabel": "फ़ॉर्मेट",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "भाषाएँ",
       "themes": "थीम",
-      "icons": "आइकन"
+      "icons": "आइकन",
+      "templates": "लेखन टेम्पलेट"
     },
     "detail": {
       "back": "वापस",
@@ -900,7 +901,7 @@
       },
       {
         "question": "क्या Rust ज़रूरी है?",
-        "answer": "नहीं, टेम्पलेट और Python 3.11+ काफ़ी हैं।"
+        "answer": "नहीं। सेटिंग में एक्सटेंशन प्रोजेक्ट बनाएँ। plinth-extensions के Python टूल से जाँच और पैकेजिंग करें, फिर सूची plinth-registry में भेजें।"
       }
     ]
   },

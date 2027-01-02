@@ -845,7 +845,7 @@
       "totalLabel": "Pakketten",
       "totalValue": "{count} geverifieerd",
       "categoriesLabel": "Categorieën",
-      "categoriesValue": "3 typen",
+      "categoriesValue": "{count} typen",
       "verifyLabel": "Integriteit",
       "verifyValue": "SHA-256 vastgezet",
       "authoringLabel": "Formaat",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Talen",
       "themes": "Thema’s",
-      "icons": "Iconen"
+      "icons": "Iconen",
+      "templates": "Schrijfsjablonen"
     },
     "detail": {
       "back": "Terug",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Heb ik Rust nodig?",
-        "answer": "Nee, Python 3.11+ en de sjablonen zijn voldoende."
+        "answer": "Nee. Maak een project in de instellingen voor uitbreidingen. Controleer en verpak het met de Python-tools van plinth-extensions en dien het in bij plinth-registry."
       }
     ]
   },

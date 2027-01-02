@@ -845,7 +845,7 @@
       "totalLabel": "已收錄擴充",
       "totalValue": "{count} 個已校驗",
       "categoriesLabel": "擴充類型",
-      "categoriesValue": "3 大分類",
+      "categoriesValue": "{count} 大分類",
       "verifyLabel": "完整性校驗",
       "verifyValue": "固定版本 + SHA-256",
       "authoringLabel": "開發方式",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "語言包",
       "themes": "主題",
-      "icons": "圖示主題"
+      "icons": "圖示主題",
+      "templates": "寫作範本"
     },
     "detail": {
       "back": "返回擴充目錄",
@@ -900,7 +901,7 @@
       },
       {
         "question": "開發擴充需要 Rust 嗎？",
-        "answer": "不需要。使用 Python 3.11+ 在本機驗證並打包，將 ZIP 發布至 GitHub Release，再向 plinth-registry 提交登記檔。"
+        "answer": "不需要。在「設定 → 擴充功能」建立專案，使用 plinth-extensions 的 Python 工具驗證並封裝。將 ZIP 發布至自己的 GitHub Release，再向 plinth-registry 提交登記檔。"
       }
     ]
   },

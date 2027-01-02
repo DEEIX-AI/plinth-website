@@ -1,14 +1,10 @@
 # 编写配色与排版主题（`theme.toml`）
 
-Plinth 用纯文本 `theme.toml`（清单 v1）声明窗口配色、Markdown 正文排版、语法高亮、渐变背景、随包字体、备选配色与阅读节奏。桌面程序与 `cargo xtask theme check` 共用同一套解析与对比度校验引擎。
+Plinth 用纯文本 `theme.toml`（清单 v2）声明窗口配色、Markdown 正文排版、语法高亮、渐变背景、随包字体、备选配色与阅读节奏。桌面程序与 `cargo xtask theme check` 共用同一套解析与对比度校验引擎。
 
-完整 Draft 2020-12 Schema 见 [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json)，全量字段、范围与 WCAG 对比度校验门槛见[主题清单与配色 Token 速查](./theme-tokens.md)。
+完整 Draft 2020-12 Schema 见 [theme-v2.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v2.schema.json)，全量字段、范围与 WCAG 对比度校验门槛见[主题清单与配色 Token 速查](./theme-tokens.md)。
 
-可直接参考的官方示例模板：
-
-- [plinth.ash](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash) — 原生 `theme.toml` 独立主题示例
-- [plinth.han](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.han) — 中文排版与备选方案示例
-- [warm-paper](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) — 打包为可上架商店的扩展包模板（含 `plugin.json`）
+0.1.7 仅加载 V2 主题。可参考 [Book](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/book) 1.0.1。保留旧主题原件，在 Plinth 源码目录运行 `cargo xtask theme migrate old.toml new.toml`，再导入生成的副本。
 
 ## 目录结构与安装位置
 
@@ -31,13 +27,13 @@ acme.warm-paper/
 
 ## 单模式与自适应双模式
 
-顶层必填 `schema_version = 1`、`id`、`name`、SemVer `version` 和 `color_scheme`（`"light"` / `"dark"` / `"auto"`）；`author` 与 `description` 可选。
+顶层必填 `schema_version = 2`、`id`、`name`、SemVer `version` 和 `color_scheme`（`"light"` / `"dark"` / `"auto"`）；`author` 与 `description` 可选。
 
 - **`light` 或 `dark`**：在顶层直接写 `[palette]`。
 - **`auto`（自适应双模式）**：分别写 `[light.palette]` 与 `[dark.palette]`，**不要**再写顶层 `[palette]`。
 
 ```toml
-schema_version = 1
+schema_version = 2
 id = "acme.editorial"
 name = "Editorial"
 version = "1.0.0"
@@ -91,15 +87,21 @@ tree_selected_text = "#f2f6fb"
 ## `[elements]` 文档元素与 `[layout]` 窗口布局
 
 ```toml
+[shape]
+radius = 8
+
+[components.sidebar]
+radius = 12
+
+[components.file_tree.selected]
+radius = 0
+
 [layout]
 surface_inset = 8           # 编辑卡片距窗口边缘（0–32）
-surface_radius = 8          # 编辑卡片圆角（0–32）
 surface_gap = 8             # 编辑卡片距侧栏（0–32）
 sidebar_inset = 8           # 侧栏内收（0–32）
-sidebar_radius = 12         # 侧栏圆角（0–32）
 tabs_inside = true          # 标签置于编辑卡片内
 tree_icons = true           # 文件树显示图标
-tree_radius = 8             # 选中行圆角（0–20）
 tree_selection_inset = 8    # 选中条左右留白（0–32）
 tree_selection_shadow = false
 tree_row_height = 34        # 文件树行高（24–48）

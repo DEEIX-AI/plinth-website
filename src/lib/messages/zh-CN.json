@@ -845,7 +845,7 @@
       "totalLabel": "已收录扩展",
       "totalValue": "{count} 个已校验",
       "categoriesLabel": "扩展类型",
-      "categoriesValue": "3 大分类",
+      "categoriesValue": "{count} 大分类",
       "verifyLabel": "完整性校验",
       "verifyValue": "固定版本 + SHA-256",
       "authoringLabel": "开发方式",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "语言包",
       "themes": "主题",
-      "icons": "图标主题"
+      "icons": "图标主题",
+      "templates": "写作模板"
     },
     "detail": {
       "back": "返回扩展目录",
@@ -888,7 +889,7 @@
     "faqs": [
       {
         "question": "什么是 Plinth 扩展？",
-        "answer": "Plinth 扩展是以 JSON 和 TOML 清单为主（可搭配 SVG 图标或 Fluent 翻译文件）的声明式资源包，用来扩展界面语言包、配色主题、样式覆盖层与文件图标。"
+        "answer": "Plinth 扩展是以 JSON 和 TOML 清单为主（可搭配 SVG 图标或 Fluent 翻译文件）的声明式资源包，用来扩展界面语言包、配色主题、样式覆盖层、文件图标和写作模板。"
       },
       {
         "question": "怎么安装扩展？",
@@ -900,7 +901,7 @@
       },
       {
         "question": "编写扩展需要 Rust 环境吗？",
-        "answer": "不需要。直接从 plinth-extensions 里的模板目录起步，使用 Python 3.11+ 本地校验并打包为 .zip，发布到 GitHub Release 后向 plinth-registry 提交登记文件即可。"
+        "answer": "不需要。在「设置 → 扩展」中新建项目，使用 plinth-extensions 中的 Python 工具校验和打包。将 ZIP 发布到自己的 GitHub Release，再向 plinth-registry 提交登记文件。"
       }
     ]
   },

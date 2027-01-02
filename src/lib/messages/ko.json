@@ -845,7 +845,7 @@
       "totalLabel": "등록 패키지",
       "totalValue": "{count}개 검증됨",
       "categoriesLabel": "분류",
-      "categoriesValue": "3종",
+      "categoriesValue": "{count}종",
       "verifyLabel": "무결성",
       "verifyValue": "SHA-256 고정",
       "authoringLabel": "제작 방식",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "언어 팩",
       "themes": "테마",
-      "icons": "아이콘"
+      "icons": "아이콘",
+      "templates": "글쓰기 템플릿"
     },
     "detail": {
       "back": "목록으로 돌아가기",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Rust가 필요한가요?",
-        "answer": "아니요. 템플릿과 Python 3.11+로 검증·패키징한 뒤 PR을 보낼 수 있습니다."
+        "answer": "아니요. 설정의 확장 메뉴에서 프로젝트를 만드세요. plinth-extensions의 Python 도구로 검증하고 패키징한 다음 plinth-registry에 등록을 요청하세요."
       }
     ]
   },

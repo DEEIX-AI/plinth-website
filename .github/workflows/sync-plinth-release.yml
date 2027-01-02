@@ -185,19 +185,30 @@ jobs:
           writeFileSync(`${RUNNER_TEMP}/site-files`, files.join('\n') + '\n');
           JS
 
+      # The registry can advance without a desktop release.
+      - name: Refresh the extension snapshot
+        id: registry
+        if: github.event_name == 'schedule' || steps.pick.outputs.skip == 'true'
+        run: |
+          node scripts/sync-extensions.mjs
+          if ! git diff --quiet -- src/lib/extensions-catalog.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo src/lib/extensions-catalog.json >> "$RUNNER_TEMP/site-files"
+          fi
+
       - uses: pnpm/action-setup@v6
-        if: steps.pick.outputs.skip == 'false'
+        if: steps.pick.outputs.skip == 'false' || steps.registry.outputs.changed == 'true'
         with:
           version: 10.30.2
 
       - uses: actions/setup-node@v7
-        if: steps.pick.outputs.skip == 'false'
+        if: steps.pick.outputs.skip == 'false' || steps.registry.outputs.changed == 'true'
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install locked dependencies
-        if: steps.pick.outputs.skip == 'false'
+        if: steps.pick.outputs.skip == 'false' || steps.registry.outputs.changed == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Sync and check fonts from the verified editor source
@@ -208,14 +219,14 @@ jobs:
           printf '%s\n' src/lib/font-catalog.json src/lib/theme-builder-font-sources.json public/fonts/specimens-mask.png >> "$RUNNER_TEMP/site-files"
 
       - name: Verify before publishing
-        if: steps.pick.outputs.skip == 'false'
+        if: steps.pick.outputs.skip == 'false' || steps.registry.outputs.changed == 'true'
         env:
           PLINTH_RELEASE_SOURCE: local
         run: pnpm run verify
 
       - name: Commit and push
         id: publish
-        if: steps.pick.outputs.skip == 'false'
+        if: steps.pick.outputs.skip == 'false' || steps.registry.outputs.changed == 'true'
         env:
           RELEASE_TAG: ${{ steps.pick.outputs.tag }}
           SOURCE_SHA: ${{ steps.pick.outputs.sha }}
@@ -227,7 +238,11 @@ jobs:
             echo "Site files already match Plinth \`$RELEASE_TAG\`." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git commit -m "chore(site): sync Plinth ${RELEASE_TAG}" -m "Built from ${PLINTH_REPO}@${SOURCE_SHA}."
+          if [[ "${{ steps.pick.outputs.skip }}" == "true" ]]; then
+            git commit -m "chore(site): refresh the extension catalog"
+          else
+            git commit -m "chore(site): sync Plinth ${RELEASE_TAG}" -m "Built from ${PLINTH_REPO}@${SOURCE_SHA}."
+          fi
           git push origin HEAD:main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Synced Plinth \`$RELEASE_TAG\` as \`$(git rev-parse --short=8 HEAD)\`." >> "$GITHUB_STEP_SUMMARY"

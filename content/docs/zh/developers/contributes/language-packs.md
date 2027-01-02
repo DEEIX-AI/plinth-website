@@ -23,10 +23,10 @@ Plinth 使用 Mozilla **Fluent（`.ftl`）** 文件管理界面文案。**简体
 }
 ```
 
-官方语言包目录 `official/language-<BCP47>/` 内严格只包含以下三个文件：
+官方语言包目录 `plugins/language-<BCP47>/` 内严格只包含以下三个文件：
 
 ```text
-official/language-fr-FR/
+plugins/language-fr-FR/
 ├── plugin.json     # id 必须为 plinth.locale-fr-fr
 ├── listing.json    # 仅用于商店索引元信息，不打入发行 ZIP
 └── ui/
@@ -69,7 +69,7 @@ python3 -m venv .venv
 
 ## 4. 全部 12 种官方语言包
 
-唯一编辑入口为 `DEEIX-AI/plinth-extensions/official/language-<tag>/ui/main.ftl`：
+唯一编辑入口为 `DEEIX-AI/plinth-extensions/plugins/language-<tag>/ui/main.ftl`：
 
 `zh-TW`、`ja-JP`、`ko-KR`、`de-DE`、`fr-FR`、`es-ES`、`pt-BR`、`it-IT`、`nl-NL`、`pl-PL`、`sv-SE`、`hi-IN`
 
@@ -84,7 +84,7 @@ python3 -m venv .venv
 
 ## 延伸阅读
 
-- **可直接参考的官方示例**：[official/language-ja-JP](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-ja-JP) · [official/language-fr-FR](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-fr-FR) · [语言包维护说明](https://github.com/DEEIX-AI/plinth-extensions/blob/main/translations/README.md)
+- **可直接参考的官方示例**：[plugins/language-ja-JP](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/language-ja-JP) · [plugins/language-fr-FR](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/language-fr-FR) · [语言包维护说明](https://github.com/DEEIX-AI/plinth-extensions/blob/main/translations/README.md)
 - [版本维护与官方发布手册](../maintenance.md)（含同步 `baseline.json` 基准命令）
 - [扩展商店与语言包（用户指南）](../../customization/extensions.md)
 - [安全与纯资源模型](../permissions-and-security.md)

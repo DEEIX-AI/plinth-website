@@ -845,7 +845,7 @@
       "totalLabel": "公開パッケージ",
       "totalValue": "{count} 件検証済",
       "categoriesLabel": "カテゴリ",
-      "categoriesValue": "3 種類",
+      "categoriesValue": "{count} 種類",
       "verifyLabel": "検証",
       "verifyValue": "SHA-256 固定版",
       "authoringLabel": "作成方法",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "言語パック",
       "themes": "テーマ",
-      "icons": "アイコン"
+      "icons": "アイコン",
+      "templates": "執筆テンプレート"
     },
     "detail": {
       "back": "一覧に戻る",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Rust は必要ですか？",
-        "answer": "いいえ。テンプレートと Python 3.11+ で検証・パッケージ化して投稿できます。"
+        "answer": "不要です。設定の拡張機能からプロジェクトを作成し、plinth-extensions の Python ツールで検証とパッケージ化を行い、plinth-registry に登録を申請します。"
       }
     ]
   },

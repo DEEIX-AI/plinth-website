@@ -102,14 +102,14 @@ Get-FileHash .\Plinth-setup.exe -Algorithm SHA256
 
 Confirm that the printed digest matches the corresponding filename in `SHA256SUMS` before running the installer.
 
-## Checking for Updates & Release Channels
+## Checking for Updates
 
-To upgrade from 0.1.0 stable to 0.1.1, check for updates on the Stable channel. From 0.0.x or a 0.1.0 beta, save your work, quit Plinth and manually install the package that matches your architecture and installation method. Keep your settings and workspaces.
+Starting with 0.1.7, updates follow the installed build. Stable installations receive stable updates only.
 
 Plinth includes built-in update checks and download guidance, polling periodically at launch and during use:
 
-1. **Check version and channel**: Open **Settings → General** (or **About**).
-2. **Stable vs. Beta**: Switch between the **Stable** and **Beta** release channels at any time. Switching channels automatically cleans up any pending download from the other channel and warns clearly before downgrading across versions.
+1. Check your version in **About**. Choose **Check for Updates** to check manually.
+2. To try a beta, save your work, quit Plinth and install a beta from [GitHub Releases](https://github.com/DEEIX-AI/plinth/releases).
 3. **Disable automatic checks**: In restricted or fully offline environments, disable automatic update checks in Settings or add the following to `config.json`:
 
 ```json

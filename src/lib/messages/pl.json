@@ -845,7 +845,7 @@
       "totalLabel": "Pakiety",
       "totalValue": "{count} zweryfik.",
       "categoriesLabel": "Kategorie",
-      "categoriesValue": "3 typy",
+      "categoriesValue": "{count} typy",
       "verifyLabel": "Integralność",
       "verifyValue": "SHA-256 przypięte",
       "authoringLabel": "Format",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Języki",
       "themes": "Motywy",
-      "icons": "Ikony"
+      "icons": "Ikony",
+      "templates": "Szablony pisania"
     },
     "detail": {
       "back": "Wróć",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Czy potrzebny jest Rust?",
-        "answer": "Nie, wystarczą szablony i Python 3.11+."
+        "answer": "Nie. Utwórz projekt w ustawieniach rozszerzeń. Sprawdź go i spakuj narzędziami Pythona z plinth-extensions, a następnie zgłoś wpis do plinth-registry."
       }
     ]
   },
