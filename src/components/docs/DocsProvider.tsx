@@ -2,9 +2,9 @@
 
 import type { Translations } from "fumadocs-ui/i18n";
 import { RootProvider } from "fumadocs-ui/provider/astro";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { DocsSearchDialog } from "@/components/docs/DocsSearchDialog";
-import type { Locale } from "@/lib/content";
+import { mainSiteHref, type Locale } from "@/lib/content";
 
 const ZH_TRANSLATIONS: Partial<Translations> = {
   displayName: "简体中文",
@@ -42,6 +42,11 @@ const EN_TRANSLATIONS: Partial<Translations> = {
   "Next Page(pagination)": "Next",
 };
 
+// Keep Fumadocs' tree paths relative for active-page matching and local anchors.
+function DocLink({ href, ...props }: ComponentProps<"a">) {
+  return <a {...props} href={href?.startsWith("/") ? mainSiteHref(href) : href} />;
+}
+
 export function DocsProvider({
   locale,
   pathname,
@@ -56,6 +61,7 @@ export function DocsProvider({
   return (
     <RootProvider
       pathname={pathname}
+      components={{ Link: DocLink }}
       theme={{ enabled: false }}
       i18n={{
         locale,

@@ -4,8 +4,7 @@ import { getMessages } from "@/lib/messages";
 import { ArrowRight, ArrowUpRight, Download, FileText, FolderOpen, Network, Plus } from "lucide-react";
 import { FeatureCards, ProtectionCards } from "./FeatureCards";
 import { BenchmarkMeta, BenchmarkTables } from "./BenchmarkTables";
-import { Platforms } from "./Platforms";
-import { REPO_URL, docsSiteHref, sitePaths, type SiteLocale } from "@/lib/content";
+import { REPO_URL, mainSiteHref, sitePaths, type SiteLocale } from "@/lib/content";
 import { sourceLocale } from "@/lib/languages";
 import { buildJsonLd } from "@/lib/seo";
 
@@ -17,7 +16,7 @@ const { locale } = Astro.props;
 const m = getMessages(locale);
 const base = sourceLocale(locale);
 const { extensions, downloads, privacy, docs } = sitePaths(locale);
-const docsHref = docsSiteHref(docs);
+const docsHref = mainSiteHref(docs);
 
 const faq = m.faq;
 function question(key: keyof typeof faq, link?: { label: string; href: string }) {
@@ -159,19 +158,6 @@ const data = buildJsonLd(locale, questions);
             )}
           </details>
         ))}
-      </div>
-    </section>
-
-    <section class="feat-closing home-closing">
-      <div class="home-closing-copy">
-        <h2>{m.ui.resume}</h2>
-        <Platforms locale={locale} />
-      </div>
-      <div class="actions">
-        <a class="pill solid" href={downloads}>
-          {m.ui.get}
-          <ArrowRight size={15} aria-hidden="true" />
-        </a>
       </div>
     </section>
   </Fragment>

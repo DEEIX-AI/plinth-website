@@ -1,180 +1,90 @@
-"use client";
-
-import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
-import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
-import { faXTwitter } from "@fortawesome/free-brands-svg-icons/faXTwitter";
 import { ArrowUpRight } from "lucide-react";
 import { useMessages } from "./Messages";
 import { sourceLocale } from "@/lib/languages";
-import { LanguageMenu } from "./LanguageMenu";
 import { PlinthLogo } from "./PlinthLogo";
+import { TryEditorButton } from "./TryEditorButton";
 import {
   CPUI_URL,
   DISCORD_URL,
-  EXTENSIONS_QUICKSTART_URLS,
   ISSUES_URL,
   LICENSE_URL,
   REPO_URL,
   WINC_URLS,
   X_URL,
-  docsSiteHref,
+  mainSiteHref,
   sitePaths,
   type SiteLocale,
-  type SitePage,
 } from "@/lib/content";
 
-// Font Awesome Free 6 brand icons, CC BY 4.0. https://fontawesome.com/license/free
-const [githubWidth, githubHeight, , , githubPath] = faGithub.icon;
-const [discordWidth, discordHeight, , , discordPath] = faDiscord.icon;
-const [xWidth, xHeight, , , xPath] = faXTwitter.icon;
+function ExternalLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}<ArrowUpRight size={12} aria-hidden="true" />
+    </a>
+  );
+}
 
-export function SiteFooter({
-  locale,
-  currentPath = "home",
-}: {
-  locale: SiteLocale;
-  currentPath?: SitePage;
-}) {
-  const m = useMessages();
-  const base = sourceLocale(locale);
-  const { home, downloads, extensions, themeBuilder, docs, privacy } = sitePaths(locale);
-  const docsHref = docsSiteHref(docs);
-  const groups: Array<{ title: string; links: Array<[string, string]> }> = [
-    {
-      title: m.ui.software,
-      links: [
-        [m.ui.download, downloads],
-        [m.ui.docs, docsHref],
-      ],
-    },
-    {
-      title: m.ui.ecosystem,
-      links: [
-        [m.ui.extensions, extensions],
-        [m.ui.themeBuilder, themeBuilder],
-        [m.ui.quickstart, EXTENSIONS_QUICKSTART_URLS[base]],
-      ],
-    },
-    {
-      title: m.ui.community,
-      links: [
-        [m.ui.sourceCode, REPO_URL],
-        [m.ui.issues, ISSUES_URL],
-        [m.ui.privacy, privacy],
-      ],
-    },
-  ];
-  const socials: Array<{ label: string; href: string; viewBox: string; path: string }> = [
-    {
-      label: "GitHub",
-      href: REPO_URL,
-      viewBox: `0 0 ${githubWidth} ${githubHeight}`,
-      path: String(githubPath),
-    },
-    {
-      label: "Discord",
-      href: DISCORD_URL,
-      viewBox: `0 0 ${discordWidth} ${discordHeight}`,
-      path: String(discordPath),
-    },
-    {
-      label: "X",
-      href: X_URL,
-      viewBox: `0 0 ${xWidth} ${xHeight}`,
-      path: String(xPath),
-    },
-  ];
+export function SiteFooter({ locale }: { locale: SiteLocale }) {
+  const { ui } = useMessages();
+  const nav = ui.navigation;
+  const { home, releases, downloads, extensions, themes, themeBuilder, docs, privacy } = sitePaths(locale);
+  const guide = (path: string) => mainSiteHref(docs + "/" + path);
+
   return (
     <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-main">
-          <div className="footer-brand">
+      <div className="wrap footer-main">
+        <div className="footer-brand">
+          <div className="footer-signature">
             <a href={home} className="footer-logo">
               <PlinthLogo width={96} height={25} />
             </a>
-            <p className="footer-lead">{m.ui.footerLead}</p>
-            <div className="footer-social">
-              {socials.map(({ label, href, viewBox, path }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  title={label}
-                >
-                  <svg width="15" height="15" viewBox={viewBox} fill="currentColor" aria-hidden="true">
-                    <path d={path} />
-                  </svg>
-                </a>
-              ))}
-            </div>
+            <span>© {new Date().getFullYear()}</span>
           </div>
-          {groups.map(({ title, links }) => (
-            <div className="footer-col" key={title}>
-              <h3>{title}</h3>
-              <div className="footer-links">
-                {links.map(([label, href]) => {
-                  const external = href.startsWith("https:") && href !== docsHref;
-                  if (external) {
-                    return (
-                      <a
-                        href={href}
-                        key={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {label}
-                        <ArrowUpRight size={11} aria-hidden="true" />
-                      </a>
-                    );
-                  }
-                  if (href === docsHref) {
-                    return (
-                      <a href={href} key={href}>
-                        {label}
-                      </a>
-                    );
-                  }
-                  return (
-                    <a href={href} key={href}>
-                      {label}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+          <div className="footer-legal">
+            <a href={privacy}>{ui.privacy}</a>
+            <ExternalLink href={LICENSE_URL}>GPL-3.0</ExternalLink>
+          </div>
+          <p>{ui.based}<ExternalLink href={WINC_URLS[sourceLocale(locale)]}>Winc</ExternalLink></p>
+          <p>{ui.design}<ExternalLink href={CPUI_URL}>cpui.io</ExternalLink></p>
+          <div className="footer-social">
+            <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
+            <ExternalLink href={DISCORD_URL}>Discord</ExternalLink>
+            <ExternalLink href={X_URL}>Twitter</ExternalLink>
+          </div>
         </div>
-        <div className="colophon">
-          <div className="colophon-meta">
-            <span>© 2026 Plinth</span>
-            <span className="colophon-sep" aria-hidden="true">
-              ·
-            </span>
-            <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">
-              GPL-3.0
-            </a>
-            <span className="colophon-sep" aria-hidden="true">
-              ·
-            </span>
-            <span>
-              {m.ui.based}
-              <a href={WINC_URLS[base]} target="_blank" rel="noopener noreferrer">
-                Winc
-              </a>
-            </span>
-            <span className="colophon-sep" aria-hidden="true">
-              ·
-            </span>
-            <span>
-              {m.ui.design}
-              <a href={CPUI_URL} target="_blank" rel="noopener noreferrer">
-                cpui.io
-              </a>
-            </span>
-          </div>
-          <LanguageMenu locale={locale} page={currentPath} placement="top" />
+        <div className="footer-col">
+          <h2>Plinth</h2>
+          <a href={downloads}>{ui.download}</a>
+          <TryEditorButton showIcon={false} className="footer-trial" workspace="journal" label={ui.live} />
+          <a href={releases}>{ui.changelog}</a>
+          <a href={home + "#performance"}>{nav.performance}</a>
+          <a href={home + "#faq"}>{ui.faq}</a>
+        </div>
+        <div className="footer-col">
+          <h2>{nav.guide}</h2>
+          <a href={guide("getting-started/quick-start")}>{nav.start}</a>
+          <a href={guide("getting-started/install")}>{nav.install}</a>
+          <a href={guide("getting-started/migrating")}>{nav.migrate}</a>
+          <a href={guide("customization/shortcuts")}>{nav.shortcuts}</a>
+          <a href={guide("workspace/data-and-backups")}>{nav.recovery}</a>
+          <a href={guide("guides/troubleshooting")}>{nav.trouble}</a>
+        </div>
+        <div className="footer-col">
+          <h2>{nav.ecosystem}</h2>
+          <a href={extensions}>{nav.catalog}</a>
+          <a href={themes}>{nav.gallery}</a>
+          <a href={themeBuilder}>{ui.themeBuilder}</a>
+          <a href={extensions + "?category=languages#catalog"}>{nav.languages}</a>
+          <a href={extensions + "?category=templates#catalog"}>{nav.templates}</a>
+        </div>
+        <div className="footer-col">
+          <h2>{nav.development}</h2>
+          <a href={guide("developers/overview")}>{nav.developerDocs}</a>
+          <a href={guide("developers/quick-start")}>{ui.quickstart}</a>
+          <a href={guide("developers/custom-themes")}>{nav.makeTheme}</a>
+          <a href={guide("developers/publishing")}>{nav.submit}</a>
+          <a href={guide("developers/contributing")}>{nav.contribute}</a>
+          <ExternalLink href={ISSUES_URL}>{ui.issues}</ExternalLink>
         </div>
       </div>
     </footer>

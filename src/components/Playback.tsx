@@ -57,7 +57,7 @@ export function usePlayback(target: RefObject<HTMLElement | null>) {
   return { ready: enabled !== undefined, enabled: enabled ?? false, setEnabled, visible };
 }
 
-// Both trial buttons share one WASM editor, even when other sections separate them.
+// All trial buttons on a page share one lazy-loaded WASM editor.
 export const HomeEditor = createContext<((example: Workspace) => void) | null>(null);
 
 export function HomePlayground({ locale, children }: { locale: SiteLocale; children: ReactNode }) {

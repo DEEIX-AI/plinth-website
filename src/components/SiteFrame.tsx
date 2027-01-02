@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Messages } from "@/lib/messages";
 import type { SiteLocale, SitePage } from "@/lib/content";
 import { MessagesProvider } from "./Messages";
+import { HomePlayground } from "./Playback";
 import { Navbar } from "./Navbar";
 import { SiteFooter } from "./SiteFooter";
 
@@ -19,9 +20,11 @@ export function SiteFrame({
   return (
     <MessagesProvider messages={{ ui }}>
       <div className="website">
-        <Navbar locale={locale} currentPath={page} />
-        {children}
-        <SiteFooter locale={locale} currentPath={page} />
+        <HomePlayground locale={locale}>
+          <Navbar locale={locale} currentPath={page} />
+          {children}
+          <SiteFooter locale={locale} />
+        </HomePlayground>
       </div>
     </MessagesProvider>
   );

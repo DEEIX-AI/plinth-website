@@ -3,7 +3,7 @@ import path from "node:path";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { Marked, type Tokens } from "marked";
 import { createHighlighter, type Highlighter } from "shiki";
-import type { Locale } from "@/lib/content";
+import { mainSiteHref, type Locale } from "@/lib/content";
 import {
   getAllDocEntries,
   getDocBySlug,
@@ -322,7 +322,7 @@ async function renderDoc(
 
         const resolvedDocHref = resolveRelativeDocHref(entry.sourcePath, href, locale, version);
         if (resolvedDocHref) {
-          return `<a href="${escapeHtml(resolvedDocHref)}"${titleAttr}>${innerHtml}</a>`;
+          return `<a href="${escapeHtml(mainSiteHref(resolvedDocHref))}"${titleAttr}>${innerHtml}</a>`;
         }
 
         return `<a href="${escapeHtml(href)}"${titleAttr}>${innerHtml}</a>`;
@@ -443,7 +443,7 @@ export async function getFumadocsSearchIndexes(): Promise<SearchableDocChunk[]> 
 
         allChunks.push({
           id: `${version}:${locale}:${href}`,
-          url: href,
+          url: mainSiteHref(href),
           locale,
           version,
           title: entry.title[locale],

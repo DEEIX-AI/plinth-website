@@ -343,6 +343,27 @@
     "securityLabel": "Informar de una vulnerabilidad en privado"
   },
   "ui": {
+    "navigation": {
+      "guide": "Guía de uso",
+      "start": "Primeros pasos",
+      "install": "Instalar y actualizar",
+      "migrate": "Migración",
+      "shortcuts": "Atajos de teclado",
+      "recovery": "Copias y recuperación",
+      "trouble": "Resolver problemas",
+      "ecosystem": "Extensiones y temas",
+      "catalog": "Catálogo",
+      "gallery": "Galería de temas",
+      "templates": "Plantillas de escritura",
+      "development": "Desarrollo",
+      "developerDocs": "Guía de desarrollo",
+      "makeTheme": "Crear un tema",
+      "submit": "Enviar una extensión",
+      "contribute": "Contribuir",
+      "performance": "Rendimiento",
+      "themes": "Temas",
+      "languages": "Idiomas"
+    },
     "heading": "Markdown con formato al escribir.",
     "lead": "Editor Markdown nativo en Rust: sin WebView, LaTeX y Mermaid sin conexión y búsqueda local instantánea.",
     "languagePrivacy": "Este sitio recuerda en tu navegador el idioma elegido y si cerraste la sugerencia de idioma.",
@@ -476,6 +497,7 @@
     "latestVersion": "Última versión",
     "releasedOn": "Publicado",
     "resourcesMenu": {
+      "themesDesc": "Explora los temas de Plinth o crea tus propias combinaciones de colores y tipografías.",
       "productGroup": "Plinth",
       "communityGroup": "Comunidad",
       "fontsDesc": "138 fuentes SIL OFL 1.1 bajo demanda",

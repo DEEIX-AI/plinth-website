@@ -78,8 +78,13 @@ if (githubOnly) {
       assert.ok(html.includes(tag + "/"), path + " is behind " + tag);
     }
     for (const path of ["docs", "zh/docs"]) {
-      const html = (await get("https://docs.plinthwrite.com/" + path)).toString();
-      assert.match(html, /<title>[^<]*Plinth/i);
+      for (const host of ["plinthwrite.com", "docs.plinthwrite.com"]) {
+        const url = "https://" + host + "/" + path;
+        const html = (await get(url, ["-w", "%{http_code}"])).toString();
+        assert.ok(html.endsWith("200"), url);
+        assert.match(html, /<title>[^<]*Plinth/i);
+        assert.ok(html.includes('rel="canonical" href="https://plinthwrite.com/' + path + '"'), url);
+      }
     }
     return "English and Chinese downloads and docs";
   });

@@ -382,6 +382,20 @@ export function renderSectionHtml(section, lang, { logoSvg }, { version }) {
       left: 540,
       top: 60,
     },
+
+    themes: {
+      eyebrow: isZh ? "主题画廊" : "THEME GALLERY",
+      title: isZh ? "给文字换一张纸。" : "A new page<br/>for your writing.",
+      lead: isZh ? "预览 Plinth 写作主题，或在主题工坊设计自己的配色和排版。" : "Preview Plinth themes or design your own in Theme Builder.",
+      foot: isZh ? "plinthwrite.com/zh/themes" : "plinthwrite.com/themes",
+      assetKey: isZh ? "sc-source-zh" : "sc-source-en",
+      cropSidebar: true,
+      topShiftPx: 0,
+      boxW: 720,
+      boxH: 567,
+      left: 548,
+      top: 60,
+    },
     extensions: {
       eyebrow: isZh ? "扩展与语言包" : "EXTENSIONS",
       title: isZh ? `主题、图标与<br/>界面语言包。` : `Themes, icons &amp;<br/><em>language packs.</em>`,
@@ -477,7 +491,7 @@ export function renderDocsIndexHtml(lang, { logoSvg }, { version, sections, tota
   </div>
 
   <div class="foot">
-    <span class="mono">docs.plinthwrite.com</span>
+    <span class="mono">plinthwrite.com/docs</span>
     <span class="dot">·</span>
     <span class="mono">v${esc(version)}</span>
   </div>

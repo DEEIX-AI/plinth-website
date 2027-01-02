@@ -2,11 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   ArrowUpRight,
-  Check,
-  Copy,
-  Download,
   Package,
   Plus,
   Search,
@@ -14,13 +10,11 @@ import {
   X,
 } from "lucide-react";
 import { SiteFrame, type FrameProps } from "./SiteFrame";
-import { EXTENSIONS_SUBMISSION_URLS, docsSiteHref, sitePaths } from "@/lib/content";
+import { EXTENSIONS_SUBMISSION_URLS, mainSiteHref, sitePaths } from "@/lib/content";
 import { sourceLocale } from "@/lib/languages";
 import {
   EXTENSION_CATEGORIES,
   EXTENSION_COUNT,
-  extensionDownloadUrl,
-  extensionRepoUrl,
   extensionsCatalog,
   type ExtensionCategory,
   type ExtensionEntry,
@@ -38,85 +32,25 @@ export function ExtensionsPage({
 }: FrameProps & Pick<Messages, "extensionsPage">) {
   const copy = extensionsPage;
   const base = sourceLocale(locale);
-  const { docs } = sitePaths(locale);
+  const { docs, extensions } = sitePaths(locale);
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ExtensionCategory | "all">("all");
-  const [selected, setSelected] = useState<ExtensionEntry | null>(null);
-  const [copiedSha, setCopiedSha] = useState(false);
-
   const summaryOf = (ext: ExtensionEntry) => (base === "zh-CN" ? ext.summary.zh : ext.summary.en);
 
-  // Sync detail modal with URL hash for shareable links.
+  const selectCategory = (next: ExtensionCategory | "all") => {
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("category");
+    else url.searchParams.set("category", next);
+    window.history.replaceState(window.history.state, "", url);
+    setCategory(next);
+  };
+
+  // Footer links can preselect a category and still link to a specific package.
   useEffect(() => {
-    const applyHash = () => {
-      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-      const found = id ? extensionsCatalog.find((item) => item.id === id) ?? null : null;
-      setSelected(found);
-      setCopiedSha(false);
-    };
-    applyHash();
-    window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
+    const filter = new URLSearchParams(window.location.search).get("category");
+    setCategory(EXTENSION_CATEGORIES.find((cat) => cat === filter) ?? "all");
   }, []);
-
-  useEffect(() => {
-    if (!selected) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeDetail();
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selected]);
-
-  const openDetail = (ext: ExtensionEntry) => {
-    setSelected(ext);
-    setCopiedSha(false);
-    window.history.replaceState(window.history.state, "", `#${encodeURIComponent(ext.id)}`);
-  };
-
-  const closeDetail = () => {
-    setSelected(null);
-    setCopiedSha(false);
-    if (window.location.hash) {
-      window.history.replaceState(
-        window.history.state,
-        "",
-        window.location.pathname + window.location.search,
-      );
-    }
-  };
-
-  const copySha = async (sha: string) => {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(sha);
-      ok = true;
-    } catch {
-      try {
-        const input = document.createElement("textarea");
-        input.value = sha;
-        input.setAttribute("readonly", "");
-        input.style.position = "fixed";
-        input.style.opacity = "0";
-        document.body.appendChild(input);
-        input.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(input);
-      } catch {
-        ok = false;
-      }
-    }
-    if (ok) {
-      setCopiedSha(true);
-      window.setTimeout(() => setCopiedSha(false), 2000);
-    }
-  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<ExtensionCategory, number> = {
@@ -171,7 +105,7 @@ export function ExtensionsPage({
           <div className="actions ext-hero-actions">
             <a
               className="pill solid"
-              href={docsSiteHref(`${docs}/developers/quick-start`)}
+              href={mainSiteHref(`${docs}/developers/quick-start`)}
             >
               {copy.createCta}
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -227,7 +161,7 @@ export function ExtensionsPage({
               role="tab"
               aria-selected={category === "all"}
               className="ext-tab"
-              onClick={() => setCategory("all")}
+              onClick={() => selectCategory("all")}
             >
               <span>{copy.all}</span>
               <span className="ext-tab-count">{EXTENSION_COUNT}</span>
@@ -239,7 +173,7 @@ export function ExtensionsPage({
                 role="tab"
                 aria-selected={category === cat}
                 className="ext-tab"
-                onClick={() => setCategory(cat)}
+                onClick={() => selectCategory(cat)}
               >
                 <span>{copy.categories[cat]}</span>
                 <span className="ext-tab-count">{categoryCounts[cat]}</span>
@@ -256,7 +190,7 @@ export function ExtensionsPage({
                 {isCategoryEmpty ? (
                   <a
                     className="pill solid"
-                    href={docsSiteHref(`${docs}/developers/quick-start`)}
+                    href={mainSiteHref(`${docs}/developers/quick-start`)}
                   >
                     {copy.createCta}
                     <ArrowUpRight size={14} aria-hidden="true" />
@@ -267,7 +201,7 @@ export function ExtensionsPage({
                     className="pill"
                     onClick={() => {
                       setQuery("");
-                      setCategory("all");
+                      selectCategory("all");
                     }}
                   >
                     {copy.clearSearch}
@@ -278,11 +212,10 @@ export function ExtensionsPage({
           ) : (
             <div className="ext-grid">
               {filtered.map((ext) => (
-                <button
+                <a
                   key={ext.id}
-                  type="button"
                   className="ext-card"
-                  onClick={() => openDetail(ext)}
+                  href={extensions + "/" + ext.id + (category === "all" ? "" : "?category=" + category)}
                 >
                   <div className="ext-card-top">
                     <h3>{ext.name}</h3>
@@ -305,7 +238,7 @@ export function ExtensionsPage({
                     </div>
                     <span className="ext-repo">{ext.repository}</span>
                   </div>
-                </button>
+                </a>
               ))}
             </div>
           )}
@@ -332,133 +265,6 @@ export function ExtensionsPage({
           </div>
         </section>
       </main>
-
-      {selected && (
-        <div
-          className="ext-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ext-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeDetail();
-          }}
-        >
-          <div className="ext-modal">
-            <div className="ext-modal-head">
-              <button
-                type="button"
-                className="ext-back"
-                onClick={closeDetail}
-              >
-                <ArrowLeft size={14} aria-hidden="true" />
-                {copy.detail.back}
-              </button>
-              <button
-                type="button"
-                className="mac-guide-close"
-                aria-label={copy.detail.close}
-                onClick={closeDetail}
-              >
-                <X size={16} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="ext-modal-title-row">
-              <h2 id="ext-modal-title">{selected.name}</h2>
-              {selected.official && (
-                <span className="ext-official">
-                  <ShieldCheck size={12} aria-hidden="true" />
-                  {copy.official}
-                </span>
-              )}
-            </div>
-            <p className="ext-modal-summary">{summaryOf(selected)}</p>
-
-            <dl className="ext-detail-list">
-              <div>
-                <dt>{copy.detail.id}</dt>
-                <dd>
-                  <code>{selected.id}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.detail.version}</dt>
-                <dd>
-                  <code>v{selected.version}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.detail.minPlinth}</dt>
-                <dd>
-                  <code>{selected.minPlinth}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.detail.categories}</dt>
-                <dd className="ext-detail-chips">
-                  {selected.categories.map((cat) => (
-                    <span key={cat} className="ext-cat-chip">
-                      {copy.categories[cat]}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.detail.permissions}</dt>
-                <dd>
-                  {selected.permissions.length === 0
-                    ? copy.detail.noPermissions
-                    : selected.permissions.join(", ")}
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.detail.sha256}</dt>
-                <dd className="ext-sha-row">
-                  <code>{selected.sha256}</code>
-                  <button
-                    type="button"
-                    className="fonts-reset"
-                    onClick={() => copySha(selected.sha256)}
-                  >
-                    {copiedSha ? (
-                      <Check size={12} aria-hidden="true" />
-                    ) : (
-                      <Copy size={12} aria-hidden="true" />
-                    )}
-                    {copiedSha ? copy.detail.copied : copy.detail.copySha}
-                  </button>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="ext-install-box">
-              <h3>{copy.detail.installHeading}</h3>
-              <p>{copy.detail.installHint}</p>
-            </div>
-
-            <div className="actions ext-modal-actions">
-              <a
-                className="pill solid"
-                href={extensionDownloadUrl(selected)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size={14} aria-hidden="true" />
-                {copy.detail.downloadZip}
-              </a>
-              <a
-                className="pill"
-                href={extensionRepoUrl(selected)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy.detail.visitRepo}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </SiteFrame>
   );
 }

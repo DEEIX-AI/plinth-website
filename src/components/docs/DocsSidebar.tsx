@@ -613,7 +613,7 @@ function NavigationLink({
 
   return (
     <a
-      href={node.url}
+      href={mainSiteHref(node.url)}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       data-active={active ? "true" : undefined}

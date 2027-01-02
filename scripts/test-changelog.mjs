@@ -1,10 +1,10 @@
 // Run with node --experimental-strip-types --test scripts/test-changelog.mjs
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { getChangelog, getLatestBetaRelease, getLatestRelease } from "../src/lib/releases.ts";
+import { parseChangelogMarkdown, getChangelog, getLatestBetaRelease, getLatestRelease } from "../src/lib/releases.ts";
 
 const entry = "## 2.3.4 · 2026-12-20\n\n### ✨ Feature\n\n- From the archive.\n";
 
@@ -109,5 +109,37 @@ test("both archives retain published stable releases during API outages", async 
       assert.ok(changes.find((item) => item.version === version)?.bullets.length, locale + " " + version);
     }
     assert.ok(changes.every((item) => !item.version.includes("-")));
+  }
+});
+
+test("release notes retain notices, subheadings and prose after lists", () => {
+  const [note] = parseChangelogMarkdown(`## 1.0.0 · 2026-01-01
+Overview
+
+**Upgrade** first.
+### Fixes
+#### Editing
+- First
+More context
+- Second`);
+  assert.equal(note.summary, "Overview");
+  assert.deepEqual(note.paragraphs, ["**Upgrade** first."]);
+  assert.equal(note.sections[1].subheading, true);
+  assert.equal(note.sections[1].heading, "Editing");
+  assert.deepEqual(note.sections[2].paragraphs, ["More context"]);
+  assert.deepEqual(note.bullets, ["First", "Second"]);
+});
+
+test("edited notes preserve release item counts and keep notices separate", () => {
+  for (const locale of ["en", "zh-CN"]) {
+    const read = name => parseChangelogMarkdown(readFileSync(new URL(`../content/${name}.${locale}.md`, import.meta.url), "utf8"));
+    const archive = read("changelog");
+    const notes = read("notes");
+    for (const note of notes) {
+      const source = archive.find(entry => entry.version === note.version);
+      assert.equal(note.bullets.length, source?.bullets.length, note.version);
+      assert.equal(note.bullets.length, note.sections.flatMap(section => section.bullets).length);
+    }
+    assert.match(notes.find(note => note.version === "0.1.7").paragraphs[0], /V2/);
   }
 });

@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Locale } from "@/lib/content";
 
-export type ReleaseChannel = "stable" | "beta";
 
 export type AssetKey =
   | "macos-arm64"
@@ -50,11 +49,14 @@ export interface ReleaseInfo {
 }
 
 export interface ChangelogSection {
+  subheading?: boolean;
+  paragraphs?: string[];
   heading: string;
   bullets: string[];
 }
 
 export interface ChangelogEntry {
+  paragraphs?: string[];
   version: string;
   date: string;
   summary: string;
@@ -853,7 +855,7 @@ function parsePrerelease(raw: string): (string | number)[] {
     .map((part) => (/^\d+$/.test(part) ? Number.parseInt(part, 10) : part));
 }
 
-function compareSemver(a: string, b: string): number {
+export function compareSemver(a: string, b: string): number {
   const pa = a.split("+")[0].split("-")[0].split(".").map((n) => Number.parseInt(n, 10) || 0);
   const pb = b.split("+")[0].split("-")[0].split(".").map((n) => Number.parseInt(n, 10) || 0);
   const len = Math.max(pa.length, pb.length);
@@ -913,9 +915,10 @@ export function parseChangelogMarkdown(raw: string): ChangelogEntry[] {
 
     if (!current || !line) continue;
 
-    const sectionMatch = /^###\s+(.+)$/.exec(line);
+    const sectionMatch = /^(####?)\s+(.+)$/.exec(line);
     if (sectionMatch) {
-      activeSection = { heading: sectionMatch[1].trim(), bullets: [] };
+      activeSection = { heading: sectionMatch[2].trim(), bullets: [] };
+      if (sectionMatch[1] === "####") activeSection.subheading = true;
       current.sections.push(activeSection);
       continue;
     }
@@ -939,8 +942,18 @@ export function parseChangelogMarkdown(raw: string): ChangelogEntry[] {
       continue;
     }
 
-    if (!current.summary && current.sections.length === 0) {
+    if (!activeSection && line.startsWith("> ")) {
+      (current.paragraphs ??= []).push(line.slice(2));
+    } else if (activeSection) {
+      if (activeSection.bullets.length) {
+        activeSection = { heading: "", bullets: [] };
+        current.sections.push(activeSection);
+      }
+      (activeSection.paragraphs ??= []).push(line);
+    } else if (!current.summary) {
       current.summary = line;
+    } else {
+      (current.paragraphs ??= []).push(line);
     }
   }
 

@@ -96,6 +96,12 @@ function Flag({ locale }: { locale: SiteLocale }) {
   );
 }
 
+function detailSuffix(page: SitePage) {
+  if (page !== "extensions") return "";
+  const id = location.pathname.split("/" + page + "/")[1];
+  return id ? "/" + id : "";
+}
+
 function browserPreference() {
   return preferredLanguage(
     navigator.languages?.length ? navigator.languages : [navigator.language],
@@ -233,7 +239,7 @@ export function LanguageSuggestion({ locale, page }: Props) {
           <Flag locale={target} />
         </span>
         <a
-          href={sitePaths(target)[page]}
+          href={sitePaths(target)[page] + detailSuffix(page)}
           hrefLang={target}
           onClick={(e) => changeLanguage(e, target)}
         >
@@ -269,7 +275,7 @@ export function LanguageMenu({
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
   function toggle() {
-    setSuffix(location.search + location.hash);
+    setSuffix(detailSuffix(page) + location.search + location.hash);
     setOpen((v) => !v);
   }
   return (

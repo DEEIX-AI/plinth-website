@@ -17,6 +17,7 @@ import type { SharedProps } from "fumadocs-ui/contexts/search";
 import { ChevronRight, FileText, Hash, TextSearch } from "lucide-react";
 import { usePathname } from "fumadocs-core/framework";
 import { useEffect, useMemo, useState } from "react";
+import { mainSiteHref } from "@/lib/content";
 import type { SearchableDocChunk } from "@/lib/docs/loader";
 
 let cachedIndex: SearchableDocChunk[] | null = null;
@@ -44,42 +45,42 @@ const DEFAULT_ITEMS_ZH: SearchItemType[] = [
   {
     id: "def:quick-start",
     type: "page",
-    url: "/zh/docs/getting-started/quick-start",
+    url: mainSiteHref("/zh/docs/getting-started/quick-start"),
     content: "快速上手",
     breadcrumbs: ["快速开始"],
   },
   {
     id: "def:migrating",
     type: "page",
-    url: "/zh/docs/getting-started/migrating",
+    url: mainSiteHref("/zh/docs/getting-started/migrating"),
     content: "从 Obsidian 或 Typora 迁过来",
     breadcrumbs: ["快速开始"],
   },
   {
     id: "def:cjk",
     type: "page",
-    url: "/zh/docs/writing/cjk-and-spellcheck",
+    url: mainSiteHref("/zh/docs/writing/cjk-and-spellcheck"),
     content: "中文排版、智能标点与拼写检查",
     breadcrumbs: ["写作与排版"],
   },
   {
     id: "def:data",
     type: "page",
-    url: "/zh/docs/workspace/data-and-backups",
+    url: mainSiteHref("/zh/docs/workspace/data-and-backups"),
     content: "数据存储、备份策略与支持格式",
     breadcrumbs: ["文件与工作区"],
   },
   {
     id: "def:shortcuts",
     type: "page",
-    url: "/zh/docs/customization/shortcuts",
+    url: mainSiteHref("/zh/docs/customization/shortcuts"),
     content: "快捷键与键位方案",
     breadcrumbs: ["个性化与设置"],
   },
   {
     id: "def:theme-tokens",
     type: "page",
-    url: "/zh/docs/developers/theme-tokens",
+    url: mainSiteHref("/zh/docs/developers/theme-tokens"),
     content: "主题清单与配色 Token 速查（theme.toml）",
     breadcrumbs: ["扩展与开发者"],
   },
@@ -89,42 +90,42 @@ const DEFAULT_ITEMS_EN: SearchItemType[] = [
   {
     id: "def:quick-start",
     type: "page",
-    url: "/docs/getting-started/quick-start",
+    url: mainSiteHref("/docs/getting-started/quick-start"),
     content: "Quick Start",
     breadcrumbs: ["Quick Start"],
   },
   {
     id: "def:migrating",
     type: "page",
-    url: "/docs/getting-started/migrating",
+    url: mainSiteHref("/docs/getting-started/migrating"),
     content: "Migrating from Obsidian or Typora",
     breadcrumbs: ["Quick Start"],
   },
   {
     id: "def:cjk",
     type: "page",
-    url: "/docs/writing/cjk-and-spellcheck",
+    url: mainSiteHref("/docs/writing/cjk-and-spellcheck"),
     content: "CJK Typography, Smart Punctuation & Spellcheck",
     breadcrumbs: ["Writing"],
   },
   {
     id: "def:data",
     type: "page",
-    url: "/docs/workspace/data-and-backups",
+    url: mainSiteHref("/docs/workspace/data-and-backups"),
     content: "Data Storage, Backups & File Formats",
     breadcrumbs: ["Files & Workspaces"],
   },
   {
     id: "def:shortcuts",
     type: "page",
-    url: "/docs/customization/shortcuts",
+    url: mainSiteHref("/docs/customization/shortcuts"),
     content: "Keyboard Shortcuts",
     breadcrumbs: ["Customization"],
   },
   {
     id: "def:theme-tokens",
     type: "page",
-    url: "/docs/developers/theme-tokens",
+    url: mainSiteHref("/docs/developers/theme-tokens"),
     content: "Theme Tokens Reference",
     breadcrumbs: ["Extensions & Developers"],
   },

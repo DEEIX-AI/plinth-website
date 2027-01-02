@@ -343,6 +343,27 @@
     "securityLabel": "Rapportera sårbarhet privat"
   },
   "ui": {
+    "navigation": {
+      "guide": "Användarguide",
+      "start": "Kom igång",
+      "install": "Installera och uppdatera",
+      "migrate": "Flyttguide",
+      "shortcuts": "Kortkommandon",
+      "recovery": "Säkerhetskopiering och återställning",
+      "trouble": "Felsökning",
+      "ecosystem": "Tillägg och teman",
+      "catalog": "Tilläggskatalog",
+      "gallery": "Temagalleri",
+      "templates": "Skrivmallar",
+      "development": "Utveckling",
+      "developerDocs": "Utvecklarguide",
+      "makeTheme": "Skapa ett tema",
+      "submit": "Skicka in tillägg",
+      "contribute": "Bidra",
+      "performance": "Prestanda",
+      "themes": "Teman",
+      "languages": "Språk"
+    },
     "heading": "Markdown som formateras medan du skriver.",
     "lead": "Nativ Markdown-redigerare i Rust — utan WebView, offline LaTeX och Mermaid, snabb lokal sökning.",
     "languagePrivacy": "Webbplatsen sparar ditt språkval och om du stängt språkförslaget i webbläsaren.",
@@ -476,6 +497,7 @@
     "latestVersion": "Senaste version",
     "releasedOn": "Släppt",
     "resourcesMenu": {
+      "themesDesc": "Förhandsgranska Plinth-teman eller välj egna färger och typsnitt.",
       "productGroup": "Plinth",
       "communityGroup": "Gemenskap",
       "fontsDesc": "138 SIL OFL 1.1-typsnitt",

@@ -343,6 +343,27 @@
     "securityLabel": "Zgłoś lukę prywatnie"
   },
   "ui": {
+    "navigation": {
+      "guide": "Podręcznik",
+      "start": "Pierwsze kroki",
+      "install": "Instalacja i aktualizacje",
+      "migrate": "Migracja",
+      "shortcuts": "Skróty klawiszowe",
+      "recovery": "Kopie i odzyskiwanie",
+      "trouble": "Rozwiązywanie problemów",
+      "ecosystem": "Rozszerzenia i motywy",
+      "catalog": "Katalog rozszerzeń",
+      "gallery": "Galeria motywów",
+      "templates": "Szablony tekstu",
+      "development": "Rozwój projektu",
+      "developerDocs": "Dla programistów",
+      "makeTheme": "Utwórz motyw",
+      "submit": "Zgłoś rozszerzenie",
+      "contribute": "Współtwórz",
+      "performance": "Wydajność",
+      "themes": "Motywy",
+      "languages": "Języki"
+    },
     "heading": "Markdown z formatowaniem na żywo.",
     "lead": "Natywny edytor Markdown w Rust — bez WebView, offline LaTeX i Mermaid oraz szybkie wyszukiwanie lokalne.",
     "languagePrivacy": "Strona zapamiętuje w przeglądarce wybór języka i zamknięcie podpowiedzi.",
@@ -476,6 +497,7 @@
     "latestVersion": "Najnowsza wersja",
     "releasedOn": "Wydano",
     "resourcesMenu": {
+      "themesDesc": "Przeglądaj motywy Plinth lub wybierz własne kolory i typografię.",
       "productGroup": "Plinth",
       "communityGroup": "Społeczność",
       "fontsDesc": "138 czcionek SIL OFL 1.1",

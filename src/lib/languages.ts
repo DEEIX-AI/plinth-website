@@ -52,7 +52,7 @@ export function preferredLanguage(preferences: readonly string[]): SiteLocale | 
     }
   }
 }
-export const sections = ["extensions", "downloads", "privacy"] as const;
+export const sections = ["extensions", "themes", "downloads", "privacy"] as const;
 export const pages = ["home", ...sections] as const;
 export type SitePage = (typeof pages)[number];
 export function localizedPath(locale: SiteLocale, path: string) {

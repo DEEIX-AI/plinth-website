@@ -1,0 +1,94 @@
+---
+import { ArrowRight, Palette } from "lucide-react";
+import { sitePaths, type SiteLocale } from "@/lib/content";
+import { extensionsCatalog } from "@/lib/extensions-catalog";
+import { sourceLocale } from "@/lib/languages";
+import { getMessages } from "@/lib/messages";
+
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const { ui, extensionsPage } = getMessages(locale);
+const { extensions, themeBuilder } = sitePaths(locale);
+const themes = extensionsCatalog.filter((item) => item.categories.includes("themes"));
+const language = sourceLocale(locale) === "zh-CN" ? "zh" : "en";
+---
+<main class="wrap">
+  <header class="gallery-heading">
+    <h1>{ui.navigation.gallery}</h1>
+    <a class="pill" href={themeBuilder}>
+      <Palette size={16} aria-hidden="true" />
+      {ui.themeBuilder}
+    </a>
+  </header>
+  {themes.map((theme) => (
+    <article class="theme-preview">
+      <a class="preview-paper" href={extensions + "/" + theme.id}>
+        <img src={"/themes/" + theme.id + ".webp"} alt={theme.name} width="900" height="844" />
+      </a>
+      <div>
+        <h2>{theme.name} <small>v{theme.version}</small></h2>
+        <p>{theme.summary[language]}</p>
+        <a href={extensions + "/" + theme.id} class="pill solid">
+          {extensionsPage.viewDetails}
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  ))}
+</main>
+
+<style>
+  .gallery-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-block: clamp(36px, 5vw, 72px) 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+  }
+  .theme-preview {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: clamp(26px, 6vw, 90px);
+    padding-block: 44px 76px;
+  }
+  .preview-paper {
+    display: block;
+    padding: 6%;
+    border-radius: 6px;
+    background: #e9e5dc;
+  }
+  img {
+    width: 100%;
+    box-shadow: 0 5px 18px rgb(50 40 20 / 12%);
+  }
+  h2 {
+    font-size: 34px;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+  }
+  small {
+    font: 13px var(--font-mono);
+    color: var(--hint);
+    letter-spacing: normal;
+  }
+  p {
+    max-width: 24em;
+    color: var(--hint);
+    line-height: 1.85;
+    margin: 14px 0 30px;
+  }
+  @media (max-width: 700px) {
+    .theme-preview {
+      grid-template-columns: 1fr;
+      padding-block: 28px 48px;
+    }
+  }
+</style>
