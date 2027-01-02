@@ -1,8 +1,8 @@
 # 主题清单与配色 Token 速查（`theme.toml`）
 
-本文按 `crates/plinth-theme` 源码逐项整理 Plinth `theme.toml`（清单 v1）的全部字段、合法范围、默认值、语义颜色引用以及 WCAG 对比度校验门槛。编写入门与完整示例见[编写配色与排版主题](./custom-themes.md)。
+本文按 `crates/plinth-theme` 源码逐项整理 Plinth `theme.toml`（清单 v2）的全部字段、合法范围、默认值、语义颜色引用以及 WCAG 对比度校验门槛。编写入门与完整示例见[编写配色与排版主题](./custom-themes.md)。
 
-完整 Draft 2020-12 Schema 见 [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json)。
+完整 Draft 2020-12 Schema 见 [theme-v2.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v2.schema.json)。
 
 ## 1. 顶层元信息与结构
 
@@ -10,7 +10,7 @@
 
 | 字段 | 必填 | 类型 / 约束 | 说明 |
 | --- | :---: | --- | --- |
-| `schema_version` | **是** | 整数（固定为 `1`） | 清单格式版本 |
+| `schema_version` | **是** | 整数（固定为 `2`） | 清单格式版本 |
 | `id` | **是** | 小写点分 ID（≤ 64 字符） | 须含 `.`，每段首字符为 `[a-z0-9]`，后续允许 `[a-z0-9-]`；须与主题目录名一致；`plinth.*` 官方保留（示例 `plinth.han`、`plinth.ash` 例外） |
 | `name` | **是** | 字符串（1–128 字符） | 主题显示名；禁止控制字符与双向控制字符 |
 | `version` | **是** | SemVer 字符串 | 须符合严格语义化版本（如 `1.0.0`） |
@@ -186,6 +186,23 @@
 | `style` | 否 | `"normal"` \| `"italic"` | 字形 |
 | `license` | 否 | 许可证名或包内路径 | 缺省会触发警告；若像路径（含 `/`、`\`、`:` 或 `.txt`/`.md`/`.rst`/`.html`）须指向包内真实常规文件 |
 
+### 组件继承
+
+用 `shape.radius`、`border.width` 和 `border.style` 定义全局样式。组件覆盖全局值，状态覆盖组件值。省略属性时继承，显式写 `0` 时保留直角或隐藏边框。
+
+```toml
+[shape]
+radius = 6
+
+[components.editor]
+border_width = 1
+
+[components.file_tree.selected]
+radius = 0
+```
+
+行内代码、代码块、表格、复选框和标记的圆角也在对应的 `components` 表中设置，例如 `components.inline_code.radius`。
+
 ## 7. `[layout]` 窗口表面布局
 
 所有字段均为可选逻辑像素（或布尔值），不声明的字段沿用宿主默认布局：
@@ -193,23 +210,17 @@
 | 字段 | 类型 / 合法范围 | 说明 |
 | --- | --- | --- |
 | `surface_inset` | 整数 `0–32` | 编辑卡片四周留白 |
-| `surface_radius` | 整数 `0–32` | 编辑卡片圆角 |
 | `surface_gap` | 整数 `0–32` | 侧栏与编辑卡片间距 |
 | `sidebar_inset` | 整数 `0–32` | 固定文件侧栏与窗口边缘距离 |
-| `sidebar_radius` | 整数 `0–32` | 内收文件侧栏圆角 |
-| `tree_radius` | 整数 `0–20` | 文件树当前文档选中圆角 |
 | `tree_selection_inset` | 整数 `0–32` | 当前文档选中条左右边距（`0` 为铺满） |
 | `tree_selection_shadow` | 布尔值 | 选中条下方是否绘制阴影 |
 | `tree_icons` | 布尔值 | 写作文件树是否显示文件类型图标 |
 | `tree_row_height` | 整数 `24–48` | 文件树舒适模式行高（用户选紧凑模式时优先紧凑值） |
 | `tabs_inside` | 布尔值 | 标签栏是否嵌入编辑卡片内部 |
 | `page_padding` | 整数 `0–100` | Markdown 阅读面单侧内边距（窄窗自动收缩） |
-| `control_radius` / `tab_radius` | 整数 `0–16` | 控件与标签圆角 |
-| `popup_radius` / `selection_radius` | 整数 `0–24` / `0–10` | 弹层与选中高亮圆角 |
 | `density` | 枚举 | `"compact"` \| `"comfortable"` \| `"spacious"` |
 | `status_height` | 整数 `20–40` | 状态栏高度 |
 | `card_shadow` | 枚举 | `"none"` \| `"subtle"` \| `"elevated"` |
-| `card_border_width` | 数值 `0–3` | 卡片边框宽度 |
 | `tab_style` | 枚举 | `"joined"` \| `"pill"`（用户显式设置优先） |
 
 ## 8. `[elements.*]` 文档排版元素
@@ -223,11 +234,11 @@
 | `h1`–`h6`（分级别） | 含 `headings` 全部字段，另有：`scale`（`0.7–4.0`）、`font`（`"heading"` \| `"body"` \| `"mono"`）、`letter_spacing`（`-0.08–0.3`）、`rule_color`（色）、`rule_width`（`0.5–8.0`）、`uppercase`（bool）、`rule`（`"none"` \| `"below"` \| `"double"` \| `"left_bar"`）、`badge`（`"none"` \| `"prefix"` \| `"gutter"`）、`badge_bg` / `badge_color` / `badge_height`（`0.7–2.0`）/ `badge_radius`（`0–16`）、`bg` / `border` / `border_width`（`0–4`）/ `radius`（`0–32`）/ `padding_x` / `padding_y`（`0–3`） |
 | `paragraph` | `first_line_indent`（`0–8`）、`focus_dim`（`0.1–0.9`） |
 | `blockquote` | `style`（`"bar"` \| `"plain"` \| `"tinted"`）、`bar_width` / `indent` / `radius`（`0–128`）、`padding_x` / `padding_y`（`0–3`）、`margin_top` / `margin_bottom`（`0–8`）、`color` / `bar_color` / `bg`（色） |
-| `inline_code` | `color` / `bg` / `border`（色）、`scale`（`0.6–1.2`）、`radius`（`0–128`） |
-| `code_block` | `style`（`"flat"` \| `"outline"`）、`header_style`（`"default"` \| `"none"` \| `"label"` \| `"bar"` \| `"mac_dots"`）、`scale`（`0.6–1.2`）、`line_height`（`1.0–2.2`）、`letter_spacing`（`-0.05–0.25`）、`radius`（`0–128`）、`border_width`（`0–4`）、`padding_x` / `padding_y`（`0.2–3`）、`margin_top` / `margin_bottom`（`0–8`）、`bg` / `border` / `header_bg` / `lang_color` / `gutter_color` / `gutter_divider`（色） |
-| `table` | `style`（`"grid"` \| `"horizontal"` \| `"striped"` \| `"grid_striped"`）、`font`（`"body"` \| `"mono"`）、`header_weight`（`100–900`）、`scale`（`0.6–1.2`）、`line_height`（`1.0–2.4`）、`frame`（bool）、`padding_x` / `padding_y`（`0–3` / `0–2` em）、`margin_top` / `margin_bottom`（`0–8`）、`outer_border_width` / `header_border_width` / `inner_border_width`（`0–4`）、`radius`（`0–128`）、`header_bg` / `header_color` / `stripe_bg` / `border` / `line`（色） |
+| `inline_code` | `color` / `bg` / `border`（色）、`scale`（`0.6–1.2`） |
+| `code_block` | `style`（`"flat"` \| `"outline"`）、`header_style`（`"default"` \| `"none"` \| `"label"` \| `"bar"` \| `"mac_dots"`）、`scale`（`0.6–1.2`）、`line_height`（`1.0–2.2`）、`letter_spacing`（`-0.05–0.25`）、`border_width`（`0–4`）、`padding_x` / `padding_y`（`0.2–3`）、`margin_top` / `margin_bottom`（`0–8`）、`bg` / `border` / `header_bg` / `lang_color` / `gutter_color` / `gutter_divider`（色） |
+| `table` | `style`（`"grid"` \| `"horizontal"` \| `"striped"` \| `"grid_striped"`）、`font`（`"body"` \| `"mono"`）、`header_weight`（`100–900`）、`scale`（`0.6–1.2`）、`line_height`（`1.0–2.4`）、`frame`（bool）、`padding_x` / `padding_y`（`0–3` / `0–2` em）、`margin_top` / `margin_bottom`（`0–8`）、`outer_border_width` / `header_border_width` / `inner_border_width`（`0–4`）、`header_bg` / `header_color` / `stripe_bg` / `border` / `line`（色） |
 | `list` | `bullet`（`"disc"` \| `"dash"` \| `"square"` \| `"twin"`）、`color`（色）、`indent`（`1.0–4.0`）、`gap`（`0.0–1.5`） |
-| `checkbox` | `size`（`0.6–1.2`）、`radius`（`0–12`）、`done_strike`（bool）、`border` / `fill` / `check_color` / `done_color`（色） |
+| `checkbox` | `size`（`0.6–1.2`）、`done_strike`（bool）、`border` / `fill` / `check_color` / `done_color`（色） |
 | `hr` | `height`（`0–128`）、`margin`（`0.0–8.0` em）、`color`（色） |
 | `link` | `color`（色）、`underline`（`"always"` \| `"hover"` \| `"none"`）、`external_icon`（bool） |
 | `wikilink` | `color`（色） |

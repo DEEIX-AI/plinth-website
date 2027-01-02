@@ -1,12 +1,12 @@
 # 主题扩展（`themes`）
 
-`contributes.themes` 可以把 **Plinth 原生 `theme.toml`**（清单 v1）或 **JSON / JSONC 配色文件**加入「设置 → 外观」的主题选择器；`contributes.styleOverlays` 可将声明式样式覆盖层 TOML 文件叠加在当前主题之上。
+`contributes.themes` 可以把 **Plinth 原生 `theme.toml`**（清单 v2）或 **JSON / JSONC 配色文件**加入「设置 → 外观」的主题选择器；`contributes.styleOverlays` 可将声明式样式覆盖层 TOML 文件叠加在当前主题之上。
 
 ## 主题格式对比
 
 | 格式 | 文件示例 | 适用场景 |
 | --- | --- | --- |
-| **Plinth `theme.toml` v1（推荐）** | `theme.toml` | 可完整控制窗口配色、正文排版、标题装饰、表格、列表、渐变背景、命名色、备选配色、阅读节奏与随包字体 |
+| **Plinth `theme.toml` v2（推荐）** | `theme.toml` | 可完整控制窗口配色、正文排版、标题装饰、表格、列表、渐变背景、命名色、备选配色、阅读节奏与随包字体 |
 | **JSON 配色文件** | `lake.json` | 轻量配色定义（支持 `#RGB`、`#RGBA`、`#RRGGBB`、`#RRGGBBAA`） |
 | **样式覆盖层（`styleOverlays`）** | `dense.toml` | 可叠加在任意主题之上的排版与样式微调 |
 
@@ -54,7 +54,7 @@
 
 ## 延伸阅读
 
-- **可直接参考的官方示例**：[warm-paper 主题扩展包](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) · [plinth.ash](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash) · [plinth.han](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.han)
+- [Book](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/book)
 - [主题清单与配色 Token 速查（theme.toml）](../theme-tokens.md) — 全量字段与 WCAG 校验门槛
 - [编写配色与排版主题（theme.toml）](../custom-themes.md) — 入门指南与示例
 - [快速上手：开发第一个扩展](../quick-start.md)

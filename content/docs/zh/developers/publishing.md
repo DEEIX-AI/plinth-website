@@ -15,9 +15,9 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 - 各项校验的通过/失败结果
 - 可复现 ZIP 压缩包路径
 - 64 位小写十六进制 **SHA-256 摘要**
-- 可投稿的社区扩展还会生成 `registry/<id>.json` 草稿。请补全仓库名、双语简介和已测试的最低兼容版本。
+- 可投稿的社区扩展还会生成 `plugins/<id>.json` 草稿。请补全仓库名、双语简介和已测试的最低兼容版本。
 
-`example.*` 仅限本地测试，`plinth.*` 由官方保留。写作模板与面板计划在 0.1.4 支持，0.1.3 无法加载。发布前先在开发版本地试装。等兼容的稳定版发布并验证后，再在打包命令后加 `--min-plinth VERSION`，将 `VERSION` 替换为测试过的最低兼容版本。缺少此选项时，模板包只生成 ZIP 和摘要。
+`example.*` 仅限本地测试，`plinth.*` 由官方保留。用 `--min-plinth VERSION` 指定实际验证过的最低版本。
 
 ## 2. ZIP 归档与包体积限制
 
@@ -32,7 +32,7 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 | **压缩方式** | 仅允许未加密的 `STORED` 或 `DEFLATED` 条目，且通过 CRC 完整性校验 |
 | **禁止路径 / 条目** | 禁止符号链接、`.` 开头隐藏文件、空路径段、反斜杠 `\`、冒号 `:`、末尾空格或点，以及大小写冲突路径 |
 | **必需文档** | 非语言包扩展必须包含 `README.md` 与 `LICENSE`（保留上游配色/字体许可证） |
-| **官方语言包** | `official/language-<tag>/` 严格只允许 `plugin.json`、`listing.json` 与 `ui/main.ftl` |
+| **官方语言包** | `plugins/language-<tag>/` 严格只允许 `plugin.json`、`listing.json` 与 `ui/main.ftl` |
 
 > [!TIP]
 > 打包脚本会固定条目时间戳与文件权限，相同源码重复打包得到的 ZIP 字节与 SHA-256 完全一致，便于核验。
@@ -44,7 +44,7 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 - `themes` / `styleOverlays` → `themes`
 - `iconThemes` → `icons`
 - `localizations` → `languages`
-- `templates` / `panels` → [`templates`](./contributes/templates.md)（0.1.4 预览）
+- `templates` / `panels` → [`templates`](./contributes/templates.md)
 
 ## 4. 目录审核标准与红线
 
@@ -68,7 +68,7 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 
 1. 将扩展源码推送到你自己的**公开 GitHub 仓库**。
 2. 创建与 `plugin.json` 中 `version` 一致的 GitHub Release（例如标签 `v1.0.0`），并上传 `warm-paper.zip` 作为附件。
-3. Fork [plinth-registry](https://github.com/DEEIX-AI/plinth-registry)，仅新增 `registry/<id>.json`。按[登记规范](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json)替换下方示例字段，包括附件的实际 SHA-256。
+3. Fork [plinth-registry](https://github.com/DEEIX-AI/plinth-registry)，仅新增 `plugins/<id>.json`。按[登记规范](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json)替换下方示例字段，包括附件的实际 SHA-256。
 
 ```json
 {
@@ -78,7 +78,7 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
   "tag": "v1.0.0",
   "asset": "warm-paper.zip",
   "sha256": "<64 位小写十六进制 SHA-256>",
-  "minPlinth": "0.1.3",
+  "minPlinth": "0.1.7",
   "summary": {
     "en": "Warm paper-inspired reading theme with light and dark palettes.",
     "zh": "温暖纸张风格的读写主题，内置浅色与深色两套配色。"
@@ -87,7 +87,7 @@ python3 scripts/check.py /path/to/warm-paper --pack /path/to/warm-paper.zip
 ```
 
 4. 对照[投稿要求](https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md)提交 PR。目录只登记发布信息，源码和 ZIP 留在作者仓库。
-5. 由工作流更新 `index.json` 和 `official.rev`。0.1.3 仅读取官方目录，无法通过商店发现新登记的社区条目。
+5. 由工作流核验发布包并更新 `index.json` 和 `official.rev`。
 
 ## 6. 常见校验失败与退回原因
 

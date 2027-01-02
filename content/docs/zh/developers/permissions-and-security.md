@@ -6,7 +6,7 @@ Plinth 的扩展体系从设计上坚持最小攻击面：**所有扩展均为�
 
 扫描、暂存或安装扩展时，Plinth 按**整个扩展包**统一准入：
 
-- 0.1.3 支持 `themes`、`styleOverlays`、`iconThemes` 和独立单语 `localizations`。0.1.4 预览新增 `templates` 和可选 `panels`，面板只能引用同包模板。
+- 支持主题、样式覆盖、图标、独立语言包及写作模板。原生侧栏面板只能引用同一扩展内的模板。
 - 只要清单声明了不受支持的贡献点或非空 `permissions`，桌面端与目录校验都会**整包拒绝**，不加载其中任何资源。
 - 语言包（`localizations`）必须只包含单个语言声明，不得与其他贡献类型混用。
 - 在 `cargo xtask plugin check <dir> --json` 中，`resourceIssue` 为 `null` 表示满足准入规则，否则报告具体拒绝原因。

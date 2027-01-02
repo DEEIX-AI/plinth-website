@@ -845,7 +845,7 @@
       "totalLabel": "Paket",
       "totalValue": "{count} verifierade",
       "categoriesLabel": "Kategorier",
-      "categoriesValue": "3 typer",
+      "categoriesValue": "{count} typer",
       "verifyLabel": "Integritet",
       "verifyValue": "SHA-256 låst",
       "authoringLabel": "Format",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Språk",
       "themes": "Teman",
-      "icons": "Ikoner"
+      "icons": "Ikoner",
+      "templates": "Skrivmallar"
     },
     "detail": {
       "back": "Tillbaka",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Behöver jag Rust?",
-        "answer": "Nej, mallarna och Python 3.11+ räcker."
+        "answer": "Nej. Skapa projektet i inställningarna för tillägg. Kontrollera och paketera det med Python-verktygen i plinth-extensions och skicka posten till plinth-registry."
       }
     ]
   },

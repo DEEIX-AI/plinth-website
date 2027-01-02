@@ -2,13 +2,13 @@
 
 在界面里修改的每一项设置，都会由 Plinth 保存为结构清晰的明文 JSON 文件。无论是备份迁移多台设备的写作环境，还是给团队项目固定统一的附件存放规则，都可以直接查看和编辑配置。
 
-![通用设置页包含语言、更新通道、默认打开方式、启动恢复与网络代理等基础选项](../assets/settings-general.png)
+![通用设置页包含语言、默认打开方式、启动恢复与网络代理等基础选项](../assets/settings-general.png)
 
 ## 全部 13 个设置页面
 
 点击左侧边栏底部的 **`⚙ 设置`** 按钮，或按 `⌘,`（Windows / Linux：`Ctrl+,`）打开独立设置窗口。左侧采用可折叠的树形分类导航，展开分组后可直接定位到对应小节锚点，并配备顶部搜索与可搜索下拉选择器：
 
-- **通用**：显示语言（内置简中 / 英文，启用扩展后可在菜单内快捷下载 12 种官方语言包）、更新通道与自动检查、系统默认 Markdown 打开方式、启动器命令 `plinth`、网络代理。
+- **通用**：显示语言（内置简中 / 英文，启用扩展后可在菜单内快捷下载 12 种官方语言包）、自动检查更新、系统默认 Markdown 打开方式、启动器命令 `plinth`、网络代理。
 - **外观**：浅色 / 深色 / 自动模式、内置与自定义主题选择、图标风格与文件图标主题、推荐字体与西文/CJK 分离字体、排版刻度滑杆、主题配色与主题工作室。
 - **布局**：标题栏样式、状态栏显隐、侧栏毛玻璃效果（macOS，默认关闭）与动效开关（动效细分项收至二级页）。
 - **编辑与写作**：自动配对、中文排版四件套、智能标点、英文拼写检查、光标与滚动体验。
@@ -73,7 +73,8 @@
 | --- | --- | --- | --- |
 | `editor.font` / `editor.latinFont` / `editor.cjkFont` / `editor.size` | 字符串 / 数值 `8–32` | 系统默认 | 源码编辑区等宽字体（支持西文/CJK 分别覆盖）与字号 |
 | `editor.tabWidth` | 整数 `1–16` | `4` | 制表符显示空格宽度 |
-| `editor.autoSave` | `"afterDelay"` 或 `"off"` | `"afterDelay"` | 自动保存。停止输入 15 秒后写回原文件。`"off"` 关闭计时保存。 |
+| `editor.autoSave` | `"afterDelay"` 或 `"off"` | `"afterDelay"` | 停止输入后保存到原文件 |
+| `editor.autoSaveDelay` | 10–600000 毫秒 | `10` | 即时保存使用 10 毫秒延迟。实际写盘时间取决于设备。 |
 | `editor.saveOnSwitch` | 布尔值 | `false` | 切换文件时保存。设为 `true` 后，切换到其他文件前保存当前修改，独立于计时保存。 |
 | `editor.hotExit` | 布尔值 | `true` | 退出保留未保存内容并在下次启动恢复 |
 | `editor.confirmClose` | 布尔值 | `false` | 关闭窗口或退出前是否确认 |
@@ -148,12 +149,12 @@
 | `export.imageScale` | `"1x"` \| `"2x"` \| `"3x"` | `"2x"` | PNG 长图导出倍率 |
 | `export.markdownWikilinksToRelative` / `markdownFrontMatter` | 布尔值 / `"keep"`\|`"strip"` | `true` / `"keep"` | 导出 Markdown 转换双链与保留属性头 |
 | `sync.conflictPolicy` | `"auto-merge"` \| `"always-ask"` | `"auto-merge"` | 外部改动冲突处理策略 |
-| `update.autoCheck` / `update.channel` | 布尔值 / `"stable"`\|`"beta"` | `true` / `"stable"` | 自动更新检查与发布通道 |
+| `update.autoCheck` | 布尔值 | `true` | 自动检查更新 |
 | `network.systemProxy` / `network.proxy` | 布尔值 / 字符串 | `true` / 无 | 跟随系统代理或手动 HTTP/SOCKS 代理 |
 | `terminal.enabled` / `position` / `scrollback` | 布尔值 / `"bottom"`\|`"right"` / `0–1000000` | `false` / `"bottom"` / `10000` | 内置终端开关、停靠位置与回滚行数 |
 | `format.onSave` / `format.fixOnSave` / `format.commands` | 布尔值 / 布尔值 / 对象映射 | `false` / `false` / 无 | 保存时格式化与修复命令 |
 | `keyboard.shortcuts` | 命令 → 按键数组映射 | 无 | 自定义快捷键覆写（空数组解绑） |
-| `experimental.extensions` | 布尔值 | `true` | [扩展总开关](./extensions.md)，管理主题、样式覆盖层、文件图标及语言包。0.1.4 预览还包括写作模板及面板。 |
+| `experimental.extensions` | 布尔值 | `true` | [扩展总开关](./extensions.md)，管理主题、样式覆盖层、文件图标及语言包。也可管理写作模板及面板。 |
 
 ## 延伸阅读
 
@@ -161,3 +162,7 @@
 - [外观、主题与字体排版](./themes-and-typography.md)
 - [快捷键与键位方案](./shortcuts.md)
 - [扩展商店与语言包](./extensions.md)
+
+## 写作与导航（0.1.7）
+
+在正文或引用段首按 Tab 可插入两个空格。在设置里搜索「正文 Tab 缩进」可选择全角或半角。将指针移到页面左侧的大纲上可查看并跳转到标题，也可以固定大纲。

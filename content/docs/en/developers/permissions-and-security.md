@@ -6,7 +6,7 @@ Plinth keeps its extension surface minimal and safe by design: **all extensions 
 
 When scanning, staging, or installing an extension, Plinth evaluates **the entire package** as one unit:
 
-- Version 0.1.3 supports `themes`, `styleOverlays`, `iconThemes` and standalone single-locale `localizations`. The 0.1.4 preview adds `templates` and optional `panels` that can invoke only templates in the same package.
+- Packages may contribute themes, overlays, icons, standalone language packs or templates. Native sidebar panels reference templates in the same package.
 - Any package declaring unsupported contributions or non-empty `permissions` is **rejected in full**—none of its resources are loaded or installed.
 - Language packs (`localizations`) must contain exactly one locale and no other contribution types.
 - In `cargo xtask plugin check <dir> --json`, a `resourceIssue` of `null` means the package meets admission rules; otherwise it reports the specific rejection reason.

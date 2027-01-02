@@ -100,26 +100,23 @@ await check("Update feeds", async () => {
   await each(feeds, async asset => {
     const bytes = await get("https://github.com/DEEIX-AI/plinth/releases/latest/download/" + encodeURIComponent(asset.name));
     assert.equal("sha256:" + digest(bytes), asset.digest, asset.name);
-    const version = asset.name.startsWith("unified-appcast-") ? tag.slice(1) : "0.0.11";
+    const version = asset.name.startsWith("unified-appcast-") ? tag.slice(1) : "0.1.4";
     assert.ok(bytes.includes("<sparkle:version>" + version + "</sparkle:version>"), asset.name);
   });
   return feeds.length + " release digests and version strings";
 });
 await check("Language packs", async () => {
-  const catalog = async repo => {
-    const data = await github(repo + "/contents/index.json?ref=main");
-    return JSON.parse(Buffer.from(data.content, "base64")).extensions.filter(
-      item => item.official && item.id.startsWith("plinth.locale-"));
-  };
-  const legacy = await catalog("plinth-extensions");
-  const current = await catalog("plinth-registry");
-  assert.equal(new Set(legacy.map(item => item.id)).size, 12);
-  await each(legacy, async item => {
+  const data = await github("plinth-registry/contents/index.json?ref=main");
+  const current = JSON.parse(Buffer.from(data.content, "base64")).extensions.filter(
+    item => item.official && item.id.startsWith("plinth.locale-"));
+  assert.equal(current.length, 12);
+  assert.equal(new Set(current.map(item => item.id)).size, 12);
+  await each(current, async item => {
     assert.equal(item.minPlinth, tag.slice(1), item.id);
-    assert.equal(current.find(i => i.id === item.id)?.sha256, item.sha256, item.id);
+    assert.equal(item.repository, "DEEIX-AI/plinth-extensions");
     const url = "https://github.com/DEEIX-AI/plinth-extensions/releases/download/" +
       encodeURIComponent(item.tag) + "/" + encodeURIComponent(item.asset);
     assert.equal(digest(await get(url)), item.sha256, item.id);
   });
-  return legacy.length + " ZIP digests matched both catalogs";
+  return current.length + " ZIP digests matched the registry";
 });

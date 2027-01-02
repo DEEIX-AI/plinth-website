@@ -845,7 +845,7 @@
       "totalLabel": "Pakete",
       "totalValue": "{count} geprüft",
       "categoriesLabel": "Kategorien",
-      "categoriesValue": "3 Typen",
+      "categoriesValue": "{count} Typen",
       "verifyLabel": "Integrität",
       "verifyValue": "SHA-256 fixiert",
       "authoringLabel": "Format",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Sprachen",
       "themes": "Themes",
-      "icons": "Icons"
+      "icons": "Icons",
+      "templates": "Schreibvorlagen"
     },
     "detail": {
       "back": "Zurück",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Brauche ich Rust?",
-        "answer": "Nein, Vorlagen und Python 3.11+ reichen für Prüfung und Paketierung."
+        "answer": "Nein. Erstelle das Projekt in den Erweiterungseinstellungen und prüfe und packe es mit den Python-Werkzeugen aus plinth-extensions. Reiche den Eintrag bei plinth-registry ein."
       }
     ]
   },

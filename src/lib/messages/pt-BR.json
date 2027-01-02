@@ -845,7 +845,7 @@
       "totalLabel": "Pacotes",
       "totalValue": "{count} verificados",
       "categoriesLabel": "Categorias",
-      "categoriesValue": "3 tipos",
+      "categoriesValue": "{count} tipos",
       "verifyLabel": "Integridade",
       "verifyValue": "SHA-256 fixado",
       "authoringLabel": "Formato",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Idiomas",
       "themes": "Temas",
-      "icons": "Ícones"
+      "icons": "Ícones",
+      "templates": "Modelos de escrita"
     },
     "detail": {
       "back": "Voltar",
@@ -900,7 +901,7 @@
       },
       {
         "question": "Preciso de Rust?",
-        "answer": "Não. Os modelos e Python 3.11+ bastam para validar e enviar."
+        "answer": "Não. Crie o projeto nas configurações de extensões. Valide e empacote com as ferramentas Python de plinth-extensions e envie o registro para plinth-registry."
       }
     ]
   },

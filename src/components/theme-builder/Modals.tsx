@@ -133,7 +133,7 @@ export function ImportModal({
             <TabsPanel value="code">
               <Textarea
                 rows={10}
-                placeholder={'schema_version = 1\nid = "custom.my-theme"\nname = "My Theme"\n...'}
+                placeholder={'schema_version = 2\nid = "custom.my-theme"\nname = "My Theme"\n...'}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />

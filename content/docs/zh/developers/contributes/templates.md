@@ -1,7 +1,7 @@
 # 写作模板与右侧栏
 
 > [!NOTE]
-> 此功能计划用于 Plinth 0.1.4。0.1.3 不支持扩展提供的模板和面板。发布前，请在带有此功能的桌面开发版中试装。
+> 使用 Plinth 0.1.5 或更高版本试装模板和侧栏面板。
 
 每个模板在命令面板中提供一条插入命令。还可以把常用命令放在右侧栏。两种入口使用同一份 Markdown 文件。
 
@@ -63,4 +63,4 @@ python3 scripts/check.py /path/to/notes --pack /path/to/notes.zip
 - 标题为 1–80 个字符的单行文字。可选的面板说明 `description` 最多 240 个字符。需要多语言标签时，在标题中使用 `%key%`，并在 [本地化表](../manifest.md) 中提供译文。
 - 商店将模板与面板一并归入「写作模板」。`example.*` 仅供本地试装。正式投稿时使用自己的 ID 和内容，等支持此功能的稳定版发布后，用 `--min-plinth` 指定已验证的最低兼容版本，见[打包与上架](../publishing.md)。
 
-[用户操作与故障排查](../../customization/extensions.md) · [官方提示块源码](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/callouts)
+[用户操作与故障排查](../../customization/extensions.md) · [官方提示块源码](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/callouts)

@@ -76,6 +76,7 @@ test("the default theme keeps both appearances across edits and TOML import", as
   const editor = new builder.PlinthWasm(720, 500, 1, false, "en");
   try {
     const initial = JSON.parse(editor.load_builtin_theme("plinth.default", false));
+    assert.match(initial.toml, /^schema_version = 2$/m);
     assert.equal(initial.is_adaptive, true);
     assert.ok(!initial.meta.id.startsWith("plinth."));
     const patch = (state, changes) =>

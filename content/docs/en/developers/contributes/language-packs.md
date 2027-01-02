@@ -23,10 +23,10 @@ Each language pack must contain **exactly one BCP 47 locale**, using that langua
 }
 ```
 
-Official language pack directories under `official/language-<BCP47>/` may contain only these three files:
+Official language pack directories under `plugins/language-<BCP47>/` may contain only these three files:
 
 ```text
-official/language-fr-FR/
+plugins/language-fr-FR/
 ├── plugin.json     # id must be plinth.locale-fr-fr
 ├── listing.json    # Store index metadata only; excluded from release ZIP
 └── ui/
@@ -69,7 +69,7 @@ If you have the Plinth source locally, you can also run `cargo xtask plugin chec
 
 ## 4. All 12 Official Language Packs
 
-The single source of truth for edits is `DEEIX-AI/plinth-extensions/official/language-<tag>/ui/main.ftl`:
+The single source of truth for edits is `DEEIX-AI/plinth-extensions/plugins/language-<tag>/ui/main.ftl`:
 
 `zh-TW`, `ja-JP`, `ko-KR`, `de-DE`, `fr-FR`, `es-ES`, `pt-BR`, `it-IT`, `nl-NL`, `pl-PL`, `sv-SE`, `hi-IN`
 
@@ -84,7 +84,7 @@ Follow [Maintenance & Releases](../maintenance.md) to prepare pack versions and 
 
 ## Further Reading
 
-- **Official examples you can reference**: [official/language-ja-JP](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-ja-JP) · [official/language-fr-FR](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/language-fr-FR) · [Language Pack Maintenance Notes](https://github.com/DEEIX-AI/plinth-extensions/blob/main/translations/README.md)
+- **Official examples you can reference**: [plugins/language-ja-JP](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/language-ja-JP) · [plugins/language-fr-FR](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/language-fr-FR) · [Language Pack Maintenance Notes](https://github.com/DEEIX-AI/plinth-extensions/blob/main/translations/README.md)
 - [Maintenance & Releases](../maintenance.md) (including commands to sync the `baseline.json` translation baseline)
 - [Extensions & Language Packs (User Guide)](../../customization/extensions.md)
 - [Security & Resource Model](../permissions-and-security.md)

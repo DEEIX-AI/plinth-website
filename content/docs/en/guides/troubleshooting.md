@@ -30,9 +30,9 @@ If upgrading from an older beta triggers a signature verification error:
 
 Current Linux builds target `glibc 2.28+` (Ubuntu 20.04, Debian 10, RHEL 8, and newer). On older distributions, upgrade your OS or build from source in a newer environment. If an `.AppImage` does not launch, make sure it is executable (`chmod +x`).
 
-### Prompts After Switching Between Stable and Beta Channels
+### Unable to check for updates
 
-Switching update channels automatically clears any pending installer downloaded for the previous channel. When moving back across versions, follow the on-screen prompt to download and install the package for your selected channel.
+Plinth checks the download server first and tries GitHub if the connection fails. Check your network and proxy settings, or download the installer from [GitHub Releases](https://github.com/DEEIX-AI/plinth/releases).
 
 ## Editor & Terminal
 
@@ -52,7 +52,7 @@ The built-in Terminal depends on the `plinth-pty` helper binary shipped with the
 
 ### Manual Extension Install Is Rejected
 
-Version 0.1.3 accepts themes, style overlays, icons and standalone language packs. Packages with `templates` or `panels` require a desktop build with [0.1.4 preview support](../customization/extensions.md).
+Use the latest desktop release to browse [extensions](../customization/extensions.md). If an older theme fails to load, migrate it to V2. Update Book to 1.0.1.
 
 - Any package declaring unsupported contributions or non-empty `permissions` is **rejected in full**.
 - Confirm the package root contains a valid `plugin.json` manifest (strict JSON is required for catalog packages) and a valid extension ID.

@@ -1,7 +1,7 @@
 # Writing Templates & Right Sidebar
 
 > [!NOTE]
-> Planned for Plinth 0.1.4. Version 0.1.3 cannot load extension templates or panels. Until release, test locally with a desktop development build that supports them.
+> Test templates and sidebar panels in Plinth 0.1.5 or later.
 
 Each template adds an insertion command to the command palette. An optional right sidebar panel can expose the same commands. Both entry points read the same Markdown file.
 
@@ -63,4 +63,4 @@ python3 scripts/check.py /path/to/notes --pack /path/to/notes.zip
 - Titles occupy a single line of 1–80 characters. The optional panel `description` allows up to 240 characters. For localized titles, use `%key%` and provide translations in the [locale tables](../manifest.md).
 - Templates and panels share the **Templates** category. Reserve `example.*` for local tests. To submit your own extension, use your own ID and content. Wait for a compatible stable release, then set `--min-plinth` to the earliest compatible version you tested. See [Validation & Publishing](../publishing.md).
 
-[Using templates and troubleshooting](../../customization/extensions.md) · [Official callouts source](https://github.com/DEEIX-AI/plinth-extensions/tree/main/official/callouts)
+[Using templates and troubleshooting](../../customization/extensions.md) · [Official callouts source](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/callouts)

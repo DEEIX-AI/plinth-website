@@ -1,11 +1,12 @@
 import rawCatalog from "./extensions-catalog.json";
 
-export type ExtensionCategory = "languages" | "themes" | "icons";
+export type ExtensionCategory = "languages" | "themes" | "icons" | "templates";
 
 export const EXTENSION_CATEGORIES: readonly ExtensionCategory[] = [
   "languages",
   "themes",
   "icons",
+  "templates",
 ];
 
 export interface ExtensionEntry {

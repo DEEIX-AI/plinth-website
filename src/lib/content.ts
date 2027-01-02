@@ -8,8 +8,8 @@ export const LATEST_RELEASE_URL = "https://github.com/DEEIX-AI/plinth/releases/l
 export const ISSUES_URL = "https://github.com/DEEIX-AI/plinth/issues";
 export const LICENSE_URL = "https://github.com/DEEIX-AI/plinth/blob/dev/LICENSE";
 export const EXTENSIONS_QUICKSTART_URLS: Record<Locale, string> = {
-  "zh-CN": "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/zh-CN/quickstart.md",
-  en: "https://github.com/DEEIX-AI/plinth-extensions/blob/main/docs/quickstart.md",
+  "zh-CN": "https://github.com/DEEIX-AI/plinth-registry/blob/main/docs/zh-CN/quickstart.md",
+  en: "https://github.com/DEEIX-AI/plinth-registry/blob/main/docs/quickstart.md",
 };
 export const EXTENSIONS_SUBMISSION_URLS: Record<Locale, string> = {
   "zh-CN": "https://github.com/DEEIX-AI/plinth-registry/blob/main/CONTRIBUTING.md#社区投稿",

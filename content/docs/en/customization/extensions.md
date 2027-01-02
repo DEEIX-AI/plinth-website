@@ -1,6 +1,6 @@
 # Extensions & Language Packs
 
-Plinth 0.1.3 for desktop supports themes, style overlays, file icons and UI language packs. Style overlays appear under Themes. The preview below covers writing templates planned for 0.1.4.
+The catalog includes themes, file icons, language packs and writing templates. Style overlays appear under Themes.
 
 Plinth desktop loads **declarative resource extensions** by default—they contain no executable code and cannot run local programs. Any extension picked from the catalog still requires your explicit confirmation to install.
 
@@ -9,7 +9,7 @@ Plinth desktop loads **declarative resource extensions** by default—they conta
 ## Browsing the Catalog
 
 1. Open **Settings → Extensions** (enabled by default; you can also jump straight from **Settings → General → Display Language** or **Settings → Appearance**).
-2. Switch between **Installed**, **Discover**, and **Updates**. In 0.1.3, filter by **Themes**, **Icons**, or **Language Packs**. Results depend on the published catalog.
+2. Switch between **Installed**, **Discover** and **Updates** or filter by category.
 3. Clicking an entry only opens its **preview details** (name, version, description, color preview, and source)—it **does not download or install anything automatically**.
 4. Confirm you trust the extension, click install, then use quick actions (**Use Theme** / **Use Icons**) or **Edit plugin.json / Edit Style File** from the item menu.
 
@@ -47,10 +47,10 @@ If you downloaded a community ZIP archive or are testing an extension you built 
 - **Disable an extension**: Turning off the toggle immediately deactivates its themes, style overlays, icons, or language pack, and falls back to Plinth's built-in defaults.
 - **Uninstall safely**: Removing an extension keeps a local backup and never modifies or deletes any of your `.md` notes.
 
-## Writing templates and the right sidebar (0.1.4 preview)
+## Writing templates and the right sidebar
 
 > [!NOTE]
-> Plinth 0.1.4 has not shipped. Version 0.1.3 has no Templates category and still reads the official catalog from [plinth-extensions](https://github.com/DEEIX-AI/plinth-extensions). Development builds use [plinth-registry](https://github.com/DEEIX-AI/plinth-registry) for official and community listings. The first refresh after switching catalogs requires a connection.
+> Drag right sidebar buttons to reorder them. Hide individual extension panels when you do not need them. Upgrade from 0.1.4 or earlier before refreshing the catalog.
 
 Templates insert reusable Markdown into a note. For example, the optional **Markdown Callouts** package adds shortcuts for Note, Tip, Important, Warning and Caution blocks. Plinth already renders callouts. You can type this directly without installing anything.
 
@@ -59,7 +59,7 @@ Templates insert reusable Markdown into a note. For example, the optional **Mark
 > Preview the layout before saving.
 ```
 
-To try the shortcuts in a compatible desktop development build, install and enable the package.
+To use the shortcuts, install and enable the package.
 
 1. Open a local Markdown note and place the caret on an empty line. **Insertion replaces selected text**, so clear the selection to keep it.
 2. Press **F1** and search for **Insert Tip callout**, or choose **Open Callouts** and click **Insert Tip callout** in the right sidebar. The extension inserts the markers. Type your message on the second line.

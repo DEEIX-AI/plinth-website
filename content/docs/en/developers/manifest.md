@@ -37,8 +37,8 @@ The package manifest describes capabilities. Put the minimum desktop version (`m
 | `styleOverlays` | Applies declarative style overlay TOML files on top of the active theme | [Theme Extensions](./contributes/themes.md) |
 | `iconThemes` | Provides custom SVG / PNG file icons for the file tree | [Icon Themes](./contributes/icon-themes.md) |
 | `localizations` | Adds a single BCP 47 Fluent `.ftl` UI language pack to **Settings → General → Display Language** (must be the sole contribution in the package) | [Language Packs](./contributes/language-packs.md) |
-| `templates` | One insertion command per Markdown template (0.1.4 preview) | [Writing templates](./contributes/templates.md) |
-| `panels` | Optional native right sidebar panel for this package's templates (0.1.4 preview) | [Right sidebar](./contributes/templates.md) |
+| `templates` | One insertion command per Markdown template | [Writing templates](./contributes/templates.md) |
+| `panels` | Optional native right sidebar panel for this package's templates | [Right sidebar](./contributes/templates.md) |
 
 ## Localizing Extension Metadata (`locales/*.json`)
 

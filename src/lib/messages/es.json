@@ -845,7 +845,7 @@
       "totalLabel": "Paquetes",
       "totalValue": "{count} verificados",
       "categoriesLabel": "Categorías",
-      "categoriesValue": "3 tipos",
+      "categoriesValue": "{count} tipos",
       "verifyLabel": "Integridad",
       "verifyValue": "SHA-256 fijado",
       "authoringLabel": "Formato",
@@ -864,7 +864,8 @@
     "categories": {
       "languages": "Idiomas",
       "themes": "Temas",
-      "icons": "Iconos"
+      "icons": "Iconos",
+      "templates": "Plantillas de escritura"
     },
     "detail": {
       "back": "Volver",
@@ -900,7 +901,7 @@
       },
       {
         "question": "¿Necesito Rust?",
-        "answer": "No. Con las plantillas y Python 3.11+ puedes validar y enviar tu paquete."
+        "answer": "No. Crea el proyecto en Ajustes → Extensiones. Valídalo y empaquétalo con las herramientas de Python de plinth-extensions y envía la ficha a plinth-registry."
       }
     ]
   },

@@ -18,8 +18,8 @@ If you still can’t find the text, keep a copy of the [state directory](./data-
 
 In **Settings → Files & Saving**, you can turn these two switches on or off independently. For an untitled document, press `⌘S` / `Ctrl+S` first to choose a file location.
 
-- **Auto Save** is on by default. Plinth writes changes to the original file 15 seconds after you stop typing. Each edit restarts the timer.
-- **Save on Switch** is off by default. Turn it on separately to save the current file before switching files, even if fewer than 15 seconds have passed.
+- **Auto Save** defaults to **Immediately** in 0.1.7. In **Settings → Files & Saving**, you can also choose 1, 2, 3, 5 or 10 seconds. Each edit restarts the timer. If you disabled Auto Save, it stays off.
+- **Save on Switch** is off by default. Enable it separately to save changes before switching files.
 
 With both switches on, Plinth saves as soon as either condition is met. To save only when switching files, turn off **Auto Save** and turn on **Save on Switch**. With both off, press `⌘S` / `Ctrl+S` to save manually.
 

@@ -1,14 +1,10 @@
 # Writing Themes
 
-Plinth uses plain-text `theme.toml` (manifest v1) files to declare window colors, Markdown typography, syntax highlighting, gradient backdrops, bundled fonts, alternate colorways, and reading rhythms. Both the desktop app and `cargo xtask theme check` share the same parser and contrast-checking engine.
+Plinth uses plain-text `theme.toml` (manifest v2) files to declare window colors, Markdown typography, syntax highlighting, gradient backdrops, bundled fonts, alternate colorways, and reading rhythms. Both the desktop app and `cargo xtask theme check` share the same parser and contrast-checking engine.
 
-The full Draft 2020-12 schema lives at [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v1.schema.json), and every field, range, and WCAG contrast threshold is listed in [Theme Tokens Reference](./theme-tokens.md).
+The full Draft 2020-12 schema lives at [theme-v2.schema.json](https://github.com/DEEIX-AI/plinth-extensions/blob/main/schemas/theme-v2.schema.json), and every field, range, and WCAG contrast threshold is listed in [Theme Tokens Reference](./theme-tokens.md).
 
-Official starter templates you can reference directly:
-
-- [plinth.ash](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.ash) — Native standalone `theme.toml` theme example
-- [plinth.han](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/themes/plinth.han) — Chinese typography and alternate colorway example
-- [warm-paper](https://github.com/DEEIX-AI/plinth-extensions/tree/main/examples/plugins/warm-paper) — Catalog-ready extension package template (with `plugin.json`)
+Plinth 0.1.7 loads V2 themes only. See [Book](https://github.com/DEEIX-AI/plinth-extensions/tree/main/plugins/book) 1.0.1 for an example. Keep your original and run `cargo xtask theme migrate old.toml new.toml` from the Plinth source tree, then import the converted copy.
 
 ## Directory Layout & Local Install Paths
 
@@ -31,13 +27,13 @@ The theme directory name must match `id` in `theme.toml` exactly. The `plinth.*`
 
 ## Single-Mode vs. Adaptive Dual-Mode
 
-Top-level required fields are `schema_version = 1`, `id`, `name`, SemVer `version`, and `color_scheme` (`"light"` / `"dark"` / `"auto"`); `author` and `description` are optional.
+Top-level required fields are `schema_version = 2`, `id`, `name`, SemVer `version`, and `color_scheme` (`"light"` / `"dark"` / `"auto"`); `author` and `description` are optional.
 
 - **`light` or `dark`**: Put `[palette]` directly at the top level.
 - **`auto` (adaptive dual-mode)**: Define `[light.palette]` and `[dark.palette]` separately — **do not** include a top-level `[palette]`.
 
 ```toml
-schema_version = 1
+schema_version = 2
 id = "acme.editorial"
 name = "Editorial"
 version = "1.0.0"
@@ -91,15 +87,21 @@ tree_selected_text = "#f2f6fb"
 ## `[elements]` Document Elements & `[layout]` Window Geometry
 
 ```toml
+[shape]
+radius = 8
+
+[components.sidebar]
+radius = 12
+
+[components.file_tree.selected]
+radius = 0
+
 [layout]
 surface_inset = 8           # Margin between editor card and window edge (0–32)
-surface_radius = 8          # Editor card corner radius (0–32)
 surface_gap = 8             # Gap between editor card and sidebar (0–32)
 sidebar_inset = 8           # Sidebar outer inset (0–32)
-sidebar_radius = 12         # Sidebar corner radius (0–32)
 tabs_inside = true          # Render tabs inside the editor card
 tree_icons = true           # Show file-type icons in the file tree
-tree_radius = 8             # Selected row corner radius (0–20)
 tree_selection_inset = 8    # Horizontal margin of selected row highlight (0–32)
 tree_selection_shadow = false
 tree_row_height = 34        # File tree row height (24–48)
